@@ -42,3 +42,6 @@ coverage/
 # (Lock files like pnpm-lock.yaml or package-lock.json are typically committed)
 
 .vercel
+
+# Informes locales del método de trabajo (no se publican)
+informes/

@@ -41,6 +41,7 @@ import {
   motion,
   AnimatePresence,
   useReducedMotion,
+  steps,
 } from "motion/react";
 import {
   aboutData,
@@ -91,7 +92,7 @@ const TypewriterText = ({
       {!isDone && (
         <motion.span
           animate={{ opacity: [1, 0] }}
-          transition={{ duration: 0.5, repeat: Infinity, ease: "steps(2)" }}
+          transition={{ duration: 0.5, repeat: Infinity, ease: steps(2) }}
           className="inline-block w-1.5 h-3.5 bg-emerald-500 ml-1 align-middle"
         />
       )}
@@ -587,6 +588,7 @@ function AnimatedContactAvatar({
         transition={{ duration: 0.2, ease: "easeOut" }}
       >
         <img
+          decoding="async"
           data-contact-photo-img=""
           src="/avatar_peace.webp"
           alt="Roiner Hernandez haciendo el signo de paz"
@@ -955,6 +957,8 @@ function ProjectMediaPanel({
             className="fixed inset-0 z-[400] flex items-center justify-center bg-black/95 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-[max(0.5rem,env(safe-area-inset-top))]"
           >
             <img
+              decoding="async"
+              loading="lazy"
               src={activeImage.src}
               alt={activeImage.caption || project.displayName}
               className="max-h-full max-w-full object-contain"
@@ -1222,7 +1226,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
       shortLabel: language === "es" ? "IA / AGENTES" : "AI / AGENTS",
       sprite: "/hero/agents/claude.png",
       skills: aboutData.skills.tools_ia.filter((s) =>
-        ["AI Agents", "LLMs", "MCPs", "n8n"].includes(s),
+        ["AI Agents", "LLMs", "MCPs", "n8n", "pgvector", "LiteLLM"].includes(s),
       ),
     },
     {
@@ -4147,7 +4151,6 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                             ? "rgba(16, 185, 129, 0.12)"
                             : "rgba(16, 185, 129, 0.05)",
                           borderColor: "rgba(16, 185, 129, 0.4)",
-                          shadow: "2px 2px 0px rgba(16, 185, 129, 0.3)",
                           y: -2,
                           x: -2,
                         }}
@@ -4189,6 +4192,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                       <div className="relative flex-shrink-0">
                         <div className="w-12 h-12 rounded-full border border-emerald-500/30 overflow-hidden bg-zinc-900 relative">
                           <img
+                            decoding="async"
                             src="/avatar3.webp"
                             alt="Avatar"
                             className="w-full h-full object-cover"
@@ -4253,7 +4257,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                           transition={{
                             duration: 1,
                             repeat: Infinity,
-                            ease: "steps(2)",
+                            ease: steps(2),
                           }}
                           style={{ left: `${inputValue.length}ch` }}
                           className="absolute w-2 h-4 bg-white ml-0 pointer-events-none shadow-[0_0_10px_rgba(255,255,255,0.3)]"
@@ -4343,6 +4347,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                             <div className="absolute -inset-4 bg-emerald-500/10 blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700 max-md:hidden" />
                             <div className="relative aspect-square md:aspect-[4/5] rounded-2xl border border-emerald-500/20 overflow-hidden bg-zinc-900 shadow-2xl max-md:rounded-xl">
                               <img
+                                decoding="async"
                                 src="/avatar-complete3.webp"
                                 alt="Roiner Hernandez"
                                 className="w-full h-full object-cover"
@@ -4409,7 +4414,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                       transition={{
                                         duration: 0.9,
                                         repeat: Infinity,
-                                        ease: "steps(2)",
+                                        ease: steps(2),
                                       }}
                                       className="absolute ml-1 inline-block h-6 w-2 bg-emerald-400/80 shadow-[0_0_10px_rgba(16,185,129,0.45)]"
                                     />
@@ -4526,6 +4531,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                     {/* hover lift + shadow on a static wrapper; the float is a CSS (compositor) animation on the img */}
                                     <div className="flex h-full w-full items-center justify-center drop-shadow-[0_4px_10px_rgba(0,0,0,0.5)] transition-transform duration-200 group-hover:-translate-y-1.5">
                                       <img
+                                        decoding="async"
                                         src={agent.sprite}
                                         alt={agent.area}
                                         className="robot-float-3-5 h-[62px] w-auto sm:h-[71px] max-w-full object-contain cursor-pointer"
@@ -4685,6 +4691,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                   className="absolute left-0 top-0 flex h-7 w-7 origin-top-left items-center justify-center will-change-transform"
                                 >
                                   <img
+                                    decoding="async"
                                     src={agent.sprite}
                                     alt=""
                                     className="h-7 w-7 object-contain"
@@ -4986,7 +4993,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                           transition={{
                                             duration: 0.8,
                                             repeat: Infinity,
-                                            ease: "steps(2)",
+                                            ease: steps(2),
                                           }}
                                           className="ml-2 inline-block h-[0.7em] w-[0.15em] translate-y-0.5 bg-emerald-500/60 not-italic"
                                         />
@@ -5096,6 +5103,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                               >
                                 <div className="flex items-end gap-3">
                                   <img
+                                    decoding="async"
                                     data-projects-end-avatar=""
                                     src={`/avatar/${hasOpenedProject ? "laptop" : "coffee"}.png`}
                                     alt=""
@@ -5352,7 +5360,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                         </div>
                       </div>
                     )}
-                    {activeView !== "terminal" && activeView !== "projects" && (
+                    {activeView !== "projects" && (
                       <div
                         data-contact-reveal={
                           activeView === "contact" ? "prompt" : undefined
@@ -5377,6 +5385,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                             <span key={agent.id} className="h-9 w-9">
                               {reduceMotion && (
                                 <img
+                                  decoding="async"
                                   src={agent.sprite}
                                   alt=""
                                   className="h-9 w-9 object-contain"
@@ -5551,6 +5560,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
             </div>
           )}
           <img
+            decoding="async"
             id="mini"
             data-place={miniPlace}
             src={`/avatar/${miniDisplayPose}.png`}
@@ -5710,6 +5720,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                             }}
                           >
                             <img
+                              decoding="async"
                               src={agent.sprite}
                               alt={agent.area}
                               className="robot-float-2-5 h-[44px] w-[44px] object-contain cursor-pointer"
@@ -5751,6 +5762,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                           }}
                         >
                           <img
+                            decoding="async"
                             src={agent.sprite}
                             alt={agent.area}
                             className="robot-float-5 h-[72px] w-[72px] object-contain cursor-pointer"
@@ -5788,6 +5800,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                       }}
                     >
                       <img
+                        decoding="async"
                         src={agent.sprite}
                         alt={agent.area}
                         className="h-full w-full object-contain cursor-pointer"

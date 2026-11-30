@@ -26,6 +26,11 @@ export function normalizeMediaFileName(name: string): string {
   return name.replace(/\s+/g, "_");
 }
 
+/** Lookup key: normalized file name without its image extension. */
+function mediaKey(name: string): string {
+  return normalizeMediaFileName(name).replace(/\.(png|jpe?g|webp|gif)$/i, "");
+}
+
 /**
  * Images for a project. With `captions`, returns exactly those files, in that
  * order, with their curated captions (files not listed are left out).
@@ -36,27 +41,27 @@ export function getProjectMedia(
   captions?: ProjectMediaCaption[],
 ): ProjectImage[] {
   const prefix = `/src/assets/projects/${projectId}/`;
-  const byName = new Map<string, string>();
+  // Keyed by normalized name without extension, so a caption that names
+  // "x.png" still resolves when only "x.webp" ships. When a PNG/JPG and a
+  // WebP share a name, the WebP wins.
+  const byName = new Map<string, { url: string; webp: boolean }>();
   for (const [path, url] of Object.entries(projectMedia)) {
     if (!path.startsWith(prefix)) continue;
-    byName.set(normalizeMediaFileName(path.slice(prefix.length)), url as string);
-  }
-  // Each PNG/JPG has a lossless WebP sibling (pixel-identical, ~60% smaller):
-  // serve the WebP and drop the original from the list.
-  for (const name of [...byName.keys()]) {
-    const webp = name.replace(/\.(png|jpe?g)$/i, ".webp");
-    if (webp !== name && byName.has(webp)) {
-      byName.set(name, byName.get(webp)!);
-      byName.delete(webp);
+    const name = path.slice(prefix.length);
+    const key = mediaKey(name);
+    const webp = /\.webp$/i.test(name);
+    const current = byName.get(key);
+    if (!current || (webp && !current.webp)) {
+      byName.set(key, { url: url as string, webp });
     }
   }
 
   if (captions && captions.length > 0) {
     return captions.flatMap(({ file, caption }) => {
-      const src = byName.get(normalizeMediaFileName(file));
-      return src ? [{ src, caption }] : [];
+      const entry = byName.get(mediaKey(file));
+      return entry ? [{ src: entry.url, caption }] : [];
     });
   }
 
-  return [...byName.values()].map((src) => ({ src, caption: "" }));
+  return [...byName.values()].map(({ url }) => ({ src: url, caption: "" }));
 }
