@@ -184,23 +184,151 @@ async function fetchOpenRouterReply(messages: ChatMessage[], language: 'es' | 'e
   }
 }
 
+type Lang = 'es' | 'en';
+type ErrorCode =
+  | 'rate_limited'
+  | 'too_long'
+  | 'forbidden_origin'
+  | 'bad_request'
+  | 'upstream_error'
+  | 'timeout'
+  | 'not_configured';
+
+const MAX_MESSAGE_CHARS = 1_000;
+const MAX_TOTAL_CHARS = 6_000;
+const RATE_WINDOW_MS = 60_000;
+const RATE_MAX_PER_IP = 8;
+const RATE_MAX_GLOBAL = 60;
+const RATE_MAX_TRACKED_IPS = 500;
+
+const ERROR_MESSAGES: Record<ErrorCode, Record<Lang, string>> = {
+  rate_limited: {
+    es: 'Demasiadas preguntas seguidas. Espera un minuto y vuelve a intentar.',
+    en: 'Too many questions in a row. Wait a minute and try again.',
+  },
+  too_long: {
+    es: 'Tu mensaje es muy largo. Resúmelo en menos de 1.000 caracteres.',
+    en: 'Your message is too long. Please keep it under 1,000 characters.',
+  },
+  forbidden_origin: {
+    es: 'Esta solicitud no está permitida desde este origen. Usa el chat desde el sitio del portfolio.',
+    en: 'This request is not allowed from this origin. Please use the chat on the portfolio site.',
+  },
+  bad_request: {
+    es: 'No pude entender tu mensaje. Escribe tu pregunta de nuevo.',
+    en: "I couldn't understand your message. Please type your question again.",
+  },
+  upstream_error: {
+    es: 'El modo AI no está disponible en este momento. Intenta de nuevo en unos minutos.',
+    en: 'AI mode is not available right now. Please try again in a few minutes.',
+  },
+  timeout: {
+    es: 'La respuesta tardó demasiado. Intenta de nuevo.',
+    en: 'The response took too long. Please try again.',
+  },
+  not_configured: {
+    es: 'El modo AI no está disponible en este momento. Intenta más tarde.',
+    en: 'AI mode is not available right now. Please try again later.',
+  },
+};
+
+function sendError(response: VercelResponse, status: number, code: ErrorCode, language: Lang) {
+  return response.status(status).json({ error: ERROR_MESSAGES[code][language], code });
+}
+
+// Rate limiting is in-memory and per warm serverless instance: best effort only.
+// Cold starts and parallel instances each have their own counters, so a robust
+// limit needs an external store (e.g. Upstash/Vercel KV). Rejected requests count too.
+const ipHits = new Map<string, number[]>();
+let globalHits: number[] = [];
+
+function pruneHits(hits: number[], now: number) {
+  let start = 0;
+  while (start < hits.length && now - hits[start] >= RATE_WINDOW_MS) start++;
+  return start === 0 ? hits : hits.slice(start);
+}
+
+/** Registers a hit; returns seconds to wait if the request must be rejected, else 0. */
+function registerHit(ip: string, now: number): number {
+  globalHits = pruneHits(globalHits, now);
+  globalHits.push(now);
+
+  const hits = pruneHits(ipHits.get(ip) ?? [], now);
+  hits.push(now);
+  ipHits.set(ip, hits);
+
+  // Keep the map bounded: drop stale entries, then the oldest ones if still too big.
+  if (ipHits.size > RATE_MAX_TRACKED_IPS) {
+    for (const [key, value] of ipHits) {
+      if (now - value[value.length - 1] >= RATE_WINDOW_MS) ipHits.delete(key);
+    }
+    while (ipHits.size > RATE_MAX_TRACKED_IPS) {
+      const oldest = ipHits.keys().next().value;
+      if (oldest === undefined) break;
+      ipHits.delete(oldest);
+    }
+  }
+
+  let oldestInWindow = 0;
+  if (hits.length > RATE_MAX_PER_IP) oldestInWindow = hits[0];
+  else if (globalHits.length > RATE_MAX_GLOBAL) oldestInWindow = globalHits[0];
+  if (!oldestInWindow) return 0;
+
+  return Math.max(1, Math.ceil((oldestInWindow + RATE_WINDOW_MS - now) / 1000));
+}
+
+function getClientIp(request: VercelRequest) {
+  const forwarded = normalizeHeaderValue(request.headers['x-forwarded-for']).split(',')[0]?.trim();
+  if (forwarded) return forwarded;
+  return normalizeHeaderValue(request.headers['x-real-ip']).trim() || 'unknown';
+}
+
+function isSameHostOrigin(request: VercelRequest) {
+  const origin = normalizeHeaderValue(request.headers.origin).trim();
+  if (!origin) return false;
+
+  const requestHost = (
+    normalizeHeaderValue(request.headers['x-forwarded-host']).split(',')[0]?.trim() ||
+    normalizeHeaderValue(request.headers.host).trim()
+  ).toLowerCase();
+  if (!requestHost) return false;
+
+  try {
+    return new URL(origin).host.toLowerCase() === requestHost;
+  } catch {
+    return false;
+  }
+}
+
 export default async function handler(request: VercelRequest, response: VercelResponse) {
   response.setHeader('Content-Type', 'application/json');
 
   if (request.method !== 'POST') {
-    return response.status(405).json({ error: 'Method not allowed.' });
+    return response.status(405).json({ error: 'Method not allowed.', code: 'bad_request' });
+  }
+
+  // Only used to localize rejections; the payload itself is validated after the rate limit.
+  const requestBody =
+    typeof request.body === 'string'
+      ? safeJsonParse<{ messages?: unknown; language?: 'es' | 'en' }>(request.body)
+      : (request.body as { messages?: unknown; language?: 'es' | 'en' } | null | undefined);
+  const language: Lang = requestBody?.language === 'en' ? 'en' : 'es';
+
+  const retryAfter = registerHit(getClientIp(request), Date.now());
+  if (retryAfter > 0) {
+    response.setHeader('Retry-After', String(retryAfter));
+    return sendError(response, 429, 'rate_limited', language);
+  }
+
+  if (!isSameHostOrigin(request)) {
+    return sendError(response, 403, 'forbidden_origin', language);
   }
 
   try {
-    const requestBody =
-      typeof request.body === 'string'
-        ? safeJsonParse<{ messages?: unknown, language?: 'es' | 'en' }>(request.body)
-        : request.body;
     const messages = requestBody?.messages;
-    const language = requestBody?.language === 'en' ? 'en' : 'es';
 
     if (!isChatMessageArray(messages) || messages.length === 0) {
-      return response.status(400).json({ error: 'Invalid payload. Expected a non-empty messages array.' });
+      return sendError(response, 400, 'bad_request', language);
     }
 
     const trimmedMessages = messages
@@ -212,7 +340,12 @@ export default async function handler(request: VercelRequest, response: VercelRe
       .filter((message) => message.content.length > 0);
 
     if (trimmedMessages.length === 0) {
-      return response.status(400).json({ error: 'No valid messages were provided.' });
+      return sendError(response, 400, 'bad_request', language);
+    }
+
+    const totalChars = trimmedMessages.reduce((sum, message) => sum + message.content.length, 0);
+    if (trimmedMessages.some((message) => message.content.length > MAX_MESSAGE_CHARS) || totalChars > MAX_TOTAL_CHARS) {
+      return sendError(response, 413, 'too_long', language);
     }
 
     const reply = await fetchOpenRouterReply(trimmedMessages, language, resolveAppUrl(request));
@@ -228,6 +361,7 @@ export default async function handler(request: VercelRequest, response: VercelRe
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unexpected server error.';
 
+    // Detail stays server-side only; never log message contents.
     console.error('[api/chat] request failed', {
       message,
       method: request.method,
@@ -241,17 +375,13 @@ export default async function handler(request: VercelRequest, response: VercelRe
     });
 
     if (message === 'OPENROUTER_API_KEY_MISSING') {
-      return response.status(500).json({ error: 'Missing OPENROUTER_API_KEY on the server.' });
+      return sendError(response, 500, 'not_configured', language);
     }
 
-    if (message.includes('aborted')) {
-      return response.status(504).json({ error: 'The AI request timed out. Please try again.' });
+    if ((error instanceof Error && error.name === 'AbortError') || message.includes('aborted')) {
+      return sendError(response, 504, 'timeout', language);
     }
 
-    if (message.includes('Unexpected token')) {
-      return response.status(400).json({ error: 'Invalid JSON payload.' });
-    }
-
-    return response.status(500).json({ error: message });
+    return sendError(response, 502, 'upstream_error', language);
   }
 }

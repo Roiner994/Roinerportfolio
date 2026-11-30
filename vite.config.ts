@@ -67,7 +67,9 @@ function apiChatDevMiddleware() {
           for await (const chunk of req) {
             chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk)
           }
-          const body = JSON.parse(Buffer.concat(chunks).toString())
+          const rawBody = Buffer.concat(chunks).toString()
+          let body: unknown = rawBody
+          try { body = JSON.parse(rawBody) } catch { /* handler treats raw string as bad_request */ }
 
           // Build a minimal request/response adapter matching the VercelRequest/VercelResponse interface
           const fakeReq = {
@@ -75,8 +77,11 @@ function apiChatDevMiddleware() {
             body,
             headers: {
               host: req.headers.host,
+              origin: req.headers.origin,
+              referer: req.headers.referer,
               'x-forwarded-host': req.headers.host,
               'x-forwarded-proto': 'http',
+              'x-forwarded-for': req.socket.remoteAddress ?? 'unknown',
             },
           }
           const fakeRes = {
