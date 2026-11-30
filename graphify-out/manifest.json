@@ -30,8 +30,8 @@
     "semantic_hash": ""
   },
   "src/app/App.tsx": {
-    "mtime": 1792026672.1284955,
-    "seen": 1792114121.3563929,
+    "mtime": 1792450635.5981634,
+    "seen": 1796051996.076274,
     "ast_hash": "68c7abb7be7449794a658db9cd0aa7fc",
     "semantic_hash": ""
   },
@@ -360,8 +360,8 @@
     "semantic_hash": ""
   },
   "src/app/components/hero/TerminalPanel.tsx": {
-    "mtime": 1792334175.0,
-    "seen": 1792442174.708519,
+    "mtime": 1792442625.453291,
+    "seen": 1796051996.076283,
     "ast_hash": "af98a5430d2e2a72b3e0451dd933007e",
     "semantic_hash": ""
   },
@@ -408,9 +408,9 @@
     "semantic_hash": ""
   },
   "src/data/portfolioProfile.ts": {
-    "mtime": 1792250765.780927,
-    "seen": 1792442174.708547,
-    "ast_hash": "2b010c42d1aeed4721c9d5ccd7dbeff0",
+    "mtime": 1796053421.014159,
+    "seen": 1796053438.146379,
+    "ast_hash": "8cff85570d9f45fd4d153cdc1b125b86",
     "semantic_hash": ""
   },
   "index.html": {
@@ -462,15 +462,15 @@
     "semantic_hash": ""
   },
   "public/Roiner-Hernandez-cv-es.pdf": {
-    "mtime": 1781640464.8591974,
-    "seen": 1791849225.811689,
-    "ast_hash": "2742159c4c7d015a9b793290ce4256ed",
+    "mtime": 1796052506.0610938,
+    "seen": 1796052508.002038,
+    "ast_hash": "0b8ed6044677c818e20f3c9f264895ea",
     "semantic_hash": ""
   },
   "public/Roiner-Hernandez-cv-en.pdf": {
-    "mtime": 1781639900.7041614,
-    "seen": 1791849225.811689,
-    "ast_hash": "353a637482f39cf4a094796e112fbecd",
+    "mtime": 1796052506.6952376,
+    "seen": 1796052508.002037,
+    "ast_hash": "2e60ac60de013a02e80ef77e4cd9266c",
     "semantic_hash": ""
   },
   "assets-projects/flashcardia/Screenshot 2026-02-20 at 10.06.47\u202fPM.png": {
@@ -852,8 +852,8 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1778688155.8794205,
-    "seen": 1791849225.811647,
+    "mtime": 1792450635.5980513,
+    "seen": 1796051996.076272,
     "ast_hash": "129369fd6131a55b2a6f336cc034fc7d",
     "semantic_hash": ""
   },
@@ -1038,8 +1038,8 @@
     "semantic_hash": ""
   },
   "src/app/components/hero/HeroVideo.tsx": {
-    "mtime": 1792442162.5769668,
-    "seen": 1792442174.7085178,
+    "mtime": 1792442630.0883374,
+    "seen": 1796051996.076282,
     "ast_hash": "6888cf48f0d5b8e08036c4b075d27483",
     "semantic_hash": ""
   },
@@ -1110,14 +1110,14 @@
     "semantic_hash": ""
   },
   "src/app/components/hero/AiTerminalView.tsx": {
-    "mtime": 1792290981.0,
-    "seen": 1792442174.708513,
+    "mtime": 1792442625.4522984,
+    "seen": 1796051996.076278,
     "ast_hash": "1092c0953c6e2ad1d1478c5f2ca6cf71",
     "semantic_hash": ""
   },
   "src/app/components/hero/contactAiTransition.ts": {
-    "mtime": 1792290407.0,
-    "seen": 1792442174.708519,
+    "mtime": 1792442625.4536376,
+    "seen": 1796051996.076284,
     "ast_hash": "7352da12014f897e45d98b3270983c32",
     "semantic_hash": ""
   },
@@ -1128,8 +1128,8 @@
     "semantic_hash": ""
   },
   "src/app/components/hero/projectsContactTransition.ts": {
-    "mtime": 1792290373.0,
-    "seen": 1792442174.70852,
+    "mtime": 1792442625.453937,
+    "seen": 1796051996.076285,
     "ast_hash": "b60085ec81647a587ef3c8ef5e0b755a",
     "semantic_hash": ""
   },
@@ -1365,6 +1365,48 @@
     "mtime": 1792249257.526146,
     "seen": 1792442174.708631,
     "ast_hash": "78be3afa497719033e3bbde238f974b9",
+    "semantic_hash": ""
+  },
+  "public/projects/goscale/09-tablero-tarjetas-rechazadas.webp": {
+    "mtime": 1796053376.0480297,
+    "seen": 1796053438.146425,
+    "ast_hash": "fe841947773ae0fa50f79edc6e3e6464",
+    "semantic_hash": ""
+  },
+  "public/projects/goscale/10-seguimiento-cuotas.webp": {
+    "mtime": 1796053376.1347613,
+    "seen": 1796053438.146425,
+    "ast_hash": "5fc4bcb5b3d3996f0f77a5a6c5bafc66",
+    "semantic_hash": ""
+  },
+  "public/projects/goscale/11-integraciones-hotmart.webp": {
+    "mtime": 1796053376.224174,
+    "seen": 1796053438.1464262,
+    "ast_hash": "5ed41f4119fe1be333ef4916e6813220",
+    "semantic_hash": ""
+  },
+  "public/projects/plunkton/10-simulador-inmobiliaria.webp": {
+    "mtime": 1796053375.9622211,
+    "seen": 1796053438.146435,
+    "ast_hash": "d195e238c874c951921d8c0cdf9cc187",
+    "semantic_hash": ""
+  },
+  "public/projects/plunkton/11-gestion-pilot-crm.webp": {
+    "mtime": 1796053375.7894192,
+    "seen": 1796053438.1464362,
+    "ast_hash": "2234c52ebfe4eeee8e3d0f759aba1974",
+    "semantic_hash": ""
+  },
+  "public/projects/plunkton/demo-crm-pilot-poster.webp": {
+    "mtime": 1796053375.8702466,
+    "seen": 1796053438.1464362,
+    "ast_hash": "b425a2720c89fbc465a0c472c94f2e80",
+    "semantic_hash": ""
+  },
+  "public/projects/plunkton/demo-crm-pilot.mp4": {
+    "mtime": 1796053375.4976947,
+    "seen": 1796053438.146469,
+    "ast_hash": "3cf226e6f578348d6a4156d3bcd17289",
     "semantic_hash": ""
   }
 }

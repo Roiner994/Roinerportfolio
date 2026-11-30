@@ -130,13 +130,13 @@ const experienceDataEs: ExperienceEntry[] = [
     period: "Junio 2026 - Presente",
     location: "Remoto",
     description:
-      "Desarrollo full stack e IA de Plunkton, una plataforma de ventas con IA para concesionarios de autos en producción.",
+      "Desarrollo full stack e IA de Plunkton, una plataforma multi-vertical de ventas y orquestación operativa con IA en producción (concesionarias e inmobiliarias).",
     highlights: [
-      "Asistente de ventas con IA que atiende leads por WhatsApp, Instagram y chat web y puntúa la intención de compra.",
-      "CRM multi-tenant con resúmenes de leads por IA, cola de prioridad y derivación al vendedor indicado.",
-      "Integraciones con Meta Cloud API/Twilio, Instagram y sincronización bidireccional con Pilot CRM.",
+      "Asistentes de IA (ventas, planes financiados, postventa y búsqueda de catálogo con pgvector) en WhatsApp, Instagram, Facebook, chat y formularios web.",
+      "CRM multi-tenant con resúmenes de leads por IA, cola de prioridad, enlaces de acción para vendedores con SLA y servidor MCP de solo lectura para métricas y auditoría.",
+      "Integraciones con Meta Cloud API/Twilio e Instagram API, y conexión y gestión directa de CRMs externos (Pilot CRM y Tokko Broker): alta y calificación de leads, asignación de vendedores, notas y sincronización bidireccional.",
     ],
-    tech: ["Django", "Vue 3", "Celery", "LiteLLM", "n8n", "PostgreSQL"],
+    tech: ["Django", "Vue 3", "Celery", "LiteLLM", "n8n", "PostgreSQL", "pgvector", "MCP"],
   },
   {
     company: "ucrop.it",
@@ -183,13 +183,13 @@ const experienceDataEn: ExperienceEntry[] = [
     period: "June 2026 - Present",
     location: "Remote",
     description:
-      "Full stack and AI development of Plunkton, an AI sales platform for car dealerships running in production.",
+      "Full stack and AI development of Plunkton, a multi-vertical AI sales and operations platform running in production (automotive dealerships and real estate).",
     highlights: [
-      "AI sales assistant that answers leads on WhatsApp, Instagram, and web chat and scores purchase intent.",
-      "Multi-tenant CRM with AI lead summaries, a priority queue, and handoff to the right salesperson.",
-      "Integrations with Meta Cloud API/Twilio, Instagram, and two-way Pilot CRM sync.",
+      "AI assistants (sales, financing plans, post-sale cadences, and pgvector catalog search) across WhatsApp, Instagram, Facebook, web chat, and web forms.",
+      "Multi-tenant CRM with AI lead summaries, priority queues, SLA-tracked vendor action links, and a read-only MCP server for KPIs and conversation auditing.",
+      "Integrations with Meta Cloud API/Twilio and Instagram API, plus direct connection and management of external CRMs (Pilot CRM and Tokko Broker): lead creation, qualification, seller assignment, timeline notes, and two-way sync.",
     ],
-    tech: ["Django", "Vue 3", "Celery", "LiteLLM", "n8n", "PostgreSQL"],
+    tech: ["Django", "Vue 3", "Celery", "LiteLLM", "n8n", "PostgreSQL", "pgvector", "MCP"],
   },
   {
     company: "ucrop.it",
@@ -393,26 +393,43 @@ const projectEntriesEs: ProjectEntry[] = [
     subtitle: "DE CHATS DISPERSOS A LEADS CALIFICADOS CON IA.",
     category: "Platform",
     role:
-      "IA conversacional, captación de leads multicanal y CRM multi-tenant para concesionarios de autos.",
+      "IA conversacional, captación de leads multicanal y CRM multi-tenant para concesionarias e inmobiliarias.",
     impact:
       "Convierte conversaciones dispersas en leads calificados y priorizados, listos para que un vendedor los tome.",
     presentation: "media-first",
     galleryVariant: "landscape",
     building: true,
     description:
-      "Plataforma de ventas con IA para concesionarios de autos, en producción: un asistente atiende leads por WhatsApp, Instagram y chat web, y un CRM los deriva al vendedor indicado.",
+      "Plataforma multi-vertical de ventas y operación con IA en producción (concesionarias e inmobiliarias): asistentes atienden leads por WhatsApp, Instagram, Facebook y web, y un CRM los deriva al vendedor indicado.",
     highlights: [
-      "Asistente IA: Responde sobre modelos y stock, puntúa la intención de compra y registra los productos que le interesan a cada lead.",
-      "CRM inteligente: Resúmenes de leads con IA y un próximo paso sugerido, una cola de prioridad y un dashboard de conversión.",
-      "Canales: WhatsApp (Meta Cloud API o Twilio), DMs y respuestas a comentarios de Instagram, widget de chat web, sincronización bidireccional con Pilot CRM y Tokko.",
-      "Multi-tenant y derivación: Cada concesionario gestiona su equipo, sucursales y catálogo; los leads llegan al vendedor indicado con aviso por WhatsApp.",
+      "Asistentes IA: Buscan en el catálogo con pgvector (autos, planes y propiedades), puntúan intención de compra y corren cadencias de postventa.",
+      "CRM inteligente: Resúmenes de leads con IA, próximo paso sugerido, enlaces de acción para vendedores con SLA y dashboard de conversión.",
+      "Canales y gestión de CRMs: WhatsApp (Meta Cloud API/Twilio), Instagram (DMs y comentarios), Facebook, chat/formularios web; se conecta y gestiona Pilot CRM y Tokko Broker (alta/calificación de leads, asignación, notas y sync bidireccional).",
+      "Multi-tenant y MCP: Arquitectura hexagonal por sucursal, equipo y catálogo JSONB, más servidor MCP de solo lectura para métricas y auditoría de conversaciones.",
     ],
-    tech: ["Django", "DRF", "Celery", "Vue 3", "n8n", "LiteLLM", "WhatsApp Cloud API", "Twilio", "Instagram API", "PostgreSQL", "pgvector"],
+    tech: ["Django", "DRF", "Celery", "Vue 3", "n8n", "LiteLLM", "PostgreSQL", "pgvector", "WhatsApp Cloud API", "Twilio", "Instagram API", "MCP"],
     gallery: [
       {
         type: "video",
         src: "/projects/plunkton/demo.mp4",
         caption: "Conversación real: la IA califica el lead y lo deriva a un vendedor",
+      },
+      {
+        type: "video",
+        src: "/projects/plunkton/demo-crm-pilot.mp4",
+        poster: "/projects/plunkton/demo-crm-pilot-poster.webp",
+        caption:
+          "Gestión directa del CRM: el vendedor califica, pospone y cierra desde el link de Plunkton y Pilot CRM se actualiza y verifica en vivo.",
+      },
+      {
+        src: "/projects/plunkton/10-simulador-inmobiliaria.webp",
+        caption:
+          "Vertical inmobiliaria y simulador de WhatsApp: el asistente muestra propiedades, botones interactivos y simula la derivación.",
+      },
+      {
+        src: "/projects/plunkton/11-gestion-pilot-crm.webp",
+        caption:
+          "Control de Pilot CRM desde Plunkton: grado de interés, seguimiento postergado, notas y timeline sincronizado.",
       },
       {
         src: "/projects/plunkton/01-leads-produccion-crop.webp",
@@ -478,21 +495,36 @@ const projectEntriesEs: ProjectEntry[] = [
     subtitle: "DE LA ESTRATEGIA A LA VENTA EN UN SOLO SISTEMA DE LANZAMIENTO.",
     category: "Platform",
     role:
-      "Plataforma de operación de lanzamientos con planificación guiada e integraciones de email, WhatsApp, checkouts y Meta Ads.",
+      "SaaS de operación de lanzamientos con copy por IA, analítica de tráfico/WhatsApp, gestión de ventas a cuotas y servidor MCP.",
     impact:
-      "Conecta cada etapa del lanzamiento en un flujo guiado, desde la planificación hasta los resultados de venta.",
+      "Conecta cada etapa del lanzamiento en un flujo guiado, desde la estrategia y el copy hasta la cobranza, finanzas y LTV.",
     presentation: "media-first",
     galleryVariant: "landscape",
     description:
-      "SaaS para lanzadores de productos digitales en LATAM que reúne todo un lanzamiento en un solo lugar: estrategia, oferta, copy, tráfico pago, captación por WhatsApp, finanzas y ventas.",
+      "SaaS multi-tenant para lanzadores digitales en LATAM que unifica estrategia, generación de copy con IA, tráfico pago, captación por WhatsApp, ventas a cuotas, finanzas y compradores (LTV).",
     highlights: [
-      "Flujo guiado: Cliente > Producto > Lanzamiento, organizado en seis pilares: Estratega, Copy, Tráfico, Plataformas, Finanzas y Ventas.",
-      "Planificación y métricas en vivo: Calcula fechas y CPL, con seguimiento planificado vs. real en todo el embudo.",
-      "Tráfico y WhatsApp Analytics: Dashboards de embudo, calidad de lead y presupuesto diario, con captación por WhatsApp desglosada por fuente.",
-      "Integraciones y finanzas: ConvertKit, Sendflow, Stripe, ThriveCart y Meta Ads; presupuesto vs. real, cuotas y roles Admin/Editor/Viewer.",
+      "Estrategia y Copy con IA: Flujo guiado Organización > Proyecto > Lanzamiento con generación de copy y guiones de anuncios por streaming (SSE).",
+      "Tráfico, Lead Score y WhatsApp: Rankings de campañas y públicos de Meta Ads con atribución real de compras, Lead Score por encuestas y captación por WhatsApp por fuente.",
+      "Ventas, Cuotas y Finanzas: Control de cuotas, carteras y comisiones de closers, tarjetas rechazadas, balance societario multimoneda y reembolsos desde la app.",
+      "Integraciones y servidor MCP: Hotmart, ThriveCart, Stripe, ConvertKit, Sendflow, ManyChat y Meta Ads, más servidor MCP para consultar métricas en vivo desde agentes de IA.",
     ],
-    tech: ["NestJS", "React", "TypeScript", "Vite", "Cloudflare Pages", "Meta Ads API", "Stripe", "ThriveCart", "ConvertKit"],
+    tech: ["NestJS", "React", "TypeScript", "Vite", "Supabase", "Cloudflare Pages", "Meta Ads API", "Hotmart", "Stripe", "ThriveCart", "MCP"],
     gallery: [
+      {
+        src: "/projects/goscale/09-tablero-tarjetas-rechazadas.webp",
+        caption:
+          "Tablero Kanban de tarjetas rechazadas: seguimiento por estado, responsable, notas e historial de recuperación.",
+      },
+      {
+        src: "/projects/goscale/10-seguimiento-cuotas.webp",
+        caption:
+          "Recolección de cuotas: KPIs de cobranza en vivo, filtros por closer/pasarela/país y estado de cada plan de pagos.",
+      },
+      {
+        src: "/projects/goscale/11-integraciones-hotmart.webp",
+        caption:
+          "Integraciones del producto y acceso MCP: ConvertKit, Sendflow, Stripe, ThriveCart y Hotmart (ventas y reembolsos).",
+      },
       {
         src: "/projects/goscale/01-whatsapp-analytics-crop.webp",
         caption:
@@ -795,26 +827,43 @@ const projectEntriesEn: ProjectEntry[] = [
     subtitle: "FROM SCATTERED CHATS TO QUALIFIED LEADS WITH AI.",
     category: "Platform",
     role:
-      "Conversational AI, multichannel lead capture, and a multi-tenant CRM for car dealerships.",
+      "Conversational AI, multichannel lead capture, and a multi-tenant CRM for car dealerships and real estate.",
     impact:
       "Turns scattered conversations into qualified, prioritized leads that are ready for a salesperson.",
     presentation: "media-first",
     galleryVariant: "landscape",
     building: true,
     description:
-      "AI sales platform for car dealerships, in production: an assistant answers leads on WhatsApp, Instagram, and web chat, and a CRM routes them to the right salesperson.",
+      "Multi-vertical AI sales and operations platform in production (car dealerships and real estate): AI assistants handle WhatsApp, Instagram, Facebook, and web leads while a CRM routes them to the right salesperson.",
     highlights: [
-      "AI Assistant: Answers model and stock questions, scores purchase intent, and records each lead’s product interests.",
-      "Smart CRM: AI lead summaries with a suggested next step, a priority queue, and a conversion dashboard.",
-      "Channels: WhatsApp (Meta Cloud API or Twilio), Instagram DMs and comment replies, a web chat widget, two-way Pilot CRM sync, and Tokko.",
-      "Multi-tenant Handoff: Each dealership runs its own team, branches, and catalog; leads go to the right salesperson with a WhatsApp alert.",
+      "AI Assistants: Semantic catalog search with pgvector (vehicles, financing plans, properties), purchase-intent scoring, and automated post-sale cadences.",
+      "Smart CRM: AI lead summaries, suggested next steps, SLA-tracked vendor action links, and a conversion dashboard.",
+      "Channels & CRM Management: WhatsApp (Meta Cloud API/Twilio), Instagram DMs & comment replies, Facebook, web chat/forms; connects to and manages Pilot CRM and Tokko Broker (lead creation/qualification, assignment, notes, and two-way sync).",
+      "Multi-tenant & MCP: Hexagonal architecture scoped by branch, team, and JSONB product catalog, plus a read-only MCP server for KPIs and conversation auditing.",
     ],
-    tech: ["Django", "DRF", "Celery", "Vue 3", "n8n", "LiteLLM", "WhatsApp Cloud API", "Twilio", "Instagram API", "PostgreSQL", "pgvector"],
+    tech: ["Django", "DRF", "Celery", "Vue 3", "n8n", "LiteLLM", "PostgreSQL", "pgvector", "WhatsApp Cloud API", "Twilio", "Instagram API", "MCP"],
     gallery: [
       {
         type: "video",
         src: "/projects/plunkton/demo.mp4",
         caption: "Real conversation: AI qualifies the lead and hands it off to a salesperson",
+      },
+      {
+        type: "video",
+        src: "/projects/plunkton/demo-crm-pilot.mp4",
+        poster: "/projects/plunkton/demo-crm-pilot-poster.webp",
+        caption:
+          "Direct CRM management: the salesperson qualifies, postpones, and closes from Plunkton’s link while Pilot CRM updates and verifies live.",
+      },
+      {
+        src: "/projects/plunkton/10-simulador-inmobiliaria.webp",
+        caption:
+          "Real-estate vertical & WhatsApp simulator: the AI assistant shares properties, interactive buttons, and handoff preview.",
+      },
+      {
+        src: "/projects/plunkton/11-gestion-pilot-crm.webp",
+        caption:
+          "Managing Pilot CRM from Plunkton: interest scoring, postponed follow-ups, notes, and a live synced timeline.",
       },
       {
         src: "/projects/plunkton/01-leads-produccion-crop.webp",
@@ -880,21 +929,36 @@ const projectEntriesEn: ProjectEntry[] = [
     subtitle: "FROM STRATEGY TO SALES IN ONE LAUNCH SYSTEM.",
     category: "Platform",
     role:
-      "Launch operations platform with guided planning and integrations for email, WhatsApp, checkouts, and Meta Ads.",
+      "Launch operations SaaS with AI copywriting, live traffic/WhatsApp analytics, installment & refund management, and an MCP server.",
     impact:
-      "Connects every stage of a launch in one guided flow, from planning to sales results.",
+      "Connects every stage of a launch in one guided flow, from strategy and copy to billing, finance, and buyer LTV.",
     presentation: "media-first",
     galleryVariant: "landscape",
     description:
-      "SaaS for digital product launchers in LATAM that runs a whole launch in one place: strategy, offer, copy, paid traffic, WhatsApp capture, finance, and sales.",
+      "Multi-tenant SaaS for LATAM digital product launchers unifying strategy, AI copy generation, paid traffic, WhatsApp capture, installment sales, finance, and buyer LTV.",
     highlights: [
-      "Guided Flow: Client > Product > Launch, organized in six pillars: Strategist, Copy, Traffic, Platforms, Finance, and Sales.",
-      "Planning & Live Metrics: Calculates dates and CPL, with planned vs. actual tracking across the funnel.",
-      "Traffic & WhatsApp Analytics: Funnel, lead-quality, and daily budget dashboards, with WhatsApp capture broken down by source.",
-      "Integrations & Finance: ConvertKit, Sendflow, Stripe, ThriveCart, and Meta Ads; budget vs. actual, installments, and Admin/Editor/Viewer roles.",
+      "Strategy & AI Copy: Guided Organization > Project > Launch workflow with streaming (SSE) AI copy and ad-script generation.",
+      "Traffic, Lead Score & WhatsApp: Meta Ads campaign and audience rankings with real buyer revenue attribution, survey Lead Score, and WhatsApp capture analytics by source.",
+      "Sales, Installments & Finance: Installment tracking, closer portfolios & commissions, declined-card recovery, multi-currency partner balance, and in-app refunds.",
+      "Integrations & MCP Server: Hotmart, ThriveCart, Stripe, ConvertKit, Sendflow, ManyChat, and Meta Ads, plus an MCP server so AI agents can query live launch metrics.",
     ],
-    tech: ["NestJS", "React", "TypeScript", "Vite", "Cloudflare Pages", "Meta Ads API", "Stripe", "ThriveCart", "ConvertKit"],
+    tech: ["NestJS", "React", "TypeScript", "Vite", "Supabase", "Cloudflare Pages", "Meta Ads API", "Hotmart", "Stripe", "ThriveCart", "MCP"],
     gallery: [
+      {
+        src: "/projects/goscale/09-tablero-tarjetas-rechazadas.webp",
+        caption:
+          "Declined-card recovery Kanban board: track status, assigned closer, notes, and recovery history.",
+      },
+      {
+        src: "/projects/goscale/10-seguimiento-cuotas.webp",
+        caption:
+          "Installment tracking: live collection KPIs, filters by closer/gateway/country, and payment-plan progress.",
+      },
+      {
+        src: "/projects/goscale/11-integraciones-hotmart.webp",
+        caption:
+          "Product integrations & MCP access: ConvertKit, Sendflow, Stripe, ThriveCart, and Hotmart (sales and refunds).",
+      },
       {
         src: "/projects/goscale/01-whatsapp-analytics-crop.webp",
         caption:
