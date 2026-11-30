@@ -29,7 +29,6 @@ export type AboutData = {
   };
   education: string;
   status: string;
-  birthDate: string;
   phone: string;
   remoteOnly: boolean;
   willingToRelocate: boolean;
@@ -144,7 +143,11 @@ const experienceDataEs: ExperienceEntry[] = [
     period: "2021 - Mayo 2026",
     location: "Argentina",
     description:
-      "Diseñé y desarrollé como Full Stack la plataforma líder en trazabilidad agrícola y sostenibilidad. Implementé sistemas de inteligencia verificada para el análisis de carteras de productores, desde riesgos regionales hasta el nivel de parcela individual. Lideré técnicamente la evolución del producto con React y TypeScript.",
+      "Desarrollo full stack de la plataforma líder en trazabilidad agrícola y sostenibilidad.",
+    highlights: [
+      "Sistemas de inteligencia verificada para el análisis de carteras de productores, desde riesgos regionales hasta el nivel de parcela individual.",
+      "Lideré técnicamente la evolución del producto con React y TypeScript.",
+    ],
     tech: ["React", "TypeScript", "Node.js", "SQL", "AWS"],
   },
   {
@@ -197,7 +200,11 @@ const experienceDataEn: ExperienceEntry[] = [
     period: "2021 - May 2026",
     location: "Argentina",
     description:
-      "Architected and developed, as a full stack engineer, the leading agricultural traceability and sustainability platform. Implemented verified intelligence systems for producer portfolio analysis, from regional risks down to the plot level. Led the technical evolution of the product using React and TypeScript.",
+      "Full stack development of the leading agricultural traceability and sustainability platform.",
+    highlights: [
+      "Built verified intelligence systems for producer portfolio analysis, from regional risks down to the plot level.",
+      "Led the technical evolution of the product with React and TypeScript.",
+    ],
     tech: ["React", "TypeScript", "Node.js", "SQL", "AWS"],
   },
   {
@@ -246,6 +253,7 @@ const aboutDataEs: AboutData = {
       "React",
       "Next.js",
       "React Native",
+      "Vue 3",
       "TypeScript",
       "Tailwind",
       "GraphQL",
@@ -254,17 +262,19 @@ const aboutDataEs: AboutData = {
       "Node.js",
       "Python",
       "FastAPI",
+      "Django",
+      "PostgreSQL",
+      "Celery",
       "REST APIs",
       "SQL",
       "NoSQL",
       "AWS",
       "Firebase",
     ],
-    tools_ia: ["Git", "Docker", "AI Agents", "MCPs", "n8n", "LLMs"],
+    tools_ia: ["Git", "Docker", "AI Agents", "MCPs", "n8n", "LLMs", "pgvector", "LiteLLM"],
   },
   education: "Ingeniería en Informática (UNEG)",
   status: "OPEN_FOR_NEW_PROJECTS",
-  birthDate: "15/05/1994",
   phone: "+584148589600",
   remoteOnly: true,
   willingToRelocate: true,
@@ -301,6 +311,7 @@ const aboutDataEn: AboutData = {
       "React",
       "Next.js",
       "React Native",
+      "Vue 3",
       "TypeScript",
       "Tailwind",
       "GraphQL",
@@ -309,17 +320,19 @@ const aboutDataEn: AboutData = {
       "Node.js",
       "Python",
       "FastAPI",
+      "Django",
+      "PostgreSQL",
+      "Celery",
       "REST APIs",
       "SQL",
       "NoSQL",
       "AWS",
       "Firebase",
     ],
-    tools_ia: ["Git", "Docker", "AI Agents", "MCPs", "n8n", "LLMs"],
+    tools_ia: ["Git", "Docker", "AI Agents", "MCPs", "n8n", "LLMs", "pgvector", "LiteLLM"],
   },
   education: "Computer Engineering (UNEG)",
   status: "OPEN_FOR_NEW_PROJECTS",
-  birthDate: "15/05/1994",
   phone: "+584148589600",
   remoteOnly: true,
   willingToRelocate: true,
@@ -1276,22 +1289,11 @@ export function buildPortfolioKnowledgeContext(language: "es" | "en" = "es") {
   const data = portfolioData[language];
   const { about, cv, experience, projects } = data;
 
-  const birthDate = new Date("1994-05-15");
-  const today = new Date();
-  let age = today.getFullYear() - birthDate.getFullYear();
-  const m = today.getMonth() - birthDate.getMonth();
-  if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
-    age--;
-  }
-
   const translations = {
     es: {
       name: "Nombre",
       role: "Rol",
       bio: "Bio",
-      birth: "Fecha de Nacimiento",
-      age: "Edad",
-      years: "años",
       location: "Ubicacion",
       email: "Email",
       phone: "Telefono",
@@ -1314,9 +1316,6 @@ export function buildPortfolioKnowledgeContext(language: "es" | "en" = "es") {
       name: "Name",
       role: "Role",
       bio: "Bio",
-      birth: "Birth Date",
-      age: "Age",
-      years: "years old",
       location: "Location",
       email: "Email",
       phone: "Phone",
@@ -1343,7 +1342,6 @@ export function buildPortfolioKnowledgeContext(language: "es" | "en" = "es") {
     `${t.name}: ${about.name}`,
     `${t.role}: ${about.title}`,
     `${t.bio}: ${about.bio}`,
-    `${t.birth}: ${about.birthDate} (${t.age}: ${age} ${t.years})`,
     `${t.location}: ${about.location}`,
     `${t.email}: ${about.email}`,
     `${t.phone}: ${about.phone} (${t.ws})`,

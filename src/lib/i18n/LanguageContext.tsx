@@ -35,7 +35,7 @@ const uiStrings = {
     'SUGGESTED_Q4': '¿Qué proyecto muestra mejor su experiencia full stack?',
     'SUGGESTED_Q5': '¿Está disponible para nuevas oportunidades?',
     'SUGGESTED_Q6': '¿Qué valor puede aportar Roiner a tu equipo?',
-    'HERO_TITLE': 'Ingeniero de Software',
+    'HERO_TITLE': 'Ingeniero Full Stack e IA',
     'HERO_SUBTITLE': 'Me gusta construir productos que resuelvan problemas reales. Combino frontend, backend y pensamiento de producto para transformar ideas complejas en experiencias simples, útiles y escalables.',
     'SYSTEM_ACTIVE': 'Sistema Neural Activo',
     'HERO_ORCHESTRATOR_HEADLINE': 'Orquesto agentes de IA — Claude, GPT, Gemini y Cursor — para lanzar productos reales.',
@@ -88,8 +88,8 @@ const uiStrings = {
     'DIGITAL_GUIDE': 'Guía Digital',
     'SESSION': 'Sesión',
     'LAST_LOGIN': 'Último acceso',
-    'WELCOME_WORKSPACE': 'Bienvenido a mi espacio neuronal. ¿Cómo puedo ayudarte hoy?',
-    'SYSTEM_READY_NAVIGATION': 'Sistema listo. Usa el terminal de abajo para navegar o haz clic en un comando.',
+    'WELCOME_WORKSPACE': 'Construyo productos full stack y agentes de IA en producción.',
+    'SYSTEM_READY_NAVIGATION': 'Elige una sección o escribe un comando.',
     'CURRICULUM_VITAE': 'Curriculum Vitae',
     'PROFESSIONAL_PROFILE': 'Perfil Profesional_v8.4',
     'ASSET_TERMINAL': 'Terminal de activos',
@@ -130,7 +130,7 @@ const uiStrings = {
     'SUGGESTED_Q4': 'Which project best shows his full stack experience?',
     'SUGGESTED_Q5': 'Is he available for new opportunities?',
     'SUGGESTED_Q6': 'What value can Roiner bring to your team?',
-    'HERO_TITLE': 'Software Engineer',
+    'HERO_TITLE': 'Full Stack & AI Engineer',
     'HERO_SUBTITLE': 'I like building products that solve real problems. I combine frontend, backend, and product thinking to transform complex ideas into simple, useful, and scalable experiences.',
     'SYSTEM_ACTIVE': 'Neural System Active',
     'HERO_ORCHESTRATOR_HEADLINE': 'I orchestrate AI agents — Claude, GPT, Gemini and Cursor — to ship real products.',
@@ -183,8 +183,8 @@ const uiStrings = {
     'DIGITAL_GUIDE': 'Digital Guide',
     'SESSION': 'Session',
     'LAST_LOGIN': 'Last login',
-    'WELCOME_WORKSPACE': 'Welcome to my neural workspace. How can I assist your exploration today?',
-    'SYSTEM_READY_NAVIGATION': 'System ready. Use the terminal below to navigate or click a command.',
+    'WELCOME_WORKSPACE': 'I build full stack products and AI agents running in production.',
+    'SYSTEM_READY_NAVIGATION': 'Pick a section or type a command.',
     'CURRICULUM_VITAE': 'Curriculum Vitae',
     'PROFESSIONAL_PROFILE': 'Professional Profile_v8.4',
     'ASSET_TERMINAL': 'Asset Terminal',
@@ -241,8 +241,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   useEffect(() => {
     document.title =
       language === 'es'
-        ? 'Roiner Hernandez | Portafolio'
-        : 'Roiner Hernandez | Portfolio';
+        ? 'Roiner Hernandez — Ingeniero Full Stack e IA'
+        : 'Roiner Hernandez — Full Stack & AI Engineer';
   }, [language]);
 
   const toggleLanguage = () => {
