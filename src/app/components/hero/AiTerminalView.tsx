@@ -138,7 +138,7 @@ function ThinkingLine({ label }: { label: string }) {
       <span className="inline-block w-[1ch] text-center">
         {SPINNER[frame % SPINNER.length]}
       </span>
-      <span className="text-[#00d492]">{label}</span>
+      <span className="text-accent-bright">{label}</span>
       <span className="text-zinc-600">({seconds}s)</span>
     </div>
   );
@@ -367,10 +367,10 @@ export function AiTerminalView({
             <RoinerBanner delay={entranceDelay} />
             <div
               data-ai-banner
-              className="max-w-full rounded-lg border border-[#00bc7d]/45 px-4 py-3 max-md:w-full max-md:px-3 max-md:py-2.5 sm:min-w-[26rem]"
+              className="max-w-full rounded-lg border border-accent/45 px-4 py-3 max-md:w-full max-md:px-3 max-md:py-2.5 sm:min-w-[26rem]"
             >
               <div className="text-zinc-200">
-                <span className="mr-2 text-[#00d492]">{SPINNER[1]}</span>
+                <span className="mr-2 text-accent-bright">{SPINNER[1]}</span>
                 {s.welcome} <span className="font-semibold text-white">ask-roiner</span>
               </div>
               <div className="mt-2 text-xs text-zinc-500 max-md:mt-1 max-md:text-[14px] max-md:leading-snug max-md:text-zinc-400">{s.intro}</div>
@@ -402,7 +402,7 @@ export function AiTerminalView({
               return (
                 <div key={m.id} data-ai-msg="assistant" className="flex gap-2 text-zinc-100">
                   <span
-                    className="shrink-0 select-none text-[#00d492]"
+                    className="shrink-0 select-none text-accent-bright"
                     data-ai-reply-target={m.id === lastAssistantId && holdReply ? "" : undefined}
                   >
                     {DOT}
@@ -440,11 +440,11 @@ export function AiTerminalView({
                       submit(q);
                     }}
                     className={`group flex w-fit max-w-full items-baseline gap-2 rounded px-2 py-0.5 text-left transition-colors max-md:min-h-11 max-md:w-full max-md:items-start max-md:border max-md:border-zinc-800 max-md:px-2.5 max-md:py-[9px] max-md:leading-snug ${
-                      active ? "bg-[#00bc7d]/10 text-[#00d492]" : "text-zinc-400 hover:text-zinc-200"
+                      active ? "bg-accent/10 text-accent-bright" : "text-zinc-400 hover:text-zinc-200"
                     }`}
                   >
-                    <span className={`w-[1ch] shrink-0 select-none ${active ? "text-[#00d492]" : "text-transparent"}`}>›</span>
-                    <span className={`shrink-0 ${active ? "text-[#00d492]" : "text-zinc-600"}`}>{i + 1}.</span>
+                    <span className={`w-[1ch] shrink-0 select-none ${active ? "text-accent-bright" : "text-transparent"}`}>›</span>
+                    <span className={`shrink-0 ${active ? "text-accent-bright" : "text-zinc-600"}`}>{i + 1}.</span>
                     <span className="min-w-0 break-words">{q}</span>
                   </button>
                 );
@@ -468,7 +468,7 @@ export function AiTerminalView({
                 src={a.src}
                 alt=""
                 draggable={false}
-                className={`h-12 w-12 object-contain ${isThinking ? "ai-mini-bounce" : ""}`}
+                className={`h-12 w-12 object-contain ${isThinking ? "ai-mini-hop" : ""}`}
                 style={{ imageRendering: "pixelated", animationDelay: `${i * 0.6}s` }}
               />
             ))}
@@ -478,7 +478,7 @@ export function AiTerminalView({
           {isSlash && (
             <div
               data-ai-slash-menu
-              className="absolute bottom-full left-0 right-0 mb-2 rounded-lg border border-zinc-800 bg-[#0c0c0e]/95 py-1.5 shadow-[0_-8px_30px_rgba(0,0,0,0.5)]"
+              className="absolute bottom-full left-0 right-0 mb-2 rounded-lg border border-zinc-800 bg-[#0c0c0e]/95 py-1.5"
             >
               {slashMatches.length === 0 ? (
                 <div className="px-3 py-1 text-zinc-600">{s.noMatch}</div>
@@ -494,7 +494,7 @@ export function AiTerminalView({
                       submit(`/${c.name}`);
                     }}
                     className={`flex w-full items-baseline gap-4 px-3 py-0.5 text-left ${
-                      i === slashIndex ? "bg-[#00bc7d]/10 text-[#00d492]" : "text-zinc-400"
+                      i === slashIndex ? "bg-accent/10 text-accent-bright" : "text-zinc-400"
                     }`}
                   >
                     <span className="w-[10ch] shrink-0">/{c.name}</span>
@@ -506,7 +506,7 @@ export function AiTerminalView({
           )}
           <div
             data-ai-input-box
-            className="flex items-center gap-2 rounded-lg border border-zinc-700/80 bg-[#0c0c0e] px-3 py-2.5 focus-within:border-[#00bc7d]/60"
+            className="flex items-center gap-2 rounded-lg border border-zinc-700/80 bg-[#0c0c0e] px-3 py-2.5 focus-within:border-accent/60"
           >
             <span className="shrink-0 select-none text-zinc-400">&gt;</span>
             <div className="relative min-w-0 flex-1">
@@ -527,7 +527,7 @@ export function AiTerminalView({
                 // Native caret (emerald): the visible text is always exactly the
                 // input value, the caret follows arrows / mid-text edits, and
                 // the placeholder starts right after the caret.
-                className="w-full bg-transparent font-mono text-zinc-100 caret-[#00d492] outline-none placeholder:text-zinc-600 disabled:opacity-60 max-md:-my-2.5 max-md:py-2.5 max-md:text-[16px]"
+                className="w-full bg-transparent font-mono text-zinc-100 caret-accent-bright outline-none placeholder:text-zinc-600 disabled:opacity-60 max-md:-my-2.5 max-md:py-2.5 max-md:text-[16px]"
               />
               {/* Zero-width anchor at the caret's start position (the input is
                   empty when AI mode opens): the CRT transition's dot lands here. */}
@@ -540,7 +540,7 @@ export function AiTerminalView({
           </div>
         </div>
         {showShortcuts ? (
-          <div className="mt-1.5 grid grid-cols-1 gap-x-8 px-1 text-[11px] text-zinc-500 sm:grid-cols-2">
+          <div className="mt-1.5 grid grid-cols-1 gap-x-8 px-1 text-xs text-zinc-500 sm:grid-cols-2">
             {s.shortcuts.map(([k, d]) => (
               <div key={k}>
                 <span className="text-zinc-300">{k}</span> <span>{d}</span>
@@ -548,7 +548,7 @@ export function AiTerminalView({
             ))}
           </div>
         ) : (
-          <div className="mt-1.5 px-1 text-[11px] text-zinc-600 max-md:text-[13px] max-md:text-zinc-500">
+          <div className="mt-1.5 px-1 text-xs text-zinc-600 max-md:text-[13px] max-md:text-zinc-500">
             {isCoarse ? touchHint : s.hints.join(" · ")}
           </div>
         )}

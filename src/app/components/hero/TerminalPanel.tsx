@@ -233,7 +233,7 @@ const ScanningEffect = () => (
     transition={{ delay: 2.5, duration: 0.5 }}
   >
     <motion.div
-      className="w-full h-[2px] bg-emerald-500/40 shadow-[0_0_15px_rgba(16,185,129,0.5)]"
+      className="w-full h-[2px] bg-emerald-500/40"
       initial={{ top: "-5%" }}
       animate={{
         top: "105%",
@@ -534,8 +534,6 @@ function ExperienceNodeMarker({ glowRef }: ExperienceNodeMarkerProps) {
           opacity: 0,
           borderColor: "rgba(16,185,129,0.95)",
           backgroundColor: "rgba(16,185,129,0.18)",
-          boxShadow:
-            "0 0 18px rgba(16,185,129,0.8), 0 0 28px rgba(16,185,129,0.35)",
         }}
       >
         <div className="h-1.5 w-1.5 scale-125 bg-emerald-500/60" />
@@ -568,22 +566,13 @@ function AnimatedContactAvatar({
       className="relative group"
     >
       <motion.div
-        className="absolute -inset-3 rounded-[1.7rem] bg-[radial-gradient(circle_at_30%_35%,rgba(16,185,129,0.22),transparent_58%)] opacity-0 blur-2xl pointer-events-none"
-        animate={{ opacity: isHovered ? 1 : 0 }}
-        transition={{ duration: 0.18, ease: "easeOut" }}
-      />
-
-      <motion.div
         ref={frameRef}
         data-contact-photo=""
-        className="relative aspect-square overflow-hidden rounded-2xl border border-emerald-500/20 bg-[#158a67] shadow-2xl"
+        className="relative aspect-square overflow-hidden rounded-2xl border border-emerald-500/20 bg-[#158a67]"
         animate={{
           borderColor: isHovered
             ? "rgba(52, 211, 153, 0.55)"
             : "rgba(16, 185, 129, 0.2)",
-          boxShadow: isHovered
-            ? "0 30px 60px -24px rgba(16,185,129,0.38), 0 0 0 1px rgba(52,211,153,0.12)"
-            : "0 25px 50px -24px rgba(0,0,0,0.65)",
         }}
         transition={{ duration: 0.2, ease: "easeOut" }}
       >
@@ -594,11 +583,6 @@ function AnimatedContactAvatar({
           alt="Roiner Hernandez haciendo el signo de paz"
           className="h-full w-full object-cover opacity-95"
         />
-
-        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_18%_42%,rgba(255,255,255,0.16),transparent_26%)] opacity-[0.16]" />
-
-        <div className="absolute -top-1 -left-1 h-12 w-12 border-t-2 border-l-2 border-emerald-400/50 pointer-events-none" />
-        <div className="absolute -bottom-1 -right-1 h-12 w-12 border-b-2 border-r-2 border-emerald-400/50 pointer-events-none" />
       </motion.div>
     </motion.div>
   );
@@ -655,7 +639,7 @@ function TerminalLinkButton({
 
 function ProjectSectionLabel({ children }: { children: string }) {
   return (
-    <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-zinc-500">
+    <div className="font-mono text-xs uppercase tracking-[0.18em] text-zinc-500">
       {children}
     </div>
   );
@@ -818,7 +802,7 @@ function ProjectMediaPanel({
   return (
     <div className="group relative w-full min-w-0 lg:flex lg:h-full lg:flex-col lg:justify-center">
       <div
-        className={`overflow-hidden rounded-[2rem] shadow-2xl transition-all duration-500 ${
+        className={`overflow-hidden rounded-[2rem] transition-all duration-500 ${
           isLandscape
             ? "border border-zinc-800/80 bg-zinc-950"
             : "bg-zinc-950/50"
@@ -859,7 +843,7 @@ function ProjectMediaPanel({
                   >
                     <div className="w-8 h-8 rounded-full bg-emerald-500/10 border border-emerald-500/30" />
                   </motion.div>
-                  <span className="font-mono text-[10px] text-emerald-500/40 uppercase tracking-widest">
+                  <span className="font-mono text-xs text-emerald-400/70 uppercase tracking-widest">
                     Loading Media...
                   </span>
                 </div>
@@ -908,13 +892,11 @@ function ProjectMediaPanel({
               className={`relative z-10 w-full object-contain ${
                 isLandscape
                   ? "max-h-full bg-zinc-950"
-                  : "h-full max-h-full drop-shadow-[0_0_50px_rgba(16,185,129,0.1)]"
+                  : "h-full max-h-full"
               }`}
             />
             )}
           </AnimatePresence>
-
-          <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.04),transparent_70%)]" />
 
           {images.length > 1 && (
             <>
@@ -986,7 +968,7 @@ function ProjectMediaPanel({
               exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
               transition={{ duration: reduceMotion ? 0.12 : 0.28, ease: [0.23, 1, 0.32, 1] }}
             >
-              <div className="flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-emerald-400">
+              <div className="flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-[0.24em] text-emerald-400">
                 <span>
                   {language === "es" ? "FUNCIÓN" : "FEATURE"}{" "}
                   {String(selectedImageIndex + 1).padStart(2, "0")}
@@ -3609,13 +3591,13 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
               <div
                 ref={inAi ? undefined : projectsStatusBarRef}
                 data-goto-bar={inAi ? "ai" : "expanded"}
-                className="border-t border-zinc-800/50 bg-black/60 px-4 py-3 font-mono text-[10px] max-md:hidden sm:px-6"
+                className="border-t border-zinc-800/50 bg-black/60 px-4 py-3 font-mono text-xs max-md:hidden sm:px-6"
               >
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                   <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                    <div className="flex gap-4 text-zinc-500 text-[9px] sm:text-[10px]">
+                    <div className="flex gap-4 text-zinc-500">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-emerald-500/50">L</span>{" "}
+                        <span className="text-emerald-500/80">L</span>{" "}
                         {inAi ? chatHistory.length : activeView === "about" ? "1" : "124"}
                       </div>
                       <div className="flex items-center gap-1.5 uppercase tracking-widest">
@@ -3862,19 +3844,19 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                 ) : (
                                   <div>
                                     {/* Process Architecture Visual */}
-                                    <div className="overflow-hidden rounded-[2rem] border border-emerald-500/10 bg-zinc-950/50 p-8 shadow-2xl backdrop-blur-sm transition-all duration-500 hover:border-emerald-500/20 max-md:rounded-2xl max-md:p-5 max-md:backdrop-blur-none">
+                                    <div className="overflow-hidden rounded-[2rem] border border-emerald-500/10 bg-zinc-950/50 p-8 backdrop-blur-sm transition-all duration-500 hover:border-emerald-500/20 max-md:rounded-2xl max-md:p-5 max-md:backdrop-blur-none">
                                       <div className="flex items-center gap-3 mb-10">
                                         <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-500/20 bg-emerald-500/5">
                                           <Activity className="w-4 h-4 text-emerald-500" />
                                         </div>
                                         <div className="flex flex-col gap-0.5">
-                                          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-emerald-400">
+                                          <span className="font-mono text-xs uppercase tracking-[0.22em] text-emerald-400">
                                             {activeProject.fallbackVisual?.title?.replace(
                                               "PROJECT_FEATURE_CORE",
                                               "SYSTEM_ARCHITECTURE",
                                             ) ?? "PROCESS_ARCHITECTURE"}
                                           </span>
-                                          <span className="font-mono text-[9px] text-zinc-600 uppercase tracking-widest">
+                                          <span className="font-mono text-xs text-zinc-600 uppercase tracking-widest">
                                             Topology_v2.4
                                           </span>
                                         </div>
@@ -3896,7 +3878,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                             className="relative pl-12 flex items-center group/line"
                                           >
                                             <div className="absolute left-[12.5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 flex items-center justify-center">
-                                              <div className="relative w-2 h-2 rounded-full border border-emerald-500/50 bg-black group-hover/line:bg-emerald-500 group-hover/line:shadow-[0_0_10px_rgba(16,185,129,0.5)] transition-all duration-300" />
+                                              <div className="relative w-2 h-2 rounded-full border border-emerald-500/50 bg-black group-hover/line:bg-emerald-500 transition-colors duration-300" />
                                             </div>
 
                                             {/* Card - No Border, Minimal Background */}
@@ -3939,7 +3921,6 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
       className={`
           ${isExpanded ? "" : "backdrop-blur-xl"} border overflow-hidden cursor-text flex flex-col w-full min-w-0
           ${usesFullscreenExpandedLayout ? "h-screen max-md:h-full" : isExpanded ? "min-h-screen max-md:min-h-full" : "h-full"}
-          ${variant === "floating" && !isExpanded ? "shadow-2xl shadow-emerald-500/10" : ""}
           ${variant === "centered" && !isExpanded ? "max-w-4xl mx-auto" : ""}
           ${isExpanded ? "border-none rounded-none" : "border-zinc-800 rounded-2xl"}
         `}
@@ -3953,11 +3934,6 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
         borderColor: isExpanded ? "transparent" : "rgba(16, 185, 129, 0.3)",
       }}
     >
-      {/* Ambient glow */}
-      <div
-        className={`absolute -inset-[1px] bg-gradient-to-r from-emerald-500/10 via-emerald-500/5 to-emerald-500/10 opacity-30 pointer-events-none ${isExpanded ? "" : "blur rounded-2xl"}`}
-      />
-
       {/* Terminal header */}
       <div data-terminal-header="" className="relative flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-zinc-800 bg-black/40 px-3 py-3 max-md:flex-nowrap max-md:gap-2 max-md:py-0 max-md:pr-1 sm:flex-nowrap sm:px-5">
         <div className="flex min-w-0 flex-1 items-center gap-3">
@@ -3974,7 +3950,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                 e.stopPropagation();
                 closeExpanded();
               }}
-              className="w-3 h-3 rounded-full bg-[#ff5f56] border border-black/10 flex items-center justify-center transition-all hover:brightness-110 shadow-[0_0_8px_rgba(255,95,86,0.2)]"
+              className="w-3 h-3 rounded-full bg-[#ff5f56] border border-black/10 flex items-center justify-center transition-all hover:brightness-110"
             >
               <X
                 className="w-2 h-2 text-black/60 opacity-0 group-hover/controls:opacity-100 transition-opacity"
@@ -3987,7 +3963,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                 e.stopPropagation();
                 closeExpanded();
               }}
-              className="w-3 h-3 rounded-full bg-[#ffbd2e] border border-black/10 flex items-center justify-center transition-all hover:brightness-110 shadow-[0_0_8px_rgba(255,189,46,0.2)]"
+              className="w-3 h-3 rounded-full bg-[#ffbd2e] border border-black/10 flex items-center justify-center transition-all hover:brightness-110"
             >
               <Minus
                 className="w-2 h-2 text-black/60 opacity-0 group-hover/controls:opacity-100 transition-opacity"
@@ -4000,7 +3976,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                 e.stopPropagation();
                 setIsExpanded(!isExpanded);
               }}
-              className="w-3 h-3 rounded-full bg-[#27c93f] border border-black/10 flex items-center justify-center transition-all hover:brightness-110 shadow-[0_0_8px_rgba(39,201,63,0.2)]"
+              className="w-3 h-3 rounded-full bg-[#27c93f] border border-black/10 flex items-center justify-center transition-all hover:brightness-110"
             >
               <Maximize2
                 className="w-2 h-2 text-black/60 opacity-0 group-hover/controls:opacity-100 transition-opacity"
@@ -4029,13 +4005,13 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
             className="flex items-center gap-2 px-2 py-1 rounded border border-zinc-800 hover:border-emerald-500/30 hover:bg-emerald-500/5 transition-all group/lang max-md:my-1 max-md:h-11 max-md:min-w-11 max-md:justify-center max-md:px-3"
           >
             <Languages className="w-3.5 h-3.5 text-zinc-500 group-hover/lang:text-emerald-400" />
-            <span className="text-[10px] font-mono font-bold text-zinc-400 group-hover/lang:text-emerald-300 max-md:text-[13px]">
+            <span className="text-xs font-mono font-bold text-zinc-400 group-hover/lang:text-emerald-300 max-md:text-[13px]">
               {language.toUpperCase()}
             </span>
           </button>
 
           {activeView !== "terminal" && (
-            <div className="hidden items-center gap-2 rounded border border-emerald-500/20 px-2 py-0.5 text-[10px] font-mono text-emerald-500/50 sm:flex">
+            <div className="hidden items-center gap-2 rounded border border-emerald-500/20 px-2 py-0.5 text-xs font-mono text-emerald-500/80 sm:flex">
               <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full" />
               {t("READ_ONLY_MODE")}
             </div>
@@ -4110,9 +4086,9 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
               className="p-4 sm:p-6 font-mono text-sm flex flex-col gap-5 sm:gap-6 h-full min-w-0"
             >
               <div className="space-y-3 sm:space-y-4">
-                <div className="text-[9px] sm:text-[10px] font-mono text-zinc-400 flex items-center gap-2 uppercase tracking-[0.18em] sm:tracking-[0.2em]">
+                <div className="text-xs font-mono text-zinc-400 flex items-center gap-2 uppercase tracking-[0.16em]">
                   <div
-                    className={`w-1.5 h-1.5 rounded-full shadow-[0_0_8px_rgba(16,185,129,0.5)] ${isAiMode ? "bg-emerald-400" : "bg-emerald-500"}`}
+                    className={`w-1.5 h-1.5 rounded-full ${isAiMode ? "bg-emerald-400" : "bg-emerald-500"}`}
                   />
                   {t("QUICK_ACCESS_COMMANDS")}
                 </div>
@@ -4160,14 +4136,14 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                           handleCommand(cmd);
                         }}
                         className={`
-                            px-2 py-2.5 sm:py-3 border transition-all text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-center
+                            px-2 py-2.5 sm:py-3 border transition-all text-xs font-mono font-bold uppercase tracking-[0.14em] text-center
                             ${
                               isActiveCommand
                                 ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300 shadow-[3px_3px_0px_rgba(16,185,129,0.18)]"
                                 : cmd === "about" &&
                                     showAboutHint &&
                                     !hasInteracted
-                                  ? "bg-emerald-500/5 border-emerald-500/40 text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.2)]"
+                                  ? "bg-emerald-500/10 border-emerald-500/60 text-emerald-400"
                                   : "bg-transparent border-zinc-800 text-zinc-500 hover:text-emerald-400 hover:shadow-[3px_3px_0px_rgba(16,185,129,0.2)]"
                             }
                           `}
@@ -4204,12 +4180,12 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                       <div className="space-y-2 relative z-10 min-w-0">
                         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                           <div className="flex items-center gap-2">
-                            <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-emerald-500/70 font-mono">
+                            <span className="text-xs font-bold uppercase tracking-wider text-emerald-500/80 font-mono">
                               {t("DIGITAL_GUIDE")}
                             </span>
                             <div className="w-1 h-1 rounded-full bg-zinc-700" />
                           </div>
-                          <div className="text-[8px] sm:text-[9px] font-mono text-zinc-500 uppercase flex flex-wrap gap-x-3 gap-y-1">
+                          <div className="text-xs font-mono text-zinc-500 uppercase flex flex-wrap gap-x-3 gap-y-1">
                             <span className="whitespace-nowrap">
                               {t("SESSION")}: {sessionId}
                             </span>
@@ -4222,7 +4198,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                         <p className="text-zinc-200 leading-snug text-[15px] sm:text-base max-w-prose">
                           {t("WELCOME_WORKSPACE")}
                         </p>
-                        <div className="flex items-start gap-1.5 text-[9px] sm:text-[10px] text-zinc-500 font-mono max-w-prose">
+                        <div className="flex items-start gap-1.5 text-xs text-zinc-500 font-mono max-w-prose">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/40" />
                           {t("SYSTEM_READY_NAVIGATION")}
                         </div>
@@ -4260,7 +4236,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                             ease: steps(2),
                           }}
                           style={{ left: `${inputValue.length}ch` }}
-                          className="absolute w-2 h-4 bg-white ml-0 pointer-events-none shadow-[0_0_10px_rgba(255,255,255,0.3)]"
+                          className="absolute w-2 h-4 bg-white ml-0 pointer-events-none"
                         />
                       </div>
                     </div>
@@ -4344,8 +4320,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                             animate={{ opacity: 1, scale: 1 }}
                             className="md:col-span-4 relative group mx-auto md:mx-0 max-w-sm max-md:mx-0 max-md:w-[104px]"
                           >
-                            <div className="absolute -inset-4 bg-emerald-500/10 blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700 max-md:hidden" />
-                            <div className="relative aspect-square md:aspect-[4/5] rounded-2xl border border-emerald-500/20 overflow-hidden bg-zinc-900 shadow-2xl max-md:rounded-xl">
+                            <div className="relative aspect-square md:aspect-[4/5] rounded-2xl border border-emerald-500/20 overflow-hidden bg-zinc-900 max-md:rounded-xl">
                               <img
                                 decoding="async"
                                 src="/avatar-complete3.webp"
@@ -4358,10 +4333,10 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                             </div>
 
                             {/* Targeting corner elements */}
-                            <div className="absolute -top-3 -left-3 w-16 h-16 border-t-2 border-l-2 border-emerald-500/35 pointer-events-none max-md:hidden" />
-                            <div className="absolute -top-3 -right-3 w-16 h-16 border-t-2 border-r-2 border-emerald-500/35 pointer-events-none max-md:hidden" />
-                            <div className="absolute -bottom-3 -left-3 w-16 h-16 border-b-2 border-l-2 border-emerald-500/35 pointer-events-none max-md:hidden" />
-                            <div className="absolute -bottom-3 -right-3 w-16 h-16 border-b-2 border-r-2 border-emerald-500/35 pointer-events-none max-md:hidden" />
+                            <div className="absolute -top-3 -left-3 w-16 h-16 border-t border-l border-zinc-700 pointer-events-none max-md:hidden" />
+                            <div className="absolute -top-3 -right-3 w-16 h-16 border-t border-r border-zinc-700 pointer-events-none max-md:hidden" />
+                            <div className="absolute -bottom-3 -left-3 w-16 h-16 border-b border-l border-zinc-700 pointer-events-none max-md:hidden" />
+                            <div className="absolute -bottom-3 -right-3 w-16 h-16 border-b border-r border-zinc-700 pointer-events-none max-md:hidden" />
                           </motion.div>
 
                           {/* Mobile: terminal-style identity next to the small portrait */}
@@ -4390,7 +4365,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                 className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20"
                               >
                                 <div className="w-2 h-2 bg-emerald-500 rounded-full" />
-                                <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-widest max-md:text-[12px] max-md:tracking-wider">
+                                <span className="text-xs font-mono text-emerald-400 uppercase tracking-wider">
                                   SYSTEM_IDENTIFIED: HUMAN_ENGINEER
                                 </span>
                               </div>
@@ -4416,7 +4391,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                         repeat: Infinity,
                                         ease: steps(2),
                                       }}
-                                      className="absolute ml-1 inline-block h-6 w-2 bg-emerald-400/80 shadow-[0_0_10px_rgba(16,185,129,0.45)]"
+                                      className="absolute ml-1 inline-block h-6 w-2 bg-emerald-400/80"
                                     />
                                   )}
                                 </div>
@@ -4428,7 +4403,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                 data-about-card=""
                                 className="p-4 bg-zinc-900/50 border border-zinc-800 rounded-xl space-y-1 group hover:border-emerald-500/30 transition-colors"
                               >
-                                <span className="text-[10px] text-zinc-500 uppercase font-mono max-md:text-[12px]">
+                                <span className="text-xs text-zinc-500 uppercase font-mono">
                                   {t("LABEL_LOCATION")}
                                 </span>
                                 <p className="text-zinc-200 text-xs font-mono max-md:text-[14px]">
@@ -4439,7 +4414,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                 data-about-card=""
                                 className="p-4 bg-zinc-900/50 border border-zinc-800 rounded-xl space-y-1 group hover:border-emerald-500/30 transition-colors"
                               >
-                                <span className="text-[10px] text-zinc-500 uppercase font-mono max-md:text-[12px]">
+                                <span className="text-xs text-zinc-500 uppercase font-mono">
                                   {t("LABEL_EDUCATION")}
                                 </span>
                                 <p className="text-zinc-200 text-xs font-mono max-md:text-[14px]">
@@ -4450,11 +4425,11 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                 data-about-badge=""
                                 className="p-4 bg-emerald-500/5 border border-emerald-500/20 rounded-xl space-y-1 col-span-2 sm:col-span-1"
                               >
-                                <span className="text-[10px] text-emerald-500/70 uppercase font-mono max-md:text-[12px]">
+                                <span className="text-xs text-emerald-500/80 uppercase font-mono">
                                   {t("LABEL_STATUS")}
                                 </span>
                                 <div className="flex items-center gap-2">
-                                  <div className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.7)]" />
+                                  <div className="w-2 h-2 rounded-full bg-emerald-400" />
                                   <p className="text-emerald-300 text-xs font-mono max-md:text-[14px]">
                                     {aboutStatusText}
                                   </p>
@@ -4514,7 +4489,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                       )
                                     : startAboutExpTransition("forward")
                                 }
-                                className={`group relative flex flex-col items-center justify-between rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-3 sm:p-4 text-center font-mono cursor-pointer transition-all duration-300 hover:border-emerald-500/40 hover:bg-zinc-900/60 shadow-[0_0_15px_rgba(0,0,0,0.3)] hover:shadow-[0_0_20px_rgba(16,185,129,0.12)]${
+                                className={`group relative flex flex-col items-center justify-between rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-3 sm:p-4 text-center font-mono cursor-pointer transition-all duration-300 hover:border-emerald-500/40 hover:bg-zinc-900/60${
                                   isMobile && chipsOpen
                                     ? " border-emerald-500/50 bg-emerald-500/[0.06]"
                                     : ""
@@ -4573,7 +4548,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                       <span
                                         key={skill}
                                         data-about-chip=""
-                                        className="px-1.5 py-0.5 bg-black/40 border border-zinc-800/80 text-[10px] text-zinc-300 font-mono rounded group-hover:border-emerald-500/30 group-hover:text-zinc-100 transition-colors max-md:px-2 max-md:py-1 max-md:text-[13px]"
+                                        className="px-1 py-0.5 bg-black/40 border border-zinc-800/80 text-xs text-zinc-300 font-mono rounded group-hover:border-emerald-500/30 group-hover:text-zinc-100 transition-colors max-md:px-2 max-md:py-1 max-md:text-[13px]"
                                       >
                                         {skill}
                                       </span>
@@ -4644,7 +4619,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                               cat experience.json
                             </span>
                           </div>
-                          <div className="text-[10px] font-mono text-zinc-600 max-md:text-[12px] max-md:text-zinc-500">
+                          <div className="text-xs font-mono text-zinc-600 max-md:text-zinc-500">
                             {t("SYSTEM_RETRIEVING_LOGS")}
                           </div>
                           {isMobile && (
@@ -4714,7 +4689,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                               <div
                                 ref={experiencePulseRef}
                                 aria-hidden="true"
-                                className="absolute top-0 left-1/2 h-16 w-1.5 -translate-x-1/2 rounded-full bg-gradient-to-b from-emerald-300/0 via-emerald-400 to-emerald-300/0 shadow-[0_0_18px_rgba(16,185,129,0.9)] will-change-transform"
+                                className="absolute top-0 left-1/2 h-16 w-1.5 -translate-x-1/2 rounded-full bg-gradient-to-b from-emerald-300/0 via-emerald-400 to-emerald-300/0 will-change-transform"
                                 style={{ transform: "translateY(-24px)" }}
                               />
                             </div>
@@ -4754,11 +4729,11 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                     <div className="flex flex-col gap-1">
                                       <div className="flex flex-wrap items-center gap-2">
                                         <span
-                                          className="text-[10px] font-mono px-1.5 py-0.5 rounded border transition-colors max-md:text-[12px] text-emerald-500 bg-emerald-500/5 border-emerald-500/20 group-data-[job-active]/job:text-emerald-300 group-data-[job-active]/job:bg-emerald-500/15 group-data-[job-active]/job:border-emerald-400/40 group-data-[job-active]/job:shadow-[0_0_12px_rgba(77,255,176,0.18)]"
+                                          className="text-xs font-mono px-1.5 py-0.5 rounded border transition-colors text-emerald-500 bg-emerald-500/5 border-emerald-500/20 group-data-[job-active]/job:text-emerald-300 group-data-[job-active]/job:bg-emerald-500/15 group-data-[job-active]/job:border-emerald-400/40"
                                         >
                                           {exp.period}
                                         </span>
-                                        <span className="text-zinc-700 font-mono text-[10px] max-md:text-[12px]">
+                                        <span className="text-zinc-700 font-mono text-xs">
                                           ::
                                         </span>
                                         <span className="text-xs font-mono font-bold text-zinc-400 uppercase tracking-widest max-md:text-[13px] max-md:tracking-wider">
@@ -4787,11 +4762,11 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                         ))}
                                       </ul>
                                     )}
-                                    <div className="flex flex-wrap gap-x-3 gap-y-2 pt-2">
+                                    <div className="flex flex-wrap gap-x-2 gap-y-2 pt-2">
                                       {exp.tech.map((techItem, ti) => (
                                         <span
                                           key={ti}
-                                          className="text-[10px] font-mono flex items-center gap-1 px-1.5 py-0.5 rounded border max-md:text-[12px] transition-[color,background-color,border-color,box-shadow] duration-300 text-zinc-500 border-transparent group-data-[job-active]/job:text-emerald-300 group-data-[job-active]/job:border-emerald-500/35 group-data-[job-active]/job:bg-emerald-500/10 group-data-[job-active]/job:shadow-[0_0_10px_rgba(77,255,176,0.14)]"
+                                          className="text-xs font-mono flex items-center gap-1 px-1.5 py-0.5 rounded border transition-[color,background-color,border-color] duration-300 text-zinc-500 border-transparent group-data-[job-active]/job:text-emerald-300 group-data-[job-active]/job:border-emerald-500/35 group-data-[job-active]/job:bg-emerald-500/10"
                                         >
                                           <span className="text-emerald-500/30 group-data-[job-active]/job:text-emerald-400">
                                             #
@@ -4826,7 +4801,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                           className="flex w-full flex-shrink-0 flex-col border-b border-zinc-800 bg-black/40 min-h-0 max-md:hidden lg:w-64 lg:border-b-0 lg:border-r"
                         >
                           <div className="border-b border-zinc-800/50 px-4 py-3 flex items-center justify-between bg-zinc-900/20 max-md:hidden">
-                            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-zinc-500">
                               <Terminal className="w-3 h-3 text-emerald-500/50" />
                               <span>{t("EXPLORER")}</span>
                             </div>
@@ -4842,7 +4817,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                             className="flex-1 overflow-y-auto custom-scrollbar p-2 pt-4 space-y-0.5 max-md:flex max-md:h-12 max-md:flex-none max-md:items-center max-md:gap-2 max-md:space-y-0 max-md:overflow-x-auto max-md:overflow-y-hidden max-md:px-3 max-md:py-0.5 max-md:[scrollbar-width:none]"
                           >
                             <div className="px-2 pb-2 flex items-center justify-between max-md:hidden">
-                              <span className="text-[9px] font-mono text-zinc-600 uppercase tracking-widest">
+                              <span className="text-xs font-mono text-zinc-600 uppercase tracking-widest">
                                 {t("WORKSPACE")}
                               </span>
                               <ChevronDown className="w-3 h-3 text-zinc-700" />
@@ -4865,18 +4840,20 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                   aria-current={isActive ? "true" : undefined}
                                   className={`group relative flex w-full items-center gap-3 px-3 py-2.5 text-left transition-all duration-200 rounded-lg max-md:h-11 max-md:w-auto max-md:shrink-0 max-md:gap-2 max-md:rounded-full max-md:border max-md:px-4 max-md:py-0 ${
                                     isActive
-                                      ? "bg-emerald-500/[0.07] text-emerald-400 max-md:border-emerald-500/50 max-md:bg-emerald-500/10"
+                                      ? "text-emerald-400 max-md:border-emerald-500/50 max-md:bg-emerald-500/10"
                                       : "text-zinc-500 hover:bg-zinc-800/40 hover:text-zinc-300 max-md:border-zinc-800 max-md:text-zinc-300"
                                   }`}
                                 >
+                                  {/* Selected row: a filled background that slides
+                                      between rows (plus bold name + open folder). */}
                                   {isActive && (
                                     <motion.div
                                       layoutId="active-indicator"
-                                      className="absolute left-0 top-2 bottom-2 w-0.5 bg-emerald-500 rounded-full shadow-[0_0_8px_rgba(16,185,129,0.5)] max-md:hidden"
+                                      className="absolute inset-0 rounded-lg bg-emerald-500/10 max-md:hidden"
                                     />
                                   )}
 
-                                  <div className="flex items-center gap-2.5 min-w-0">
+                                  <div className="relative flex items-center gap-2.5 min-w-0">
                                     <div
                                       className={`shrink-0 transition-colors duration-200 ${isActive ? "text-emerald-500" : "text-zinc-700 group-hover:text-zinc-500"}`}
                                     >
@@ -4896,7 +4873,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                   </div>
                                   {project.building && (
                                     <span
-                                      className="ml-auto flex shrink-0 items-center max-md:ml-0"
+                                      className="relative ml-auto flex shrink-0 items-center max-md:ml-0"
                                       title={
                                         language === "es"
                                           ? "Construyendo ahora"
@@ -4905,7 +4882,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                     >
                                       <span className="relative flex h-2 w-2">
                                         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none" />
-                                        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)]" />
+                                        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
                                       </span>
                                       <span className="sr-only">
                                         {language === "es"
@@ -4929,7 +4906,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
                             tabIndex={usesProjectSplitScroll ? 0 : undefined}
-                            className={`min-w-0 flex-1 bg-[radial-gradient(circle_at_top_left,rgba(16,185,129,0.08),transparent_40%),linear-gradient(180deg,rgba(9,9,11,0.6),rgba(9,9,11,0.95))] ${
+                            className={`min-w-0 flex-1 bg-[linear-gradient(180deg,rgba(9,9,11,0.6),rgba(9,9,11,0.95))] ${
                               usesProjectSplitScroll
                                 ? "h-full min-h-0 overflow-y-auto overscroll-y-contain custom-scrollbar focus:outline-none"
                                 : ""
@@ -4940,7 +4917,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                               data-project-header=""
                               className="border-b border-zinc-800 px-6 py-4 max-md:sticky max-md:top-0 max-md:z-10 max-md:bg-zinc-950/95 max-md:px-4 max-md:py-3"
                             >
-                              <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] max-md:gap-x-2 max-md:text-[13px] max-md:tracking-[0.12em]">
+                              <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.16em] max-md:gap-x-2 max-md:text-[13px] max-md:tracking-[0.12em]">
                                 {isMobile && (
                                   <FolderOpen className="h-4 w-4 shrink-0 text-emerald-500" />
                                 )}
@@ -4972,7 +4949,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                 <div className="space-y-4">
                                   <div className="space-y-3">
                                     <div className="flex items-center gap-4">
-                                      <span className="font-mono text-[10px] font-bold text-emerald-500 border-l-2 border-emerald-500 pl-2 uppercase tracking-widest">
+                                      <span className="font-mono text-xs font-bold text-emerald-500 uppercase tracking-widest">
                                         DATA_STREAM_
                                         {String(
                                           activeProjectIndex + 1,
@@ -5080,7 +5057,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                         transition={{
                                           delay: 0.5 + index * 0.04,
                                         }}
-                                        className="rounded-md border border-zinc-800 bg-zinc-900/60 px-2 py-1 font-mono text-[11px] text-zinc-300 transition-colors hover:border-emerald-500/40 hover:text-emerald-300 max-md:px-2.5 max-md:py-1.5 max-md:text-[13px]"
+                                        className="rounded-md border border-zinc-800 bg-zinc-900/60 px-2 py-1 font-mono text-xs text-zinc-300 transition-colors hover:border-emerald-500/40 hover:text-emerald-300 max-md:px-2.5 max-md:py-1.5 max-md:text-[13px]"
                                       >
                                         {tech}
                                       </motion.li>
@@ -5143,7 +5120,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                             {project.terminalName}
                                           </span>
                                           {project.building && (
-                                            <span className="ml-auto h-2 w-2 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)]" />
+                                            <span className="ml-auto h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
                                           )}
                                         </button>
                                       </li>
@@ -5179,7 +5156,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                               init secure-channel --handshake
                             </span>
                           </div>
-                          <div className="text-[10px] font-mono text-zinc-600 max-md:text-[12px] max-md:text-zinc-500">
+                          <div className="text-xs font-mono text-zinc-600 max-md:text-zinc-500">
                             {t("SYSTEM_SECURE_RELAY")}
                           </div>
                         </div>
@@ -5193,7 +5170,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                               isExternallyHovered={isContactCardHovered}
                               frameRef={contactPhotoRef}
                             />
-                            <div data-contact-reveal="caption" className="mt-3 flex items-center justify-between font-mono text-[10px] text-zinc-600 max-md:text-[12px] max-md:text-zinc-500">
+                            <div data-contact-reveal="caption" className="mt-3 flex items-center justify-between font-mono text-xs text-zinc-600 max-md:text-zinc-500">
                               <span>
                                 <span className="text-emerald-500/60">~/</span>
                                 roiner.png
@@ -5207,12 +5184,12 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                             <div data-contact-reveal="title" className="space-y-4 [@media(max-height:820px)]:space-y-3">
                               <div className="flex items-center gap-3">
                                 <div className="h-px w-8 bg-emerald-500/30" />
-                                <span className="font-mono text-[10px] uppercase tracking-[0.4em] text-emerald-500/60 font-bold max-md:text-[12px] max-md:tracking-[0.25em]">
+                                <span className="font-mono text-xs uppercase tracking-[0.3em] text-emerald-500/80 font-bold max-md:tracking-[0.25em]">
                                   outbound_comms
                                 </span>
                               </div>
 
-                              <h2 className="text-4xl font-bold tracking-tighter text-white md:text-5xl leading-none [@media(max-height:820px)]:md:text-[2.6rem]">
+                              <h2 className="text-4xl font-bold tracking-tight text-white md:text-5xl leading-none [@media(max-height:820px)]:md:text-[2.6rem]">
                                 {t("CONTACT_TITLE")}{" "}
                                 <span className="text-emerald-500 underline decoration-emerald-500/20 underline-offset-8 decoration-2">
                                   {t("CONTACT_TITLE_HIGHLIGHT")}
@@ -5272,7 +5249,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                 >
                                   <div className="flex-1 min-w-0">
                                     <span
-                                      className={`mb-1 inline-block font-mono text-[9px] font-black tracking-widest max-md:text-[11px] ${item.color} bg-white/5 px-1.5 py-0.5 rounded`}
+                                      className={`mb-1 inline-block font-mono text-xs font-black tracking-wider ${item.color} bg-white/5 px-1.5 py-0.5 rounded`}
                                     >
                                       {item.label}
                                     </span>
@@ -5296,14 +5273,14 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                               ref={contactCvRef}
                               data-contact-reveal="cv"
                               data-highlight={cvHighlight ? "on" : undefined}
-                              className="relative space-y-4 rounded-xl border border-zinc-800/70 bg-zinc-900/30 p-5 [@media(max-height:820px)]:space-y-3 [@media(max-height:820px)]:p-4 transition-[border-color,box-shadow] duration-500 data-[highlight=on]:border-emerald-400/70 data-[highlight=on]:shadow-[0_0_0_1px_rgba(52,211,153,0.35),0_0_36px_-6px_rgba(16,185,129,0.5)]"
+                              className="relative space-y-4 rounded-xl border border-zinc-800/70 bg-zinc-900/30 p-5 [@media(max-height:820px)]:space-y-3 [@media(max-height:820px)]:p-4 transition-[border-color,background-color] duration-500 data-[highlight=on]:border-emerald-400 data-[highlight=on]:bg-emerald-500/10"
                             >
                               <div className="flex items-center justify-between gap-3">
                                 <div className="flex items-center gap-2 font-mono text-xs">
                                   <span className="text-emerald-500">$</span>
                                   <span className="text-zinc-300">cat ./cv.pdf</span>
                                 </div>
-                                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-emerald-500/60">
+                                <span className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-emerald-500/80 max-md:tracking-[0.15em]">
                                   {t("CURRICULUM_VITAE")}
                                 </span>
                               </div>
@@ -5316,11 +5293,11 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                 {cvData.languages.map((lang) => (
                                   <span
                                     key={lang.label}
-                                    className="flex items-center gap-2 rounded-md border border-zinc-800 bg-black/40 px-2.5 py-1 font-mono text-[11px] text-zinc-300 max-md:text-[13px]"
+                                    className="flex items-center gap-2 rounded-md border border-zinc-800 bg-black/40 px-2.5 py-1 font-mono text-xs text-zinc-300 max-md:text-[13px]"
                                   >
                                     {lang.label}
                                     <span className="text-zinc-700">::</span>
-                                    <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-500/70 max-md:text-[12px]">
+                                    <span className="text-xs font-bold uppercase tracking-widest text-emerald-500/80">
                                       {lang.level}
                                     </span>
                                   </span>
@@ -5490,7 +5467,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                             ) : (
                               <>
                                 {t("PRESS")}{" "}
-                                <span className="text-white font-bold bg-white/5 px-2 py-0.5 rounded border border-white/10 group-hover/prompt:border-white/20 transition-all shadow-[0_0_15px_rgba(255,255,255,0.05)]">
+                                <span className="text-white font-bold bg-white/5 px-2 py-0.5 rounded border border-white/10 group-hover/prompt:border-white/20 transition-all">
                                   ENTER
                                 </span>{" "}
                                 {t("PARA")}{" "}

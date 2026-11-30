@@ -61,23 +61,20 @@
     max-width: 176px;
     padding: 6px 9px 7px;
   }
-  .hero-bubble-text.text-\[10px\] {
-    font-size: 12px;
-  }
 }
 
-/* Step 8 · AI: mini crew bounces in sequence while thinking (transform only) */
+/* Step 8 · AI: mini crew hops in sequence while thinking (transform only) */
 /* One robot at a time: 2.4s cycle, each robot hops in its own 0.6s slot
-   (animation-delay i * 0.6s). */
-@keyframes ai-mini-bounce {
+   (animation-delay i * 0.6s). Stepped pixel hop, no easing overshoot. */
+@keyframes ai-mini-hop {
   0%, 25%, 100% { transform: translateY(0); }
   12% { transform: translateY(-10px); }
 }
-.ai-mini-bounce {
-  animation: ai-mini-bounce 2.4s steps(12, end) infinite;
+.ai-mini-hop {
+  animation: ai-mini-hop 2.4s steps(12, end) infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .ai-mini-bounce { animation: none; }
+  .ai-mini-hop { animation: none; }
 }
 /* Keyboard up (AI input focused on a touch screen): give the room back */
 @media (max-width: 767px) {

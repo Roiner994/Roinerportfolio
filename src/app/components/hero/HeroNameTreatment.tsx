@@ -98,7 +98,7 @@ export function HeroNameTreatment({
           </motion.div>
         ))}
         <div
-          className="hidden rounded-sm bg-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.5)] sm:ml-2 sm:block sm:h-6 sm:w-2 md:ml-4 md:h-8 md:w-3 lg:h-10 lg:w-4"
+          className="hidden rounded-sm bg-emerald-500 sm:ml-2 sm:block sm:h-6 sm:w-2 md:ml-4 md:h-8 md:w-3 lg:h-10 lg:w-4"
         />
       </div>
     </div>

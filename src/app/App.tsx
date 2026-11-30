@@ -6,7 +6,7 @@ import { LanguageProvider } from '../lib/i18n/LanguageContext';
 export default function App() {
   return (
     <LanguageProvider>
-      <div className="overflow-x-clip bg-zinc-950 text-zinc-100 selection:bg-emerald-500/30">
+      <div className="overflow-x-clip bg-zinc-950 text-zinc-100">
         <TerminalOverlay />
         <main>
           <HeroVideo />

@@ -6,7 +6,7 @@ import { type CSSProperties, useEffect, useRef, useState } from "react";
  * ask-roiner AI terminal: two in the empty area left of the column, two on the
  * right. Idle they float, glance and blink. When a question is sent, ONE of
  * them (round-robin, starting with Claude) takes it: it leans toward the
- * terminal, bobs faster, glows and shows a thought bubble while /api/chat is
+ * terminal, bobs faster and shows a thought bubble while /api/chat is
  * thinking; the other three keep idling. When the reply arrives that robot
  * recoils and fires a pixel beam into the new reply line; on impact a small
  * pixel burst plays and the reply starts typing (onImpact).
@@ -69,7 +69,6 @@ const CSS = `
 @keyframes aic-glance-l { 0%,86%,100% { transform: rotate(0) } 89%,95% { transform: rotate(4deg) } }
 @keyframes aic-glance-r { 0%,86%,100% { transform: rotate(0) } 89%,95% { transform: rotate(-4deg) } }
 @keyframes aic-blink { 0%,94%,100% { transform: scaleY(0) } 96% { transform: scaleY(1) } }
-@keyframes aic-glow { 0%,100% { opacity: .35 } 50% { opacity: .95 } }
 @keyframes aic-pop { from { opacity: 0; transform: translate3d(0,6px,0) scale(.6) } to { opacity: 1; transform: none } }
 @keyframes aic-dot { 0%,100% { opacity: .2 } 40% { opacity: 1 } }
 @keyframes aic-spin { to { transform: rotate(360deg) } }
@@ -85,26 +84,20 @@ const CSS = `
   42% { transform: translate3d(7px,1px,0) rotate(-4deg) }
   100% { transform: none }
 }
-@keyframes aic-flash { 0%,100% { opacity: 0 } 25% { opacity: 1 } }
 .aic-bob { animation: aic-bob var(--aic-bob) ease-in-out var(--aic-phase) infinite; }
 .aic-think .aic-fast { animation: aic-fastbob .62s ease-in-out var(--aic-stagger) infinite; }
 .aic-glance-l { animation: aic-glance-l 8.5s ease-in-out var(--aic-phase) infinite; }
 .aic-glance-r { animation: aic-glance-r 7.3s ease-in-out var(--aic-phase) infinite; }
 .aic-think .aic-glance-l, .aic-think .aic-glance-r { animation: none; }
 .aic-lid { transform: scaleY(0); transform-origin: 50% 0; animation: aic-blink var(--aic-blink) linear var(--aic-phase) infinite; }
-.aic-glowbox { opacity: 0; transition: opacity .35s ease; }
-.aic-think .aic-glowbox { animation: aic-glow 1.25s ease-in-out var(--aic-stagger) infinite; }
-.aic-bubble { animation: aic-pop .28s cubic-bezier(.2,.9,.3,1.3) var(--aic-stagger) both; }
+.aic-bubble { animation: aic-pop .28s cubic-bezier(.16,1,.3,1) var(--aic-stagger) both; }
 .aic-dot { animation: aic-dot 1s ease-in-out infinite; }
 .aic-spin { display: inline-block; animation: aic-spin 1.4s steps(8) infinite; }
 .aic-fire-l { animation: aic-fire-l .5s cubic-bezier(.3,.7,.4,1) both; transform-origin: 50% 90%; }
 .aic-fire-r { animation: aic-fire-r .5s cubic-bezier(.3,.7,.4,1) both; transform-origin: 50% 90%; }
-.aic-firing .aic-glowbox { animation: aic-flash .6s ease-out both; }
 @media (prefers-reduced-motion: reduce) {
   .aic-bob, .aic-fast, .aic-glance-l, .aic-glance-r, .aic-lid, .aic-bubble, .aic-dot, .aic-spin, .aic-fire-l, .aic-fire-r,
-  .aic-think .aic-fast, .aic-think .aic-glowbox { animation: none !important; }
-  .aic-think .aic-glowbox { opacity: .6; }
-  .aic-firing .aic-glowbox { animation: aic-flash .6s ease-out both !important; }
+  .aic-think .aic-fast { animation: none !important; }
   .aic-lean { transition: none !important; }
 }
 `;
@@ -150,15 +143,15 @@ function fireBeam(from: Pt, to: Pt, onImpact: () => void): () => void {
   };
   // Trail first so the head paints on top.
   const trail = [6, 5, 4, 4, 3, 3].map((s, i) =>
-    sq(s, i % 2 ? "#00bc7d" : "#00d492"),
+    sq(s, i % 2 ? "var(--color-accent)" : "var(--color-accent-bright)"),
   );
   const head = sq(
     8,
     "#eafff6",
-    "4px 0 0 #00d492, -4px 0 0 #00d492, 0 4px 0 #00d492, 0 -4px 0 #00d492, 0 0 14px 3px rgba(0,212,146,0.7)",
+    "4px 0 0 var(--color-accent-bright), -4px 0 0 var(--color-accent-bright), 0 4px 0 var(--color-accent-bright), 0 -4px 0 var(--color-accent-bright)",
   );
   const sparks = Array.from({ length: 10 }, (_, i) => ({
-    el: sq(i % 3 === 0 ? 5 : 4, i % 2 ? "#00d492" : "#d9fff0"),
+    el: sq(i % 3 === 0 ? 5 : 4, i % 2 ? "var(--color-accent-bright)" : "#d9fff0"),
     a: (i / 10) * Math.PI * 2 + (i % 2 ? 0.2 : -0.1),
     d: 16 + (i % 3) * 7,
   }));
@@ -236,12 +229,12 @@ function ThoughtBubble({ kind, side }: { kind: Agent["bubble"]; side: Side }) {
   return (
     <div className="aic-bubble pointer-events-none absolute -top-3 z-10" style={toward}>
       <div className="relative -translate-y-full">
-        <div className="flex h-7 min-w-[44px] items-center justify-center gap-[3px] rounded-[5px] border-2 border-[#00bc7d]/70 bg-[#0c0c0e] px-2 font-mono text-[14px] leading-none text-[#00d492] shadow-[2px_2px_0_rgba(0,188,125,0.35)]">
+        <div className="flex h-7 min-w-[44px] items-center justify-center gap-[3px] rounded-[5px] border-2 border-accent/70 bg-[#0c0c0e] px-2 font-mono text-[14px] leading-none text-accent-bright shadow-[2px_2px_0_rgba(0,188,125,0.35)]">
           {kind === "dots" ? (
             [0, 1, 2].map((i) => (
               <span
                 key={i}
-                className="aic-dot block h-[4px] w-[4px] bg-[#00d492]"
+                className="aic-dot block h-[4px] w-[4px] bg-accent-bright"
                 style={{ animationDelay: `${i * 0.18}s` }}
               />
             ))
@@ -249,9 +242,9 @@ function ThoughtBubble({ kind, side }: { kind: Agent["bubble"]; side: Side }) {
             <span className="aic-spin">{"\u273B"}</span>
           )}
         </div>
-        <span className={`absolute -bottom-[7px] block h-[5px] w-[5px] border border-[#00bc7d]/70 bg-[#0c0c0e] ${trail}`} />
+        <span className={`absolute -bottom-[7px] block h-[5px] w-[5px] border border-accent/70 bg-[#0c0c0e] ${trail}`} />
         <span
-          className={`absolute -bottom-[12px] block h-[3px] w-[3px] bg-[#00bc7d]/70 ${side === "left" ? "-left-1" : "-right-1"}`}
+          className={`absolute -bottom-[12px] block h-[3px] w-[3px] bg-accent/70 ${side === "left" ? "-left-1" : "-right-1"}`}
         />
       </div>
     </div>
@@ -314,7 +307,7 @@ export function AiAgentsCrew({
       }
       setFiring({ id, n: turn.current });
       if (reduce) {
-        // No projectile: a brief highlight on the firing robot.
+        // No projectile: the reply starts right away.
         impact();
       } else {
         const side = AGENTS.find((a) => a.id === id)?.side ?? "left";
@@ -387,13 +380,13 @@ export function AiAgentsCrew({
                       : {
                           duration: reduce ? 0.2 : 0.5,
                           delay: entranceDelay + order * 0.09,
-                          ease: [0.2, 0.9, 0.3, 1.15],
+                          ease: [0.16, 1, 0.3, 1],
                         }
                   }
                   style={{ willChange: "transform, opacity" }}
                 >
                   <div
-                    className="aic-lean transition-transform duration-[450ms] ease-[cubic-bezier(.3,.7,.3,1.2)]"
+                    className="aic-lean transition-transform duration-[450ms] ease-[cubic-bezier(.16,1,.3,1)]"
                     style={{
                       transformOrigin: "50% 100%",
                       transform: isThinker ? `rotate(${side === "left" ? 7 : -7}deg)` : "none",
@@ -407,13 +400,6 @@ export function AiAgentsCrew({
                             className={isFiring ? (side === "left" ? "aic-fire-l" : "aic-fire-r") : undefined}
                           >
                             <div className="relative">
-                              <div
-                                className="aic-glowbox absolute -inset-[30%] rounded-full"
-                                style={{
-                                  background:
-                                    "radial-gradient(closest-side, rgba(0,212,146,0.35), rgba(0,212,146,0.12) 55%, rgba(0,212,146,0) 100%)",
-                                }}
-                              />
                               <div className="relative" style={{ height: "var(--aic-h)", aspectRatio: `${a.w} / ${a.h}` }}>
                                 <img
                                   ref={(el) => {

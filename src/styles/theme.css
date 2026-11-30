@@ -14,7 +14,6 @@
   --secondary-foreground: #030213;
   --muted: #ececf0;
   --muted-foreground: #717182;
-  --accent: #e9ebef;
   --accent-foreground: #030213;
   --destructive: #d4183d;
   --destructive-foreground: #ffffff;
@@ -39,10 +38,6 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
-  --font-mono-elegant: 'IBM Plex Mono', monospace;
-  --font-display: 'Outfit', sans-serif;
-  --font-terminal: 'JetBrains Mono', monospace;
-  --font-space: 'Space Mono', monospace;
 }
 
 .dark {
@@ -58,7 +53,6 @@
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
     --muted-foreground: #9ca3af;
-  --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.396 0.141 25.723);
   --destructive-foreground: oklch(0.637 0.237 25.331);
@@ -95,7 +89,6 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
@@ -121,10 +114,6 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --font-mono-elegant: var(--font-mono-elegant);
-  --font-display: var(--font-display);
-  --font-terminal: var(--font-terminal);
-  --font-space: var(--font-space);
 
   /* Accessibility Overrides */
   --color-zinc-400: #9ca3af;
@@ -133,6 +122,30 @@
   --color-zinc-700: #71717a;
   --color-zinc-800: #52525b;
   --color-gray-400: #9ca3af;
+}
+
+/* Brand tokens. Not `inline`: these must exist as :root variables so plain CSS
+   (and inline styles) can read var(--color-accent) / var(--font-mono). */
+@theme {
+  /* One accent. `bright` is the lighter step used for active text/carets. */
+  --color-accent: #00BB7F;
+  --color-accent-bright: #00D492;
+
+  /* Two self-hosted families (see fonts.css). Mono: terminal chrome, labels,
+     commands, data. Sans: headings and long reading paragraphs. */
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Literal terminal glyphs: no code ligatures (`--`, `::`, `->`). */
+  --font-mono--font-feature-settings: 'calt' 0, 'liga' 0;
+
+  /* Older utility names kept as aliases of the two families. */
+  --font-terminal: var(--font-mono);
+  --font-terminal--font-feature-settings: 'calt' 0, 'liga' 0;
+  --font-mono-elegant: var(--font-mono);
+  --font-mono-elegant--font-feature-settings: 'calt' 0, 'liga' 0;
+  --font-space: var(--font-mono);
+  --font-space--font-feature-settings: 'calt' 0, 'liga' 0;
+  --font-display: var(--font-sans);
 }
 
 @layer base {
@@ -201,6 +214,17 @@
     color: #000000;
   }
 
+  /* Text caret and keyboard focus ring come from the accent. Controls that
+     draw their own focus state (ring utilities, outline-none) still win. */
+  :root {
+    caret-color: var(--color-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-bright);
+    outline-offset: 2px;
+  }
+
   /* Retro Terminal Scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
@@ -241,17 +265,6 @@
   align-items: flex-end;
 }
 
-.pixel-avatar-stage::after {
-  content: "";
-  position: absolute;
-  bottom: 8px;
-  width: 62%;
-  height: 14px;
-  border-radius: 50%;
-  background: radial-gradient(rgba(34, 224, 122, 0.28), transparent 70%);
-  pointer-events: none;
-}
-
 .pixel-avatar-img {
   width: 100%;
   image-rendering: pixelated;
@@ -259,7 +272,6 @@
   transform-origin: 50% 100%;
   position: relative;
   z-index: 1;
-  filter: drop-shadow(0 0 18px rgba(34, 224, 122, 0.14));
 }
 
 .pixel-avatar-img.idle {
@@ -271,7 +283,7 @@
 }
 
 .pixel-avatar-img.pop {
-  animation: pixel-avatar-pop 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+  animation: pixel-avatar-pop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes pixel-avatar-bob {
@@ -299,12 +311,10 @@
   }
 }
 
+/* Pose swap: settle from a slight squash, no overshoot. */
 @keyframes pixel-avatar-pop {
   0% {
-    transform: scale(1.12, 0.82);
-  }
-  60% {
-    transform: scale(0.95, 1.07);
+    transform: scale(1.1, 0.86);
   }
   100% {
     transform: scale(1);
@@ -355,7 +365,6 @@
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   transform-origin: 50% 100%;
-  filter: drop-shadow(0 0 10px rgba(34, 224, 122, 0.32));
   transition:
     opacity 0.3s ease,
     transform 0.3s ease;
@@ -389,7 +398,7 @@ body:has([data-section-overlay][data-view="projects"]) .crt-vignette {
 }
 
 .pixel-avatar-mini.pop {
-  animation: pixel-avatar-pop 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+  animation: pixel-avatar-pop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .pixel-avatar-mini.idle {
@@ -426,23 +435,33 @@ body:has([data-section-overlay][data-view="projects"]) .crt-vignette {
   }
 }
 
-/* Hero terminal: About hint (pulsing phosphor glow + blinking block caret) */
+/* Hero terminal: About hint (stepped border + fill pulse, blinking block
+   caret). No halo: the button itself brightens. Unlayered, so it wins over the
+   button's utility border/background without !important (which would also
+   block the animation). */
 @keyframes hero-about-pulse {
-  0%, 100% { box-shadow: 0 0 0 1px rgba(0,187,127,0.45), 0 0 6px rgba(0,187,127,0.25); }
-  50% { box-shadow: 0 0 0 1px rgba(0,187,127,0.8), 0 0 14px rgba(0,187,127,0.5); }
+  0%, 100% {
+    border-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+    background-color: color-mix(in srgb, var(--color-accent) 7%, transparent);
+  }
+  50% {
+    border-color: var(--color-accent-bright);
+    background-color: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  }
 }
 @keyframes hero-caret-blink { 50% { opacity: 0; } }
 .hero-about-hint {
-  border-color: rgba(0,187,127,0.6) !important;
-  background-color: rgba(0,187,127,0.08) !important;
-  color: #fff !important;
+  border-color: color-mix(in srgb, var(--color-accent) 70%, transparent);
+  background-color: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  color: #fff;
   animation: hero-about-pulse 1.6s steps(6, end) infinite;
 }
 .hero-block-caret { animation: hero-caret-blink 1s steps(1, end) infinite; }
 @media (prefers-reduced-motion: reduce) {
   .hero-about-hint {
     animation: none;
-    box-shadow: 0 0 0 1px rgba(0,187,127,0.7), 0 0 10px rgba(0,187,127,0.35);
+    border-color: var(--color-accent-bright);
+    background-color: color-mix(in srgb, var(--color-accent) 16%, transparent);
   }
   .hero-block-caret { animation: none; }
 }
@@ -451,14 +470,15 @@ body:has([data-section-overlay][data-view="projects"]) .crt-vignette {
 .hero-bubble {
   position: relative;
   padding: 6px 9px 7px;
-  font-family: var(--font-terminal, monospace);
+  font-family: var(--font-mono);
+  font-feature-settings: 'calt' 0, 'liga' 0;
   font-size: 12px;
   line-height: 1.25;
   color: #d1fae5;
   background: #030213;
-  border: 2px solid #00bb7f;
+  border: 2px solid var(--color-accent);
   border-radius: 0;
-  box-shadow: 3px 3px 0 rgba(0, 187, 127, 0.35), 0 0 12px rgba(0, 187, 127, 0.2);
+  box-shadow: 3px 3px 0 rgba(0, 187, 127, 0.35);
   animation: hero-bubble-bob 2.4s steps(4, end) infinite;
 }
 /* stepped pixel tail (two squares); direction set by data-tail */
@@ -467,7 +487,7 @@ body:has([data-section-overlay][data-view="projects"]) .crt-vignette {
   position: absolute;
   content: "";
   background: #030213;
-  border: 2px solid #00bb7f;
+  border: 2px solid var(--color-accent);
 }
 .hero-bubble-anchor[data-tail="down"] .hero-bubble-tail {
   left: var(--tail-x, 30%);
@@ -518,7 +538,7 @@ body:has([data-section-overlay][data-view="projects"]) .crt-vignette {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-3px); }
 }
-.hero-bubble { font-size: 11px; max-width: 172px; }
+.hero-bubble { font-size: 12px; max-width: 188px; }
 .hero-bubble-text { white-space: normal; }
 @media (max-width: 420px) {
   .hero-bubble { max-width: 150px; padding: 5px 7px 6px; }
@@ -537,7 +557,7 @@ body:has([data-section-overlay][data-view="projects"]) .crt-vignette {
 /* typewriter cursor: the next (hidden) cell is shown as a solid block */
 .hero-type-cursor {
   color: transparent;
-  background: #00bb7f;
+  background: var(--color-accent);
   animation: hero-caret-blink 1s steps(1, end) infinite;
 }
 @media (prefers-reduced-motion: reduce) {
