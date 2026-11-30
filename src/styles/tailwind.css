@@ -2,3 +2,25 @@
 @source '../**/*.{js,ts,jsx,tsx}';
 
 @import 'tw-animate-css';
+
+/* Hero layout ranges (HeroCrtTransition.measure() reads the same queries).
+   - tp:      portrait tablets (768-1023 px wide). Stacked like phones: the
+              video box on top, name + terminal card below it.
+   - stacked: every stacked hero (phones + portrait tablets).
+   - mdl:     landscape 768-1023 px, where the hero text still sits over the
+              video behind a bottom-up scrim. */
+@custom-variant tp {
+  @media (min-width: 768px) and (max-width: 1023.98px) and (orientation: portrait) {
+    @slot;
+  }
+}
+@custom-variant stacked {
+  @media (max-width: 767.98px), (max-width: 1023.98px) and (orientation: portrait) {
+    @slot;
+  }
+}
+@custom-variant mdl {
+  @media (min-width: 768px) and (max-width: 1023.98px) and (orientation: landscape) {
+    @slot;
+  }
+}

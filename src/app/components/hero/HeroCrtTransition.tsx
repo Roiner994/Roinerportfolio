@@ -85,6 +85,15 @@ type Particle = {
 const PIXEL = 4; // source px per particle block (=3 video px)
 const MOBILE_PAN_FROM = 72;
 const MOBILE_PAN_TO = 92;
+/**
+ * Stacked hero (phones + portrait tablets): the video box sits above the
+ * name, so the crop is framed on the robots instead of panned. Same query as
+ * the `stacked` variant in tailwind.css.
+ */
+const STACKED_QUERY =
+  '(max-width: 767.98px), (max-width: 1023.98px) and (orientation: portrait)';
+/** Video px that may be cropped above the robots' heads (they start at y~41). */
+const HEAD_ROOM = 24;
 
 export type HeroTransitionRefs = {
   section: RefObject<HTMLElement | null>;
@@ -196,18 +205,25 @@ export function useHeroCrtTransition(
         panFrom: MOBILE_PAN_FROM / 100,
         panTo: MOBILE_PAN_TO / 100,
       };
-      if (base.cover && base.W < 768) {
-        // Phones (portrait): the video box is sized so the 4 robots fit the
-        // width; centre them horizontally. Robot + CRT are already on screen,
-        // so no pan during the dolly.
+      if (base.cover && window.matchMedia(STACKED_QUERY).matches) {
+        // Phones: the video box is sized so the 4 robots fit the width; centre
+        // them horizontally. Portrait tablets: the box is wider than the
+        // robots need, so the same rule ends flush right (robots, Roiner and
+        // the monitors in frame). Robot + CRT are already on screen either
+        // way, so no pan during the dolly.
         const s = Math.max(base.vw / VIDEO_W, base.vh / VIDEO_H);
         const span = ROBOT_BOXES[3].x + ROBOT_BOXES[3].w - ROBOT_BOXES[0].x;
         const left = base.vw / 2 - (ROBOT_BOXES[0].x + span / 2) * s;
         const room = base.vw - VIDEO_W * s;
         const p = room < 0 ? Math.min(1, Math.max(0, left / room)) : 0.5;
+        // A box wider than 16:9 crops vertically: keep the robots' heads and
+        // take the rest off the floor.
+        const roomY = base.vh - VIDEO_H * s;
+        const py = roomY < -0.5 ? Math.min(-roomY, HEAD_ROOM * s) / -roomY : 0.5;
         base.panFrom = p;
         base.panTo = p;
-        video.style.objectPosition = `${(p * 100).toFixed(2)}% 50%`;
+        base.posY = py;
+        video.style.objectPosition = `${(p * 100).toFixed(2)}% ${(py * 100).toFixed(2)}%`;
       }
       if (base.cover) base.posX = base.panFrom;
     };
@@ -361,7 +377,9 @@ export function useHeroCrtTransition(
       const posX = base.cover
         ? base.panFrom + (base.panTo - base.panFrom) * pan
         : base.posX;
-      if (base.cover) video.style.objectPosition = `${(posX * 100).toFixed(2)}% 50%`;
+      if (base.cover) {
+        video.style.objectPosition = `${(posX * 100).toFixed(2)}% ${(base.posY * 100).toFixed(2)}%`;
+      }
       const cr = contentRect(posX);
       const frame = r.frame.current;
       if (frame) {

@@ -29,7 +29,9 @@ function BlockLetter({
       style={{ 
         gridTemplateColumns: `repeat(${pattern[0].length}, minmax(0, 1fr))`,
         width: 'var(--block-letter-width)',
-        '--block-letter-width': `calc(${pattern[0].length} * clamp(3px, 1vw + 1.15px, 12px))`
+        // --hero-name-cell: the hero narrows the blocks between 1024 and
+        // 1365 px so the name ends left of the robots (see theme.css).
+        '--block-letter-width': `calc(${pattern[0].length} * var(--hero-name-cell, clamp(3px, 1vw + 1.15px, 12px)))`
       } as any}
     >
       {pattern.flat().map((active, i) => (
@@ -63,8 +65,8 @@ export function HeroNameTreatment({
   const blackShadow = 'shadow-[1.5px_1.5px_0px_#000,3px_3px_0px_rgba(0,0,0,0.4),-1px_-1px_0px_rgba(255,255,255,0.05)]';
 
   return (
-    <div className={`${rowGapClassName} ${className}`}>
-      <div className="flex max-w-full origin-left scale-[1.2] items-center gap-[2px] sm:scale-100 sm:gap-1 md:gap-2.5 lg:gap-4 overflow-visible">
+    <div aria-hidden="true" className={`${rowGapClassName} ${className}`}>
+      <div className="flex max-w-full origin-left scale-[1.2] items-center gap-[2px] sm:scale-100 sm:gap-1 md:gap-2.5 lg:gap-[var(--hero-name-gap,1rem)] overflow-visible">
         {"ROINER".split("").map((char, i) => (
           <motion.div
             key={i}
@@ -81,7 +83,7 @@ export function HeroNameTreatment({
           </motion.div>
         ))}
       </div>
-      <div className="flex max-w-full origin-left scale-[1.2] items-center gap-[2px] sm:scale-100 sm:gap-1 md:gap-2.5 lg:gap-4 sm:ml-3 md:ml-6 lg:ml-12 overflow-visible">
+      <div className="flex max-w-full origin-left scale-[1.2] items-center gap-[2px] sm:scale-100 sm:gap-1 md:gap-2.5 lg:gap-[var(--hero-name-gap,1rem)] sm:ml-3 md:ml-6 lg:ml-[var(--hero-name-indent,3rem)] overflow-visible">
         {"HERNANDEZ".split("").map((char, i) => (
           <motion.div
             key={i}
@@ -97,8 +99,11 @@ export function HeroNameTreatment({
             />
           </motion.div>
         ))}
+        {/* Caret after the name: tablets only. From lg the row is wider than
+            its column and the caret used to collapse to nothing; hidden there
+            on purpose so it never shows as a sliver. */}
         <div
-          className="hidden rounded-sm bg-emerald-500 sm:ml-2 sm:block sm:h-6 sm:w-2 md:ml-4 md:h-8 md:w-3 lg:h-10 lg:w-4"
+          className="hidden shrink-0 rounded-sm bg-emerald-500 sm:ml-2 sm:block sm:h-6 sm:w-2 md:ml-4 md:h-8 md:w-3 lg:hidden"
         />
       </div>
     </div>

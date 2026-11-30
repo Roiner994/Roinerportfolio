@@ -133,7 +133,7 @@
 
   /* Two self-hosted families (see fonts.css). Mono: terminal chrome, labels,
      commands, data. Sans: headings and long reading paragraphs. */
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   /* Literal terminal glyphs: no code ligatures (`--`, `::`, `->`). */
   --font-mono--font-feature-settings: 'calt' 0, 'liga' 0;
@@ -376,13 +376,19 @@ body:has([data-section-overlay][data-view="projects"]) .crt-vignette {
   display: none;
 }
 
-/* Projects (desktop): rest the mini avatar in the explorer column, above the
-   ENTER hint, so it never covers the project text or the media viewer. */
-@media (min-width: 1024px) {
+/* Projects (tablet + desktop): rest the mini avatar at the foot of the
+   explorer column (240 px wide, 256 px from 2xl), so it never covers the
+   project text or the media viewer. */
+@media (min-width: 768px) {
   .pixel-avatar-mini[data-place="projects"] {
-    left: 176px;
+    left: 160px;
     right: auto;
     bottom: 72px;
+  }
+}
+@media (min-width: 1536px) {
+  .pixel-avatar-mini[data-place="projects"] {
+    left: 176px;
   }
 }
 
@@ -466,6 +472,34 @@ body:has([data-section-overlay][data-view="projects"]) .crt-vignette {
   .hero-block-caret { animation: none; }
 }
 
+/* Hero, portrait tablets (`tp` variant): height taken by the name + terminal
+   card at the bottom of the screen. The video box ends there, so the scene is
+   never behind the text. The pixel name scales with the width (two rows of
+   five cells, each cell 1vw + 1.15px), hence the 10vw term. */
+:root {
+  --hero-tp-ui: calc(10vw + 26.75rem);
+}
+
+/* Hero name, desktop layout between 1024 and 1365 px: the scene on the right
+   starts further left than the text column ends, so the pixel blocks, their
+   gap and the second row's indent shrink to keep "HERNANDEZ" clear of the
+   Claude robot. Two segments because the video grows at 1280 (xl). From
+   1366 px the name is at its full size (12 px cells, 16 px gap, 48 px indent). */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .hero-name {
+    --hero-name-cell: calc(0.667vw + 2.67px);
+    --hero-name-gap: calc(1.569vw - 10.06px);
+    --hero-name-indent: calc(6.27vw - 44.25px);
+  }
+}
+@media (min-width: 1280px) and (max-width: 1365.98px) {
+  .hero-name {
+    --hero-name-cell: calc(0.93vw - 0.707px);
+    --hero-name-gap: calc(6.977vw - 79.3px);
+    --hero-name-indent: calc(13.95vw - 142.6px);
+  }
+}
+
 /* Claude robot speech bubble (pixel/terminal style) */
 .hero-bubble {
   position: relative;
@@ -547,7 +581,12 @@ body:has([data-section-overlay][data-view="projects"]) .crt-vignette {
   .hero-bubble { font-size: 13px; max-width: none; }
   .hero-bubble-text { white-space: nowrap; }
 }
-/* Projects hint bubble resting above the mini avatar in the explorer column */
+/* Projects hint bubble resting above the mini avatar in the explorer column;
+   the tail points down at the avatar's head. */
+.hero-bubble-anchor--sidebar { --tail-x: 86%; }
+@media (min-width: 1536px) {
+  .hero-bubble-anchor--sidebar { --tail-x: 92%; }
+}
 .hero-bubble-anchor--sidebar .hero-bubble { font-size: 12px; max-width: 214px; }
 .hero-bubble-anchor--sidebar .hero-bubble-text { white-space: normal; }
 @media (prefers-reduced-motion: reduce) {

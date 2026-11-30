@@ -53,8 +53,11 @@ const SECTION_AGENTS: Record<string, string> = {
 };
 const FREEFORM_AGENT = 'claude-agent';
 
+/** Hero entries: the panel's sections plus `cv` (an alias that opens Contact
+ *  with the CV block highlighted), placed right after Contact. */
+const HERO_COMMANDS = commands.flatMap((cmd) => (cmd === 'contact' ? [cmd, 'cv'] : [cmd]));
 const LOCAL_COMMANDS = ['help', 'ls', 'clear'];
-const AUTOCOMPLETE_COMMANDS = [...commands, ...LOCAL_COMMANDS];
+const AUTOCOMPLETE_COMMANDS = [...HERO_COMMANDS, ...LOCAL_COMMANDS];
 const MAX_LOG_LINES = 4;
 
 type LogKind = 'cmd' | 'dispatch' | 'ok' | 'info';
@@ -353,13 +356,13 @@ export function HeroVideo() {
       if (cmd === 'help' || cmd === 'ls') {
         pushLines([
           { kind: 'cmd', text: `$ ${value}` },
-          { kind: 'info', text: commands.join('  ') },
+          { kind: 'info', text: HERO_COMMANDS.join('  ') },
         ]);
         return;
       }
 
       // `cv` is an alias for Contact (it opens Contact and highlights the CV).
-      const isSection = commands.includes(cmd) || cmd === 'cv';
+      const isSection = HERO_COMMANDS.includes(cmd);
       const agent = SECTION_AGENTS[cmd] || FREEFORM_AGENT;
 
       // Sections (not AI mode) travel through the robot -> CRT transition.
@@ -526,14 +529,16 @@ export function HeroVideo() {
         className="pointer-events-none absolute inset-0 origin-top-left will-change-transform"
       >
       {/* Video wrapper with responsive vertical margin and max height */}
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-end overflow-hidden px-0 py-3 max-md:pb-[calc(13rem+env(safe-area-inset-bottom))] max-md:pt-[max(3.25rem,calc(env(safe-area-inset-top)+2.75rem))] sm:py-5 lg:py-6 xl:py-8">
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-end overflow-hidden px-0 py-3 max-md:pb-[calc(13rem+env(safe-area-inset-bottom))] max-md:pt-[max(3.25rem,calc(env(safe-area-inset-top)+2.75rem))] sm:py-5 tp:pb-[var(--hero-tp-ui)] lg:py-6 xl:py-8">
         {/* Phones: the box is as tall as needed for the 4 robots (x 670..1221 of
-            the 1280x720 frame) to fit the width; see HeroCrtTransition measure(). */}
-        <div className="relative flex h-full max-h-[82vh] lg:max-h-[660px] xl:max-h-[720px] 2xl:max-h-[760px] w-full max-w-[1920px] items-center justify-end max-md:h-[calc((100vw-20px)*1.3067)] max-md:max-h-full">
+            the 1280x720 frame) to fit the width; see HeroCrtTransition measure().
+            Portrait tablets: the box fills what the name + terminal card leave
+            free (--hero-tp-ui, theme.css) and measure() frames the scene in it. */}
+        <div className="relative flex h-full max-h-[82vh] lg:max-h-[660px] xl:max-h-[720px] 2xl:max-h-[760px] w-full max-w-[1920px] items-center justify-end max-md:h-[calc((100vw-20px)*1.3067)] stacked:max-h-full">
           <video
             key={reduceMotion ? 'still' : 'motion'}
             ref={videoRef}
-            className="h-full w-full object-cover object-[72%_center] max-md:object-[93%_center] lg:object-contain lg:object-right"
+            className="h-full w-full object-cover object-[72%_center] max-md:object-[93%_center] tp:object-right lg:object-contain lg:object-right"
             style={{ imageRendering: 'pixelated' }}
             poster="/hero/hero-poster.jpg"
             autoPlay={!reduceMotion}
@@ -548,10 +553,10 @@ export function HeroVideo() {
             <source src="/hero/hero.webm" type="video/webm" />
             <source src="/hero/hero.mp4" type="video/mp4" />
           </video>
-          {/* Phones: soften the video's bottom edge into the page */}
+          {/* Stacked hero: soften the video's bottom edge into the page */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-20 bg-gradient-to-t from-[#030213] to-transparent md:hidden"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] hidden h-20 bg-gradient-to-t from-[#030213] to-transparent stacked:block tp:h-12"
           />
           {/* 1280x720 frame overlay aligned to the rendered video content */}
           <div
@@ -600,7 +605,9 @@ export function HeroVideo() {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-10 lg:h-14 bg-gradient-to-t from-[#030213] to-transparent z-[5]"
       />
 
-      {/* Readability gradients: from the left on desktop, from the bottom on mobile */}
+      {/* Readability gradients: from the left on desktop, from the bottom where
+          the text sits over the video (landscape 768-1023 px, phones). Portrait
+          tablets need none: the video box ends above the name. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 hidden lg:block z-[4]"
@@ -611,7 +618,7 @@ export function HeroVideo() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 lg:hidden max-md:hidden z-[4]"
+        className="pointer-events-none absolute inset-0 z-[4] hidden mdl:block"
         style={{
           background:
             'linear-gradient(0deg, rgba(3,2,19,0.96) 0%, rgba(3,2,19,0.88) 42%, rgba(3,2,19,0.4) 66%, rgba(3,2,19,0) 85%)',
@@ -679,7 +686,12 @@ export function HeroVideo() {
 
         {/* Pixel Name Treatment + Title (Foto 3) */}
         <motion.div variants={item} className="space-y-1.5 sm:space-y-2">
-          <HeroNameTreatment />
+          {/* The pixel blocks are decoration (aria-hidden); the name is read
+              from the visually hidden text. */}
+          <h1 className="hero-name">
+            <span className="sr-only">Roiner Hernandez</span>
+            <HeroNameTreatment />
+          </h1>
 
           <div className="flex items-center gap-3 pt-0.5">
             <div className="hidden h-px w-10 bg-gradient-to-r from-emerald-500/50 to-transparent sm:block" />
@@ -712,7 +724,7 @@ export function HeroVideo() {
           </button>
         </motion.div>
 
-        <motion.div variants={item} className="mt-1 w-full max-w-[28rem] max-md:hidden xl:max-w-[31rem]">
+        <motion.div variants={item} className="mt-1 w-full max-w-[28rem] max-md:hidden tp:max-w-none xl:max-w-[31rem]">
           <div
             onClick={() => inputRef.current?.focus({ preventScroll: true })}
             className="cursor-text overflow-hidden rounded-xl border border-accent/35 bg-[#030213]/85 font-terminal text-[13px] backdrop-blur-md"
@@ -759,7 +771,9 @@ export function HeroVideo() {
                   </div>
                 </div>
                 <div className="relative z-10 min-w-0 space-y-1">
-                  <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-mono text-xs">
+                  {/* One line at every card width. The decorative last-login
+                      stamp only joins it on the wide portrait-tablet card. */}
+                  <div className="flex items-center gap-x-1.5 overflow-hidden whitespace-nowrap font-mono text-xs">
                     <span className="font-bold tracking-wide text-accent uppercase">
                       {t('DIGITAL_GUIDE')}
                     </span>
@@ -767,23 +781,24 @@ export function HeroVideo() {
                     <span className="text-zinc-400 uppercase">
                       {t('SESSION')}: {sessionId}
                     </span>
-                    <span className="text-zinc-500 uppercase hidden min-[440px]:inline">
+                    <span className="hidden text-zinc-600 tp:inline">•</span>
+                    <span className="hidden text-zinc-500 uppercase tp:inline">
                       {t('LAST_LOGIN')}: {lastLoginDate}
                     </span>
                   </div>
-                  <p className="font-mono text-xs sm:text-[12.5px] leading-snug text-zinc-200">
+                  <p className="font-mono text-xs sm:text-[12.5px] leading-snug text-balance text-zinc-200">
                     {t('WELCOME_WORKSPACE')}
                   </p>
-                  <div className="flex items-center gap-1.5 font-mono text-xs text-zinc-400">
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse shrink-0" />
-                    <span className="truncate">{t('SYSTEM_READY_NAVIGATION')}</span>
+                  <div className="flex items-start gap-1.5 font-mono text-xs text-zinc-400">
+                    <span className="mt-[5px] h-1.5 w-1.5 rounded-full bg-accent animate-pulse shrink-0" />
+                    <span className="min-w-0">{t('SYSTEM_READY_NAVIGATION')}</span>
                   </div>
                 </div>
               </div>
 
               {/* Section Buttons */}
               <ul className="grid grid-cols-3 gap-1.5">
-                {commands.map((cmd) => {
+                {HERO_COMMANDS.map((cmd) => {
                   const isHint = cmd === 'about' && !hintDone;
                   return (
                   <li key={cmd} className="min-w-0">
@@ -794,7 +809,7 @@ export function HeroVideo() {
                         event.stopPropagation();
                         dispatch(cmd);
                       }}
-                      className={`group flex w-full min-w-0 cursor-pointer disabled:cursor-wait items-center gap-1.5 rounded-md border border-white/5 bg-white/[0.03] px-2 py-1.5 text-left font-mono text-xs text-zinc-300 transition-colors hover:border-accent/50 hover:bg-accent/10 hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent disabled:opacity-60 ${
+                      className={`group flex w-full min-w-0 cursor-pointer disabled:cursor-wait items-center gap-1.5 rounded-md border border-white/5 bg-white/[0.03] px-2 py-1.5 text-left font-mono text-xs text-zinc-300 tp:min-h-11 tp:px-3 tp:text-[13px] transition-colors hover:border-accent/50 hover:bg-accent/10 hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent disabled:opacity-60 ${
                         isHint ? 'hero-about-hint' : !hintDone ? 'opacity-75 hover:opacity-100' : ''
                       }`}
                     >

@@ -1029,7 +1029,11 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
   const [activeProjectId, setActiveProjectId] = useState("plunkton");
   const [activeProjectImageIndex, setActiveProjectImageIndex] = useState(0);
   const [isExpanded, setIsExpanded] = useState(false);
-  const [isCompactViewport, setIsCompactViewport] = useState(false);
+  const [isCompactViewport, setIsCompactViewport] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 1023px)").matches,
+  );
   const [isContactCardHovered, setIsContactCardHovered] = useState(false);
   const [experienceRailHeight, setExperienceRailHeight] = useState(0);
   const [experienceNodeTargets, setExperienceNodeTargets] = useState<number[]>(
@@ -1241,6 +1245,11 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
       activeView === "contact" ||
       isAiMode);
   const usesTouchNavigationCopy = isMobile || isCompactViewport;
+  // Projects below lg (phones + tablets): one content column with the media
+  // viewer in the flow, right after the description. Tablets keep the
+  // explorer as a side column; phones drop it.
+  const projectMediaInFlow = isMobile || isCompactViewport;
+  const isTabletViewport = isCompactViewport && !isMobile;
 
   const sectionMiniPose: AvatarPose | null =
     aboutExpTransition !== null ||
@@ -1798,8 +1807,9 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
       };
     }
     const size = 72;
-    const sideOffsetOuter = Math.max(18, Math.min(130, vw * 0.5 - 510));
-    const sideOffsetInner = Math.max(28, Math.min(165, vw * 0.5 - 475));
+    // Same clamps as `desktopPositions` (fixed robot fleet).
+    const sideOffsetOuter = Math.max(26, Math.min(130, vw * 0.5 - 510));
+    const sideOffsetInner = Math.max(38, Math.min(165, vw * 0.5 - 475));
     const configs = [
       { left: sideOffsetOuter, top: vh * 0.24 },
       { left: sideOffsetInner, top: vh * 0.56 },
@@ -2280,10 +2290,14 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
         ];
         live.forEach(([k, el]) => {
           if (el) {
-            snapshot.panelClones[k] = {
-              node: el.cloneNode(true) as HTMLElement,
-              box: rectOf(el),
-            };
+            const node = el.cloneNode(true) as HTMLElement;
+            // Tablets: the media viewer sits inside the text panel and is
+            // also cloned on its own; keep its room but show it only once.
+            if (k === "text") {
+              const nested = node.querySelector<HTMLElement>("[data-flow-media]");
+              if (nested) nested.style.visibility = "hidden";
+            }
+            snapshot.panelClones[k] = { node, box: rectOf(el) };
           }
         });
       }
@@ -3593,9 +3607,11 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                 data-goto-bar={inAi ? "ai" : "expanded"}
                 className="border-t border-zinc-800/50 bg-black/60 px-4 py-3 font-mono text-xs max-md:hidden sm:px-6"
               >
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-                  <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                    <div className="flex gap-4 text-zinc-500">
+                {/* One row from md up. The decorative L / UTF-8 readout only
+                    joins from lg, where there is room for it. */}
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="hidden gap-4 text-zinc-500 lg:flex">
                       <div className="flex items-center gap-1.5">
                         <span className="text-emerald-500/80">L</span>{" "}
                         {inAi ? chatHistory.length : activeView === "about" ? "1" : "124"}
@@ -3606,7 +3622,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                     </div>
 
                     {/* Quick Navigation Commands */}
-                    <div className="flex min-w-0 flex-wrap items-center gap-2 border-t border-zinc-800 pt-3 sm:border-t-0 sm:border-l sm:pl-4 sm:pt-0 lg:pl-6">
+                    <div className="flex min-w-0 items-center gap-2 lg:border-l lg:border-zinc-800 lg:pl-6">
                       <span className="text-zinc-600 shrink-0">
                         {t("GOTO")}
                       </span>
@@ -3631,7 +3647,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
 
                   <button
                     onClick={inAi ? exitAiMode : closeExpanded}
-                    className="flex items-center gap-2 self-start px-3 py-1 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 text-emerald-400 transition-all rounded group lg:self-auto"
+                    className="flex shrink-0 items-center gap-2 px-3 py-1 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 text-emerald-400 transition-all rounded group"
                   >
                     <span className="group-hover:-translate-x-1 transition-transform">
                       ←
@@ -4275,7 +4291,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                         ? "h-full w-full min-h-0"
                         : "w-full min-h-full"
                       : activeView === "experience"
-                        ? "max-w-4xl mx-auto w-full min-h-full md:px-20 lg:px-28"
+                        ? "max-w-4xl mx-auto w-full min-h-full md:px-24 lg:px-28"
                         : "max-w-6xl mx-auto min-h-full"
                   } flex flex-1 min-h-0 flex-col`}
                 >
@@ -4787,7 +4803,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                     {activeView === "projects" && (
                       <div
                         ref={projectsRootRef}
-                        className={`flex flex-col bg-zinc-950/50 lg:flex-row ${
+                        className={`flex flex-col bg-zinc-950/50 md:flex-row ${
                           usesProjectSplitScroll
                             ? "h-full flex-1 min-h-0 overflow-hidden"
                             : "min-h-full"
@@ -4798,7 +4814,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                           initial={{ opacity: 0, x: -8 }}
                           animate={{ opacity: 1, x: 0 }}
                           data-project-picker=""
-                          className="flex w-full flex-shrink-0 flex-col border-b border-zinc-800 bg-black/40 min-h-0 max-md:hidden lg:w-64 lg:border-b-0 lg:border-r"
+                          className="flex w-60 flex-shrink-0 flex-col border-r border-zinc-800 bg-black/40 min-h-0 max-md:hidden 2xl:w-64"
                         >
                           <div className="border-b border-zinc-800/50 px-4 py-3 flex items-center justify-between bg-zinc-900/20 max-md:hidden">
                             <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-zinc-500">
@@ -4941,10 +4957,14 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                               </div>
                             </div>
 
-                            <div className="grid grid-cols-1 items-start gap-8 p-6 max-md:gap-6 max-md:p-4 lg:grid-cols-[minmax(300px,0.58fr)_minmax(0,1.42fr)] lg:p-8">
+                            {/* lg+: the text column takes 43.5% of the row (300-460 px)
+                                so its lines stay near a reading measure and the
+                                highlights fit a laptop screen; the viewer gets the
+                                rest. */}
+                            <div className="grid grid-cols-1 items-start gap-8 p-6 max-md:gap-6 max-md:p-4 lg:grid-cols-[clamp(300px,43.5%,460px)_minmax(0,1fr)] lg:px-8 lg:pb-2 lg:pt-6">
                               <div
                                 ref={projectsTextPanelRef}
-                                className="space-y-7 min-w-0"
+                                className="space-y-7 min-w-0 lg:space-y-6"
                               >
                                 <div className="space-y-4">
                                   <div className="space-y-3">
@@ -4980,13 +5000,24 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                   </div>
 
                                   {/* Links - Moved to the top for visibility */}
-                                  <p className="text-[15px] leading-7 text-zinc-300 max-md:text-[16px]">
+                                  <p className="text-[15px] leading-7 text-zinc-300 max-md:text-[16px] lg:leading-[1.7]">
                                     {activeProject.description}
                                   </p>
 
-                                  {/* Mobile: media sits in the flow, right after the description */}
-                                  {isMobile && (
-                                    <div data-mobile-media="" className="pt-2">
+                                  {/* Phones + tablets: media sits in the flow, right
+                                      after the description. On tablets it is also the
+                                      "media" panel of the Experience <-> Projects
+                                      transition (phones use the plain crossfade). */}
+                                  {projectMediaInFlow && (
+                                    <div
+                                      ref={
+                                        isTabletViewport
+                                          ? projectsMediaPanelRef
+                                          : undefined
+                                      }
+                                      data-flow-media=""
+                                      className="pt-2"
+                                    >
                                       {projectMediaBlock}
                                     </div>
                                   )}
@@ -5009,7 +5040,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
 
                                 </div>
 
-                                <div className="space-y-[18px]">
+                                <div className="space-y-[18px] lg:space-y-3.5">
                                   {activeProject.highlights.map(
                                     (highlight, index) => (
                                       <motion.div
@@ -5023,7 +5054,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                       >
                                         <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500/50 transition-colors group-hover:text-emerald-500" />
                                         <div className="flex flex-col">
-                                          <p className="font-mono text-[12.5px] leading-[1.65] text-zinc-400 transition-colors group-hover:text-zinc-200 max-md:text-[15px] max-md:text-zinc-300">
+                                          <p className="font-mono text-[12.5px] leading-[1.65] text-zinc-400 transition-colors group-hover:text-zinc-200 max-md:text-[15px] max-md:text-zinc-300 lg:leading-[1.6]">
                                             {highlight.includes(": ") ? (
                                               <>
                                                 <span className="font-bold text-emerald-500/80">
@@ -5067,10 +5098,14 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                               </div>
 
                               <div
-                                ref={projectsMediaPanelRef}
-                                className="w-full min-w-0 space-y-6 max-md:hidden lg:sticky lg:top-6 lg:h-[calc(100vh-222px)]"
+                                ref={
+                                  isTabletViewport
+                                    ? undefined
+                                    : projectsMediaPanelRef
+                                }
+                                className="w-full min-w-0 space-y-6 max-lg:hidden lg:sticky lg:top-6 lg:h-[calc(100vh-214px)]"
                               >
-                                {!isMobile && projectMediaBlock}
+                                {!projectMediaInFlow && projectMediaBlock}
                               </div>
                             </div>
                             {isMobile && (
@@ -5131,7 +5166,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                             <button
                               type="button"
                               onClick={() => handleCommand("contact")}
-                              className="group/continue mx-6 mb-10 mt-2 flex cursor-pointer items-center gap-2 border-t border-zinc-800/60 pt-6 font-mono text-xs text-white/40 transition-colors hover:text-white/80 max-md:mx-4 max-md:min-h-[56px] max-md:pt-4 max-md:text-[15px] max-md:text-white/70 lg:mx-8"
+                              className="group/continue mx-6 mb-10 mt-2 flex cursor-pointer items-center gap-2 border-t border-zinc-800/60 pt-6 font-mono text-xs text-white/40 transition-colors hover:text-white/80 max-md:mx-4 max-md:min-h-[56px] max-md:pt-4 max-md:text-[15px] max-md:text-white/70 lg:mx-8 lg:mb-6 lg:mt-0 lg:pt-5"
                             >
                               <span className="text-emerald-500/70 group-hover/continue:text-emerald-500">
                                 $
@@ -5344,11 +5379,13 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                         }
                         className={
                           activeView === "contact"
-                            ? // Pinned to the bottom of the scroller (and only as
-                              // wide as the hint, so it sits in the free column
-                              // under the photo) so it is never cut off above
-                              // the GOTO bar.
-                              "sticky bottom-0 z-20 -mb-6 w-fit max-w-full self-start bg-gradient-to-t from-zinc-950 from-55% to-transparent pb-4 pr-4 pt-4 max-md:static max-md:mb-0 max-md:w-full max-md:bg-none max-md:p-0 md:-mb-10"
+                            ? // xl+ (two columns): pinned to the bottom of the
+                              // scroller and only as wide as the hint, so it sits
+                              // in the free column under the photo and is never
+                              // cut off above the GOTO bar. Below xl Contact is a
+                              // single column, so the hint simply closes the page
+                              // instead of floating over the CV block.
+                              "z-20 w-fit max-w-full self-start pb-4 pr-4 pt-4 max-md:w-full max-md:p-0 xl:sticky xl:bottom-0 xl:-mb-10 xl:bg-gradient-to-t xl:from-zinc-950 xl:from-55% xl:to-transparent"
                             : "w-full"
                         }
                       >
@@ -5514,17 +5551,8 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
           {projectsHint && (
             <div
               aria-live="polite"
-              data-tail={isCompactViewport ? "right" : "down"}
-              style={
-                isCompactViewport
-                  ? undefined
-                  : ({ "--tail-x": "92%" } as React.CSSProperties)
-              }
-              className={`hero-bubble-anchor pointer-events-none fixed z-[161] max-md:hidden ${
-                isCompactViewport
-                  ? "right-[76px] bottom-[118px] sm:right-[106px] sm:bottom-[104px]"
-                  : "hero-bubble-anchor--sidebar left-3 bottom-[198px]"
-              }`}
+              data-tail="down"
+              className="hero-bubble-anchor hero-bubble-anchor--sidebar pointer-events-none fixed bottom-[198px] left-3 z-[161] max-md:hidden"
             >
               <div className="hero-bubble">
                 <p className="hero-bubble-text">
@@ -5578,21 +5606,24 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
       });
     };
 
+    // The floor (26 / 38 px) keeps each 72 px robot inside the side gutter of
+    // the Experience column on tablets (136 px wide there), clear of the rail
+    // on the left and of the text on the right.
     const desktopPositions: Array<React.CSSProperties> = [
       {
-        left: "clamp(18px, calc(50vw - 510px), 130px)",
+        left: "clamp(26px, calc(50vw - 510px), 130px)",
         top: "24%",
       },
       {
-        left: "clamp(28px, calc(50vw - 475px), 165px)",
+        left: "clamp(38px, calc(50vw - 475px), 165px)",
         top: "56%",
       },
       {
-        right: "clamp(28px, calc(50vw - 475px), 165px)",
+        right: "clamp(38px, calc(50vw - 475px), 165px)",
         top: "29%",
       },
       {
-        right: "clamp(18px, calc(50vw - 510px), 130px)",
+        right: "clamp(26px, calc(50vw - 510px), 130px)",
         top: "61%",
       },
     ];
