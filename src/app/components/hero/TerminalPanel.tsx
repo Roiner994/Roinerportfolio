@@ -12,6 +12,7 @@ import { createPortal } from "react-dom";
 import { runExpProjectsTransition, type Box as XpBox, type PanelKey as XpPanelKey } from "./expProjectsTransition";
 import { runProjectsContactTransition } from "./projectsContactTransition";
 import { runContactAiTransition } from "./contactAiTransition";
+import type { SectionLocation } from "./sectionHistory";
 import {
   Terminal,
   X,
@@ -498,6 +499,12 @@ interface TerminalPanelProps {
   headless?: boolean;
   /** Notified whenever the panel expands into (or closes) a full-screen view. */
   onExpandedChange?: (expanded: boolean) => void;
+  /**
+   * Notified with the open section (null = closed) whenever it changes.
+   * `fromHistory` is true when the change was requested through `navigate`
+   * (deep link, browser Back / Forward) rather than by the visitor in the UI.
+   */
+  onLocationChange?: (loc: SectionLocation | null, fromHistory: boolean) => void;
 }
 
 export interface TerminalPanelHandle {
@@ -505,6 +512,43 @@ export interface TerminalPanelHandle {
   runCommand: (cmd: string) => void;
   /** Closes any open full-screen section view. */
   close: () => void;
+  /**
+   * Shows a section (or closes, with null) directly, without the animated
+   * section-to-section transitions. Used for deep links and Back / Forward.
+   */
+  navigate: (loc: SectionLocation | null) => void;
+}
+
+const SECTION_TITLES: Record<"en" | "es", Record<string, string>> = {
+  en: {
+    about: "About",
+    experience: "Experience",
+    projects: "Projects",
+    contact: "Contact",
+    ai: "AI mode",
+    terminal: "Terminal",
+  },
+  es: {
+    about: "Sobre mí",
+    experience: "Experiencia",
+    projects: "Proyectos",
+    contact: "Contacto",
+    ai: "Modo IA",
+    terminal: "Terminal",
+  },
+};
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
+
+/** Keyboard-reachable controls inside `root`, in DOM order. */
+function focusableWithin(root: HTMLElement): HTMLElement[] {
+  return Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+    (el) =>
+      !el.closest("[inert]") &&
+      el.getClientRects().length > 0 &&
+      getComputedStyle(el).visibility !== "hidden",
+  );
 }
 
 interface ExperienceNodeMarkerProps {
@@ -708,6 +752,25 @@ function ProjectMediaPanel({
   compact?: boolean;
 }) {
   const [zoomed, setZoomed] = useState(false);
+  const zoomCloseRef = useRef<HTMLButtonElement>(null);
+  // Image viewer: focus goes to its close button, Escape closes it (before
+  // the section behind it), and focus returns where it was.
+  useEffect(() => {
+    if (!zoomed) return;
+    const previous = document.activeElement as HTMLElement | null;
+    zoomCloseRef.current?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      setZoomed(false);
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => {
+      window.removeEventListener("keydown", onKey, true);
+      if (previous?.isConnected) previous.focus({ preventScroll: true });
+    };
+  }, [zoomed]);
   const swipeRef = useRef<{ x: number; y: number } | null>(null);
   // Videos that failed to load are dropped, so the viewer falls back to images.
   const [failedMedia, setFailedMedia] = useState<string[]>([]);
@@ -934,6 +997,7 @@ function ProjectMediaPanel({
           <div
             role="dialog"
             aria-modal="true"
+            data-nested-dialog=""
             aria-label={activeImage.caption || project.displayName}
             onClick={() => setZoomed(false)}
             className="fixed inset-0 z-[400] flex items-center justify-center bg-black/95 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-[max(0.5rem,env(safe-area-inset-top))]"
@@ -946,6 +1010,7 @@ function ProjectMediaPanel({
               className="max-h-full max-w-full object-contain"
             />
             <button
+              ref={zoomCloseRef}
               type="button"
               aria-label={language === "es" ? "Cerrar" : "Close"}
               onClick={() => setZoomed(false)}
@@ -993,7 +1058,7 @@ function ProjectMediaPanel({
 
 export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>(
   function TerminalPanel(
-    { variant = "default", headless = false, onExpandedChange },
+    { variant = "default", headless = false, onExpandedChange, onLocationChange },
     ref,
   ) {
   const { t, language, toggleLanguage, data } = useLanguage();
@@ -2949,15 +3014,139 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
     startProjContactTransition,
   ]);
 
+  // Deep links / Back / Forward: switch straight to a section (or close),
+  // without the section-to-section choreographies. A request that arrives
+  // while one of those is running waits for it to end; the last one wins.
+  const [navTick, setNavTick] = useState(0);
+  const pendingNavRef = useRef<{ loc: SectionLocation | null } | null>(null);
+  const navRafRef = useRef(0);
+  const applyNavRef = useRef<() => void>(() => {});
+  const applyPendingNav = () => {
+    const pending = pendingNavRef.current;
+    if (!pending) return;
+    if (
+      isAboutExpTransitioningRef.current ||
+      isExpProjectsTransitioningRef.current ||
+      isProjContactTransitioningRef.current ||
+      isContactAiTransitioningRef.current ||
+      mobileJumpRef.current
+    ) {
+      window.cancelAnimationFrame(navRafRef.current);
+      navRafRef.current = window.requestAnimationFrame(() => applyNavRef.current());
+      return;
+    }
+    pendingNavRef.current = null;
+    const loc = pending.loc;
+    setHasInteracted(true);
+    setInputValue("");
+    setNavTick((n) => n + 1);
+    if (!loc) {
+      setTerminalMode("shell");
+      setIsExpanded(false);
+      setActiveView("terminal");
+      return;
+    }
+    if (loc.section === "ai") {
+      // Already in AI mode: keep the conversation.
+      if (!(isAiMode && isExpanded)) enterAiMode();
+      return;
+    }
+    if (loc.section === "projects") {
+      if (loc.projectId && projectEntries.some((p) => p.id === loc.projectId)) {
+        setActiveProjectId(loc.projectId);
+      }
+      if (!(isExpanded && activeView === "projects")) setHasOpenedProject(false);
+    }
+    setTerminalMode("shell");
+    setIsExpanded(true);
+    setActiveView(loc.section);
+    if (loc.cv) setCvFocusTick((n) => n + 1);
+    if (overlayScrollRef.current) overlayScrollRef.current.scrollTop = 0;
+    if (innerScrollRef.current) innerScrollRef.current.scrollTop = 0;
+  };
+  applyNavRef.current = applyPendingNav;
+  const handleNavigate = (loc: SectionLocation | null) => {
+    pendingNavRef.current = { loc };
+    applyPendingNav();
+  };
+  useEffect(() => () => window.cancelAnimationFrame(navRafRef.current), []);
+
   // Let external UIs (e.g. the video hero) drive the same command router.
   useImperativeHandle(ref, () => ({
     runCommand: handleCommand,
     close: handleExternalClose,
+    navigate: handleNavigate,
   }));
 
   useEffect(() => {
     onExpandedChange?.(isExpanded);
   }, [isExpanded, onExpandedChange]);
+
+  // Report the open section (for the URL hash). `navTick` moves whenever a
+  // `navigate` request was applied, so those reports are told apart.
+  const reportedNavTickRef = useRef(0);
+  const openSection = !isExpanded
+    ? null
+    : isAiMode
+      ? "ai"
+      : activeView === "terminal"
+        ? null
+        : activeView;
+  useEffect(() => {
+    const fromHistory = reportedNavTickRef.current !== navTick;
+    reportedNavTickRef.current = navTick;
+    onLocationChange?.(
+      openSection
+        ? {
+            section: openSection,
+            projectId: openSection === "projects" ? activeProject.id : undefined,
+          }
+        : null,
+      fromHistory,
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openSection, activeProject.id, navTick]);
+
+  // The open section is a modal dialog: focus moves into it when it opens
+  // (and whenever a view change leaves focus behind), and Tab cycles inside.
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!isExpanded || !headless) return;
+    const dialog = dialogRef.current;
+    if (!dialog || dialog.contains(document.activeElement)) return;
+    if (document.querySelector("[data-nested-dialog]")) return;
+    overlayScrollRef.current?.focus({ preventScroll: true });
+  }, [isExpanded, headless, openSection]);
+  useEffect(() => {
+    if (!isExpanded || !headless) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Tab" || e.altKey || e.ctrlKey || e.metaKey) return;
+      const root =
+        document.querySelector<HTMLElement>("[data-nested-dialog]") ?? dialogRef.current;
+      if (!root) return;
+      const items = focusableWithin(root);
+      if (items.length === 0) {
+        e.preventDefault();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      const inside = !!active && root.contains(active);
+      if (e.shiftKey) {
+        // from the first control, the dialog itself or outside: wrap to the end
+        if (!inside || active === first || active === overlayScrollRef.current) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (!inside || active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown, true);
+    return () => document.removeEventListener("keydown", onKeyDown, true);
+  }, [isExpanded, headless]);
 
   // Add hint effect for "about" command after 6 seconds of inactivity
   useEffect(() => {
@@ -3115,24 +3304,13 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
         return;
       }
 
-      if (e.key === "Escape" && activeViewRef.current === "experience") {
+      // Escape closes the section (the dialog) from any view. A nested
+      // dialog (image viewer) handles its own Escape first.
+      if (e.key === "Escape") {
+        if (document.querySelector("[data-nested-dialog]")) return;
         e.preventDefault();
         e.stopPropagation();
-        startAboutExpTransition("reverse");
-        return;
-      }
-
-      if (e.key === "Escape" && activeViewRef.current === "projects") {
-        e.preventDefault();
-        e.stopPropagation();
-        startExpProjectsTransition("reverse", "experience");
-        return;
-      }
-
-      if (e.key === "Escape" && activeViewRef.current === "contact") {
-        e.preventDefault();
-        e.stopPropagation();
-        startProjContactTransition("reverse");
+        closeExpanded();
         return;
       }
 
@@ -3952,6 +4130,12 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
     >
       {/* Terminal header */}
       <div data-terminal-header="" className="relative flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-zinc-800 bg-black/40 px-3 py-3 max-md:flex-nowrap max-md:gap-2 max-md:py-0 max-md:pr-1 sm:flex-nowrap sm:px-5">
+        {/* The one heading that names the open section (also the dialog's name) */}
+        {isExpanded && (
+          <h2 id="section-dialog-title" className="sr-only">
+            {SECTION_TITLES[language === "es" ? "es" : "en"][openSection ?? "terminal"]}
+          </h2>
+        )}
         <div className="flex min-w-0 flex-1 items-center gap-3">
           {/* Phones: the dots don't do anything useful there (close/home live
               in the tab bar), so they are hidden and the path gets the room. */}
@@ -3961,6 +4145,12 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
             aria-hidden={isMobile || undefined}
           >
             <button
+              type="button"
+              aria-label={
+                language === "es"
+                  ? "Cerrar la sección y volver al inicio"
+                  : "Close the section and go back to the start"
+              }
               tabIndex={isMobile ? -1 : undefined}
               onClick={(e) => {
                 e.stopPropagation();
@@ -3974,6 +4164,12 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
               />
             </button>
             <button
+              type="button"
+              aria-label={
+                language === "es"
+                  ? "Minimizar: volver a la terminal de inicio"
+                  : "Minimize: back to the start terminal"
+              }
               tabIndex={isMobile ? -1 : undefined}
               onClick={(e) => {
                 e.stopPropagation();
@@ -3987,10 +4183,21 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
               />
             </button>
             <button
+              type="button"
+              aria-label={
+                isExpanded
+                  ? language === "es"
+                    ? "Salir de pantalla completa y volver al inicio"
+                    : "Exit full screen and go back to the start"
+                  : language === "es"
+                    ? "Pantalla completa"
+                    : "Full screen"
+              }
               tabIndex={isMobile ? -1 : undefined}
               onClick={(e) => {
                 e.stopPropagation();
-                setIsExpanded(!isExpanded);
+                if (isExpanded) closeExpanded();
+                else setIsExpanded(true);
               }}
               className="w-3 h-3 rounded-full bg-[#27c93f] border border-black/10 flex items-center justify-center transition-all hover:brightness-110"
             >
@@ -5224,12 +5431,12 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                 </span>
                               </div>
 
-                              <h2 className="text-4xl font-bold tracking-tight text-white md:text-5xl leading-none [@media(max-height:820px)]:md:text-[2.6rem]">
+                              <h3 className="text-4xl font-bold tracking-tight text-white md:text-5xl leading-none [@media(max-height:820px)]:md:text-[2.6rem]">
                                 {t("CONTACT_TITLE")}{" "}
                                 <span className="text-emerald-500 underline decoration-emerald-500/20 underline-offset-8 decoration-2">
                                   {t("CONTACT_TITLE_HIGHLIGHT")}
                                 </span>
-                              </h2>
+                              </h3>
 
                               <p className="max-w-xl text-sm text-zinc-400 font-mono leading-relaxed max-md:text-[15px] max-md:text-zinc-300">
                                 {t("CONTACT_SUBTITLE")}
@@ -5631,9 +5838,16 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
     return (
       <>
         {createPortal(
-          <>
+          <div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="section-dialog-title"
+            data-section-dialog=""
+          >
             <div
               ref={overlayScrollRef}
+              tabIndex={-1}
               data-section-overlay=""
               data-view={activeView}
               data-transitioning={
@@ -5641,7 +5855,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                   ? ""
                   : undefined
               }
-              className={`fixed inset-0 z-[140] h-screen w-screen ${
+              className={`fixed inset-0 z-[140] h-screen w-screen outline-none ${
                 activeView === "experience" ? "bg-black" : "bg-zinc-950"
               } ${usesProjectSplitScroll ? "overflow-hidden" : "overflow-y-auto"}`}
             >
@@ -5824,7 +6038,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
               </div>
             )}
 
-          </>,
+          </div>,
           document.body,
         )}
         {miniAvatar}

@@ -10,6 +10,13 @@ import { motion, useReducedMotion, type Variants } from 'motion/react';
 import { useLanguage } from '../../../lib/i18n/LanguageContext';
 import { commands, TerminalPanel, type TerminalPanelHandle } from './TerminalPanel';
 import { HeroNameTreatment } from './HeroNameTreatment';
+import {
+  formatHash,
+  parseHash,
+  sameLocation,
+  urlWithHash,
+  type SectionLocation,
+} from './sectionHistory';
 
 function useMediaQuery(query: string): boolean {
   const [matches, setMatches] = useState(
@@ -60,6 +67,15 @@ const LOCAL_COMMANDS = ['help', 'ls', 'clear'];
 const AUTOCOMPLETE_COMMANDS = [...HERO_COMMANDS, ...LOCAL_COMMANDS];
 const MAX_LOG_LINES = 4;
 
+/** Hero <-> CRT transition timings (ms). The first entry and the first way
+ *  back of a page load play in full; later ones use the quick pair. Reduced
+ *  motion keeps its own short linear fade. */
+const CINEMATIC_MS = 2200;
+const CINEMATIC_HOLD_MS = 350;
+const QUICK_MS = 650;
+const QUICK_HOLD_MS = 100;
+const REDUCED_MS = 600;
+
 type LogKind = 'cmd' | 'dispatch' | 'ok' | 'info';
 type LogLine = { id: number; kind: LogKind; text: string };
 
@@ -71,7 +87,7 @@ const LOG_COLORS: Record<LogKind, string> = {
 };
 
 export function HeroVideo() {
-  const { t, language, toggleLanguage } = useLanguage();
+  const { t, language, toggleLanguage, data } = useLanguage();
   const reduceMotion = useReducedMotion() ?? false;
   const isNarrow = useMediaQuery('(max-width: 767px)');
   const isCoarse = useMediaQuery('(pointer: coarse)');
@@ -123,6 +139,29 @@ export function HeroVideo() {
   const reversingRef = useRef(false);
   const animRafRef = useRef(0);
   const holdTimerRef = useRef(0);
+  /** The full cinematic already played this page load (forward / back). */
+  const forwardPlayedRef = useRef(false);
+  const backPlayedRef = useRef(false);
+  /** Removes the "skip the transition" listeners while one is armed. */
+  const disarmSkipRef = useRef<null | (() => void)>(null);
+  /** Hero control that opened the section; focus returns to it on close. */
+  const openerRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
+  // --- URL hash <-> open section (see sectionHistory.ts) ---
+  const projectIds = data.projects.map((project) => project.id);
+  const projectIdsRef = useRef(projectIds);
+  projectIdsRef.current = projectIds;
+  /** Section currently shown by the panel (null = hero). */
+  const locRef = useRef<SectionLocation | null>(null);
+  /** The URL changed (load, Back, Forward) and the panel is catching up:
+   *  nothing is written to the history meanwhile. */
+  const historyPendingRef = useRef<boolean | null>(null);
+  if (historyPendingRef.current === null) {
+    historyPendingRef.current =
+      typeof window !== 'undefined' && parseHash(window.location.hash, projectIds) !== null;
+  }
+  /** The hero's `cv` entry: the Contact it opens is written as `#cv`. */
+  const cvPendingRef = useRef(false);
   const renderRef = useHeroCrtTransition(
     {
       section: sectionRef,
@@ -152,12 +191,13 @@ export function HeroVideo() {
 
   /** Timed (not scroll-scrubbed) playback of the transition progress. */
   const animateTo = useCallback(
-    (to: 0 | 1, onDone?: () => void) => {
+    (to: 0 | 1, onDone?: () => void, quick = false) => {
       if (animatingRef.current) return false;
       animatingRef.current = true;
       reversingRef.current = to === 0;
       const from = progressRef.current;
-      const duration = (reduceMotion ? 600 : 2200) * Math.abs(to - from);
+      const duration =
+        (reduceMotion ? REDUCED_MS : quick ? QUICK_MS : CINEMATIC_MS) * Math.abs(to - from);
       const t0 = performance.now();
       const step = (now: number) => {
         const t = duration > 0 ? Math.min(1, (now - t0) / duration) : 1;
@@ -178,6 +218,32 @@ export function HeroVideo() {
     [reduceMotion, renderRef],
   );
 
+  /** Stop whatever hero <-> CRT playback is running, where it is. */
+  const cancelPlayback = useCallback(() => {
+    cancelAnimationFrame(animRafRef.current);
+    window.clearTimeout(holdTimerRef.current);
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+    animatingRef.current = false;
+    reversingRef.current = false;
+    disarmSkipRef.current?.();
+  }, []);
+
+  /** Jump straight to "inside the CRT" and open a section there: skipping
+   *  the transition, deep links and Back / Forward. Closing afterwards plays
+   *  the way back like any other entry. */
+  const openInstant = useCallback(
+    (open: () => void) => {
+      cancelPlayback();
+      progressRef.current = 1;
+      renderRef.current();
+      setIsDispatching(false);
+      autoAboutRef.current = true;
+      open();
+    },
+    [cancelPlayback, renderRef],
+  );
+
   /** Hero -> robot dissolve -> CRT -> `cd <section>` -> open that section. */
   const openForward = useCallback(
     (cmd: string) => {
@@ -190,18 +256,53 @@ export function HeroVideo() {
       setIsDispatching(true);
       setHintDone(true);
       retarget(cmd);
-      return animateTo(1, () => {
-        holdTimerRef.current = window.setTimeout(
-          () => {
-            setIsDispatching(false);
-            autoAboutRef.current = true;
-            panelRef.current?.runCommand(targetRef.current);
-          },
-          reduceMotion ? 0 : 350,
-        );
-      });
+      const quick = forwardPlayedRef.current;
+      forwardPlayedRef.current = true;
+      const started = animateTo(
+        1,
+        () => {
+          holdTimerRef.current = window.setTimeout(
+            () => {
+              disarmSkipRef.current?.();
+              setIsDispatching(false);
+              autoAboutRef.current = true;
+              panelRef.current?.runCommand(targetRef.current);
+            },
+            reduceMotion ? 0 : quick ? QUICK_HOLD_MS : CINEMATIC_HOLD_MS,
+          );
+        },
+        quick,
+      );
+      if (!started) return false;
+      // While it plays, a click / tap anywhere or Enter, Space or Escape goes
+      // straight to the section. Events older than this point (the click or
+      // key press that started the transition) are ignored.
+      const armedAt = performance.now();
+      const skip = () => openInstant(() => panelRef.current?.runCommand(targetRef.current));
+      const onClick = (e: MouseEvent) => {
+        if (e.timeStamp <= armedAt) return;
+        e.preventDefault();
+        e.stopPropagation();
+        skip();
+      };
+      const onKey = (e: globalThis.KeyboardEvent) => {
+        if (e.timeStamp <= armedAt || e.repeat) return;
+        if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Escape') return;
+        e.preventDefault();
+        e.stopPropagation();
+        skip();
+      };
+      disarmSkipRef.current?.();
+      window.addEventListener('click', onClick, true);
+      window.addEventListener('keydown', onKey, true);
+      disarmSkipRef.current = () => {
+        window.removeEventListener('click', onClick, true);
+        window.removeEventListener('keydown', onKey, true);
+        disarmSkipRef.current = null;
+      };
+      return true;
     },
-    [animateTo, reduceMotion, retarget],
+    [animateTo, openInstant, reduceMotion, retarget],
   );
 
   /** Restart the background loop (autoplay can reject; ignore safely). */
@@ -220,30 +321,127 @@ export function HeroVideo() {
   /** Section -> CRT -> back out to the hero, in reverse. */
   const playBack = useCallback(() => {
     if (animatingRef.current) return;
-    animateTo(0, () => {
-      retarget('about');
-      // Back on the hero: exact 0 (hides cutout/patch, clears canvas, unfreezes)
-      progressRef.current = 0;
-      renderRef.current();
-      resumeLoop();
-    });
+    const quick = backPlayedRef.current;
+    backPlayedRef.current = true;
+    animateTo(
+      0,
+      () => {
+        retarget('about');
+        // Back on the hero: exact 0 (hides cutout/patch, clears canvas, unfreezes)
+        progressRef.current = 0;
+        renderRef.current();
+        resumeLoop();
+      },
+      quick,
+    );
   }, [animateTo, retarget, renderRef, resumeLoop]);
 
   // Closing an auto-opened section (scroll-up, RETURN_TO_SHELL, Esc) plays
-  // the transition back to the hero.
+  // the transition back to the hero. Focus goes back to the hero control
+  // that opened the section.
   useEffect(() => {
-    if (sectionOpen || !autoAboutRef.current) return;
-    autoAboutRef.current = false;
-    playBack();
-  }, [sectionOpen, playBack]);
+    if (sectionOpen) {
+      wasOpenRef.current = true;
+      return;
+    }
+    if (autoAboutRef.current) {
+      autoAboutRef.current = false;
+      playBack();
+      // First reverse frame now: the hero UI is visible again (under the CRT
+      // layer), so it can take focus.
+      renderRef.current();
+    }
+    if (!wasOpenRef.current) return;
+    wasOpenRef.current = false;
+    const opener = openerRef.current;
+    if (opener?.isConnected) opener.focus({ preventScroll: true });
+  }, [sectionOpen, playBack, renderRef]);
 
   useEffect(
     () => () => {
       cancelAnimationFrame(animRafRef.current);
       window.clearTimeout(holdTimerRef.current);
+      disarmSkipRef.current?.();
     },
     [],
   );
+
+  // The panel reports the open section: mirror it in the URL hash. A new
+  // section is a new history entry; another project inside Projects replaces
+  // the current one; back on the hero the hash is cleared (new entry, so
+  // Back returns to the section).
+  const handleLocation = useCallback((loc: SectionLocation | null, fromHistory: boolean) => {
+    locRef.current = loc;
+    const ids = projectIdsRef.current;
+    const wantCv = cvPendingRef.current && loc?.section === 'contact';
+    if (loc) cvPendingRef.current = false;
+    const urlLoc = parseHash(window.location.hash, ids);
+    if (fromHistory) historyPendingRef.current = false;
+    if (sameLocation(urlLoc, loc)) return;
+    if (historyPendingRef.current) return;
+    const next = wantCv && loc ? { ...loc, cv: true } : loc;
+    if (fromHistory) {
+      // Back / Forward never add entries; only tidy the URL if it differs.
+      window.history.replaceState(null, '', urlWithHash(formatHash(next, ids)));
+    } else if (loc && urlLoc && loc.section === urlLoc.section) {
+      window.history.replaceState(null, '', urlWithHash(formatHash(loc, ids, true)));
+    } else {
+      window.history.pushState(null, '', urlWithHash(formatHash(next, ids)));
+    }
+  }, []);
+
+  // URL -> section: deep link on load, browser Back / Forward, edited hash.
+  // Sections switch directly (no cinematic, no section-to-section animation).
+  const syncFromUrlRef = useRef<() => void>(() => {});
+  syncFromUrlRef.current = () => {
+    const target = parseHash(window.location.hash, projectIdsRef.current);
+    historyPendingRef.current = true;
+    cvPendingRef.current = false;
+    if (target) {
+      if (sectionOpenRef.current) {
+        panelRef.current?.navigate(target);
+      } else {
+        openerRef.current = null;
+        setHintDone(true);
+        retarget(target.cv ? 'cv' : target.section);
+        openInstant(() => panelRef.current?.navigate(target));
+      }
+      return;
+    }
+    panelRef.current?.navigate(null);
+    // No open section to report the close: bring the hero back ourselves
+    // (transition still running, or parked inside the CRT).
+    if (
+      !sectionOpenRef.current &&
+      !reversingRef.current &&
+      (animatingRef.current || progressRef.current > 0)
+    ) {
+      cancelPlayback();
+      setIsDispatching(false);
+      autoAboutRef.current = false;
+      playBack();
+    }
+  };
+  useEffect(() => {
+    let queued = false;
+    const onUrlChange = () => {
+      // popstate and hashchange can both fire for one navigation
+      if (queued) return;
+      queued = true;
+      queueMicrotask(() => {
+        queued = false;
+        syncFromUrlRef.current();
+      });
+    };
+    window.addEventListener('popstate', onUrlChange);
+    window.addEventListener('hashchange', onUrlChange);
+    // Deep link: open the section right away.
+    if (parseHash(window.location.hash, projectIdsRef.current)) syncFromUrlRef.current();
+    return () => {
+      window.removeEventListener('popstate', onUrlChange);
+      window.removeEventListener('hashchange', onUrlChange);
+    };
+  }, []);
 
   // Input: upward input at the top of an opened section reverses it back to the hero.
   // The hero itself no longer triggers forward transition on scroll / swipe / keys.
@@ -347,6 +545,11 @@ export function HeroVideo() {
       const cmd = value.toLowerCase();
       setInputValue('');
       if (!cmd || isDispatching || animatingRef.current || progressRef.current > 0) return;
+      // Remember the control that asked (button, CTA or input) for the focus
+      // return on close; Enter on the bare page has none.
+      const asker = document.activeElement;
+      openerRef.current =
+        asker instanceof HTMLElement && uiRef.current?.contains(asker) ? asker : null;
 
       if (cmd === 'clear') {
         setLog([]);
@@ -363,6 +566,7 @@ export function HeroVideo() {
 
       // `cv` is an alias for Contact (it opens Contact and highlights the CV).
       const isSection = HERO_COMMANDS.includes(cmd);
+      cvPendingRef.current = cmd === 'cv';
       const agent = SECTION_AGENTS[cmd] || FREEFORM_AGENT;
 
       // Sections (not AI mode) travel through the robot -> CRT transition.
@@ -515,6 +719,8 @@ export function HeroVideo() {
     <section
       ref={sectionRef}
       aria-label="Roiner Hernandez"
+      // Behind an open section (a modal dialog) the whole hero is inert.
+      {...(sectionOpen ? ({ inert: '' } as Record<string, string>) : {})}
       className="relative h-svh min-h-[560px] w-full bg-[#030213]"
     >
      <div
@@ -843,7 +1049,10 @@ export function HeroVideo() {
               )}
 
               {/* Interactive prompt input */}
-              <form onSubmit={handleSubmit} className="flex items-center gap-2 pt-0.5">
+              <form
+                onSubmit={handleSubmit}
+                className="flex items-center gap-2 rounded-md pt-0.5 outline-accent focus-within:outline focus-within:outline-1 focus-within:outline-offset-4"
+              >
                 <span className="font-mono text-accent" aria-hidden="true">
                   $
                 </span>
@@ -930,7 +1139,12 @@ export function HeroVideo() {
       </div>
 
       {/* Existing section views (rendered full-screen via portal when a command runs) */}
-      <TerminalPanel ref={panelRef} headless onExpandedChange={setSectionOpen} />
+      <TerminalPanel
+        ref={panelRef}
+        headless
+        onExpandedChange={setSectionOpen}
+        onLocationChange={handleLocation}
+      />
      </div>
     </section>
   );

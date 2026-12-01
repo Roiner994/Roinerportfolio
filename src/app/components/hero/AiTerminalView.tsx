@@ -306,10 +306,8 @@ export function AiTerminalView({
         return;
       }
     }
-    if (e.key === "Tab") {
-      e.preventDefault();
-      return;
-    }
+    // Plain Tab leaves the prompt (it only completes a slash command above),
+    // so the rest of the dialog stays reachable from the keyboard.
     if (showSuggestions && !inputValue) {
       const n = suggestedQuestions.length;
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
