@@ -408,9 +408,9 @@
     "semantic_hash": ""
   },
   "src/data/portfolioProfile.ts": {
-    "mtime": 1796052491.3038504,
-    "seen": 1796052508.002028,
-    "ast_hash": "96c8af0081cd75be399cbaa36155c268",
+    "mtime": 1796053421.014159,
+    "seen": 1796053438.146379,
+    "ast_hash": "8cff85570d9f45fd4d153cdc1b125b86",
     "semantic_hash": ""
   },
   "index.html": {
@@ -1365,6 +1365,48 @@
     "mtime": 1792249257.526146,
     "seen": 1792442174.708631,
     "ast_hash": "78be3afa497719033e3bbde238f974b9",
+    "semantic_hash": ""
+  },
+  "public/projects/goscale/09-tablero-tarjetas-rechazadas.webp": {
+    "mtime": 1796053376.0480297,
+    "seen": 1796053438.146425,
+    "ast_hash": "fe841947773ae0fa50f79edc6e3e6464",
+    "semantic_hash": ""
+  },
+  "public/projects/goscale/10-seguimiento-cuotas.webp": {
+    "mtime": 1796053376.1347613,
+    "seen": 1796053438.146425,
+    "ast_hash": "5fc4bcb5b3d3996f0f77a5a6c5bafc66",
+    "semantic_hash": ""
+  },
+  "public/projects/goscale/11-integraciones-hotmart.webp": {
+    "mtime": 1796053376.224174,
+    "seen": 1796053438.1464262,
+    "ast_hash": "5ed41f4119fe1be333ef4916e6813220",
+    "semantic_hash": ""
+  },
+  "public/projects/plunkton/10-simulador-inmobiliaria.webp": {
+    "mtime": 1796053375.9622211,
+    "seen": 1796053438.146435,
+    "ast_hash": "d195e238c874c951921d8c0cdf9cc187",
+    "semantic_hash": ""
+  },
+  "public/projects/plunkton/11-gestion-pilot-crm.webp": {
+    "mtime": 1796053375.7894192,
+    "seen": 1796053438.1464362,
+    "ast_hash": "2234c52ebfe4eeee8e3d0f759aba1974",
+    "semantic_hash": ""
+  },
+  "public/projects/plunkton/demo-crm-pilot-poster.webp": {
+    "mtime": 1796053375.8702466,
+    "seen": 1796053438.1464362,
+    "ast_hash": "b425a2720c89fbc465a0c472c94f2e80",
+    "semantic_hash": ""
+  },
+  "public/projects/plunkton/demo-crm-pilot.mp4": {
+    "mtime": 1796053375.4976947,
+    "seen": 1796053438.146469,
+    "ast_hash": "3cf226e6f578348d6a4156d3bcd17289",
     "semantic_hash": ""
   }
 }

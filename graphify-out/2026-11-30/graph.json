@@ -196,7 +196,7 @@
       "file_type": "code",
       "norm_label": "aboutdata",
       "source_file": "src/data/portfolioProfile.ts",
-      "source_location": "L1207"
+      "source_location": "L1271"
     },
     {
       "id": "src_data_portfolioprofile_aboutproject",
@@ -222,7 +222,7 @@
       "file_type": "code",
       "norm_label": "cvdata",
       "source_file": "src/data/portfolioProfile.ts",
-      "source_location": "L1208"
+      "source_location": "L1272"
     },
     {
       "id": "src_data_portfolioprofile_cvdownload",
@@ -3507,7 +3507,7 @@
       "file_type": "code",
       "norm_label": "buildportfolioknowledgecontext()",
       "source_file": "src/data/portfolioProfile.ts",
-      "source_location": "L1211"
+      "source_location": "L1275"
     },
     {
       "id": "src_app_components_ui_collapsible_collapsible",
@@ -6397,7 +6397,7 @@
       "file_type": "code",
       "norm_label": "experiencedata",
       "source_file": "src/data/portfolioProfile.ts",
-      "source_location": "L1206"
+      "source_location": "L1270"
     },
     {
       "id": "src_data_portfolioprofile_experiencedataen",
@@ -6430,7 +6430,7 @@
       "file_type": "code",
       "norm_label": "portfoliodata",
       "source_file": "src/data/portfolioProfile.ts",
-      "source_location": "L1190"
+      "source_location": "L1254"
     },
     {
       "id": "src_data_portfolioprofile_projectentries",
@@ -6441,7 +6441,7 @@
       "file_type": "code",
       "norm_label": "projectentries",
       "source_file": "src/data/portfolioProfile.ts",
-      "source_location": "L1209"
+      "source_location": "L1273"
     },
     {
       "id": "src_data_portfolioprofile_projectentriesen",
@@ -6452,7 +6452,7 @@
       "file_type": "code",
       "norm_label": "projectentriesen",
       "source_file": "src/data/portfolioProfile.ts",
-      "source_location": "L790"
+      "source_location": "L822"
     },
     {
       "id": "src_data_portfolioprofile_projectentrieses",
@@ -23039,17 +23039,6 @@
     },
     {
       "source": "src_data_portfolioprofile",
-      "target": "src_data_portfolioprofile_portfoliodata",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/data/portfolioProfile.ts",
-      "source_location": "L1190",
-      "weight": 1.0
-    },
-    {
-      "source": "src_data_portfolioprofile",
       "target": "src_data_portfolioprofile_aboutproject",
       "relation": "contains",
       "_origin": "ast",
@@ -23061,57 +23050,13 @@
     },
     {
       "source": "src_data_portfolioprofile",
-      "target": "src_data_portfolioprofile_experiencedata",
+      "target": "src_data_portfolioprofile_portfoliodata",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/data/portfolioProfile.ts",
-      "source_location": "L1206",
-      "weight": 1.0
-    },
-    {
-      "source": "src_data_portfolioprofile",
-      "target": "src_data_portfolioprofile_aboutdata",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/data/portfolioProfile.ts",
-      "source_location": "L1207",
-      "weight": 1.0
-    },
-    {
-      "source": "src_data_portfolioprofile",
-      "target": "src_data_portfolioprofile_cvdata",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/data/portfolioProfile.ts",
-      "source_location": "L1208",
-      "weight": 1.0
-    },
-    {
-      "source": "src_data_portfolioprofile",
-      "target": "src_data_portfolioprofile_projectentries",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/data/portfolioProfile.ts",
-      "source_location": "L1209",
-      "weight": 1.0
-    },
-    {
-      "source": "src_data_portfolioprofile",
-      "target": "src_data_portfolioprofile_buildportfolioknowledgecontext",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/data/portfolioProfile.ts",
-      "source_location": "L1211",
+      "source_location": "L1254",
       "weight": 1.0
     },
     {
@@ -23123,6 +23068,61 @@
       "confidence_score": 1.0,
       "source_file": "src/data/portfolioProfile.ts",
       "source_location": "L126",
+      "weight": 1.0
+    },
+    {
+      "source": "src_data_portfolioprofile",
+      "target": "src_data_portfolioprofile_experiencedata",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/data/portfolioProfile.ts",
+      "source_location": "L1270",
+      "weight": 1.0
+    },
+    {
+      "source": "src_data_portfolioprofile",
+      "target": "src_data_portfolioprofile_aboutdata",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/data/portfolioProfile.ts",
+      "source_location": "L1271",
+      "weight": 1.0
+    },
+    {
+      "source": "src_data_portfolioprofile",
+      "target": "src_data_portfolioprofile_cvdata",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/data/portfolioProfile.ts",
+      "source_location": "L1272",
+      "weight": 1.0
+    },
+    {
+      "source": "src_data_portfolioprofile",
+      "target": "src_data_portfolioprofile_projectentries",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/data/portfolioProfile.ts",
+      "source_location": "L1273",
+      "weight": 1.0
+    },
+    {
+      "source": "src_data_portfolioprofile",
+      "target": "src_data_portfolioprofile_buildportfolioknowledgecontext",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/data/portfolioProfile.ts",
+      "source_location": "L1275",
       "weight": 1.0
     },
     {
@@ -23259,17 +23259,6 @@
     },
     {
       "source": "src_data_portfolioprofile",
-      "target": "src_data_portfolioprofile_projectentriesen",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/data/portfolioProfile.ts",
-      "source_location": "L790",
-      "weight": 1.0
-    },
-    {
-      "source": "src_data_portfolioprofile",
       "target": "src_data_portfolioprofile_projectstatus",
       "relation": "contains",
       "_origin": "ast",
@@ -23277,6 +23266,17 @@
       "confidence_score": 1.0,
       "source_file": "src/data/portfolioProfile.ts",
       "source_location": "L80",
+      "weight": 1.0
+    },
+    {
+      "source": "src_data_portfolioprofile",
+      "target": "src_data_portfolioprofile_projectentriesen",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/data/portfolioProfile.ts",
+      "source_location": "L822",
       "weight": 1.0
     },
     {
@@ -23675,5 +23675,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "34ca3e8f2642546ce44e5016c6760655568cd06d"
+  "built_at_commit": "c835207d333683d180adefd1cf9c828e9ba2cd53"
 }
