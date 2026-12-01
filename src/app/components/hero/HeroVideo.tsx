@@ -247,11 +247,14 @@ export function HeroVideo() {
   /** Hero -> robot dissolve -> CRT -> `cd <section>` -> open that section. */
   const openForward = useCallback(
     (cmd: string) => {
-      if (sectionOpenRef.current || animatingRef.current || progressRef.current > 0) return false;
+      if (sectionOpenRef.current) return false;
       if (reversingRef.current) {
+        // On the way back to the hero: turn around from where it is.
         cancelAnimationFrame(animRafRef.current);
         animatingRef.current = false;
         reversingRef.current = false;
+      } else if (animatingRef.current || progressRef.current > 0) {
+        return false;
       }
       setIsDispatching(true);
       setHintDone(true);
@@ -544,7 +547,13 @@ export function HeroVideo() {
       const value = raw.trim();
       const cmd = value.toLowerCase();
       setInputValue('');
-      if (!cmd || isDispatching || animatingRef.current || progressRef.current > 0) return;
+      if (!cmd || isDispatching) return;
+      if (animatingRef.current || progressRef.current > 0) {
+        // Busy. The one exception: a section asked for while the way back to
+        // the hero is still playing turns the transition around.
+        const turnsAround = reversingRef.current && HERO_COMMANDS.includes(cmd) && cmd !== 'ai';
+        if (!turnsAround) return;
+      }
       // Remember the control that asked (button, CTA or input) for the focus
       // return on close; Enter on the bare page has none.
       const asker = document.activeElement;
