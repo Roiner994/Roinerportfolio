@@ -4,6 +4,32 @@
   "graph": {},
   "nodes": [
     {
+      "id": "src_lib_projectmedia_projectimage",
+      "label": "ProjectImage",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "projectMedia.ts",
+      "file_type": "code",
+      "norm_label": "projectimage",
+      "source_file": "src/lib/projectMedia.ts",
+      "source_location": "L14"
+    },
+    {
+      "id": "src_lib_projectmedia_projectmediacaption",
+      "label": "ProjectMediaCaption",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "projectMedia.ts",
+      "file_type": "code",
+      "norm_label": "projectmediacaption",
+      "source_file": "src/lib/projectMedia.ts",
+      "source_location": "L19"
+    },
+    {
       "id": "src_app_components_hero_projectscontacttransition_box",
       "label": "Box",
       "_callable": true,
@@ -277,6 +303,32 @@
       "source_location": "L6"
     },
     {
+      "id": "src_app_components_hero_expprojectstransition_box",
+      "label": "Box",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "TerminalPanel.tsx",
+      "file_type": "code",
+      "norm_label": "box",
+      "source_file": "src/app/components/hero/expProjectsTransition.ts",
+      "source_location": "L12"
+    },
+    {
+      "id": "src_app_components_hero_expprojectstransition_panelkey",
+      "label": "PanelKey",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "TerminalPanel.tsx",
+      "file_type": "code",
+      "norm_label": "panelkey",
+      "source_file": "src/app/components/hero/expProjectsTransition.ts",
+      "source_location": "L19"
+    },
+    {
       "id": "src_app_components_hero_terminalpanel_agentid",
       "label": "AgentId",
       "_callable": true,
@@ -340,6 +392,19 @@
       "norm_label": "experiencenodemarkerprops",
       "source_file": "src/app/components/hero/TerminalPanel.tsx",
       "source_location": "L554"
+    },
+    {
+      "id": "src_app_components_hero_terminalpanel_expprojectssnapshot",
+      "label": "ExpProjectsSnapshot",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "TerminalPanel.tsx",
+      "file_type": "code",
+      "norm_label": "expprojectssnapshot",
+      "source_file": "src/app/components/hero/TerminalPanel.tsx",
+      "source_location": "L158"
     },
     {
       "id": "src_app_components_hero_terminalpanel_expprojectstransition",
@@ -407,45 +472,6 @@
       "source_location": "L457"
     },
     {
-      "id": "src_lib_projectmedia_projectimage",
-      "label": "ProjectImage",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "TerminalPanel.tsx",
-      "file_type": "code",
-      "norm_label": "projectimage",
-      "source_file": "src/lib/projectMedia.ts",
-      "source_location": "L14"
-    },
-    {
-      "id": "src_lib_projectmedia_projectmediacaption",
-      "label": "ProjectMediaCaption",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "TerminalPanel.tsx",
-      "file_type": "code",
-      "norm_label": "projectmediacaption",
-      "source_file": "src/lib/projectMedia.ts",
-      "source_location": "L19"
-    },
-    {
-      "id": "src_app_components_hero_expprojectstransition_box",
-      "label": "Box",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "expProjectsTransition.ts",
-      "file_type": "code",
-      "norm_label": "box",
-      "source_file": "src/app/components/hero/expProjectsTransition.ts",
-      "source_location": "L12"
-    },
-    {
       "id": "src_app_components_hero_expprojectstransition_landing",
       "label": "Landing",
       "_callable": true,
@@ -472,19 +498,6 @@
       "source_location": "L21"
     },
     {
-      "id": "src_app_components_hero_expprojectstransition_panelkey",
-      "label": "PanelKey",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "expProjectsTransition.ts",
-      "file_type": "code",
-      "norm_label": "panelkey",
-      "source_file": "src/app/components/hero/expProjectsTransition.ts",
-      "source_location": "L19"
-    },
-    {
       "id": "src_app_components_hero_expprojectstransition_runoptions",
       "label": "RunOptions",
       "_callable": true,
@@ -498,19 +511,6 @@
       "source_location": "L127"
     },
     {
-      "id": "src_app_components_hero_terminalpanel_expprojectssnapshot",
-      "label": "ExpProjectsSnapshot",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "expProjectsTransition.ts",
-      "file_type": "code",
-      "norm_label": "expprojectssnapshot",
-      "source_file": "src/app/components/hero/TerminalPanel.tsx",
-      "source_location": "L158"
-    },
-    {
       "id": "src_app_components_hero_herocrttransition_box",
       "label": "Box",
       "_callable": true,
@@ -521,7 +521,7 @@
       "file_type": "code",
       "norm_label": "box",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L49"
+      "source_location": "L16"
     },
     {
       "id": "src_app_components_hero_herocrttransition_herotransitionrefs",
@@ -534,7 +534,7 @@
       "file_type": "code",
       "norm_label": "herotransitionrefs",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L98"
+      "source_location": "L109"
     },
     {
       "id": "src_app_components_hero_herocrttransition_particle",
@@ -547,7 +547,33 @@
       "file_type": "code",
       "norm_label": "particle",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L78"
+      "source_location": "L89"
+    },
+    {
+      "id": "src_app_components_hero_herocrttransition_robotsprite",
+      "label": "RobotSprite",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "HeroVideo.tsx",
+      "file_type": "code",
+      "norm_label": "robotsprite",
+      "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
+      "source_location": "L17"
+    },
+    {
+      "id": "src_app_components_hero_heronametreatment_heronametreatmentprops",
+      "label": "HeroNameTreatmentProps",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "HeroVideo.tsx",
+      "file_type": "code",
+      "norm_label": "heronametreatmentprops",
+      "source_file": "src/app/components/hero/HeroNameTreatment.tsx",
+      "source_location": "L54"
     },
     {
       "id": "src_app_components_hero_herovideo_logkind",
@@ -560,7 +586,7 @@
       "file_type": "code",
       "norm_label": "logkind",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L79"
+      "source_location": "L78"
     },
     {
       "id": "src_app_components_hero_herovideo_logline",
@@ -573,7 +599,7 @@
       "file_type": "code",
       "norm_label": "logline",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L80"
+      "source_location": "L79"
     },
     {
       "id": "src_app_components_hero_sectionhistory_sectionid",
@@ -784,19 +810,6 @@
       "source_location": "L106"
     },
     {
-      "id": "src_app_components_hero_heronametreatment_heronametreatmentprops",
-      "label": "HeroNameTreatmentProps",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 38,
-      "community_name": "AiTerminalView.tsx",
-      "file_type": "code",
-      "norm_label": "heronametreatmentprops",
-      "source_file": "src/app/components/hero/HeroNameTreatment.tsx",
-      "source_location": "L54"
-    },
-    {
       "id": "src_app_components_hero_contactaitransition_cabox",
       "label": "CaBox",
       "_callable": true,
@@ -841,7 +854,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 1,
-      "community_name": "App.tsx",
+      "community_name": "react",
       "file_type": "code",
       "norm_label": "app()",
       "source_file": "src/app/App.tsx",
@@ -853,7 +866,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 1,
-      "community_name": "App.tsx",
+      "community_name": "react",
       "file_type": "code",
       "norm_label": "terminaloverlay()",
       "source_file": "src/app/components/ui/TerminalOverlay.tsx",
@@ -865,11 +878,47 @@
       "_callable": true,
       "_origin": "ast",
       "community": 1,
-      "community_name": "App.tsx",
+      "community_name": "react",
       "file_type": "code",
       "norm_label": "languageprovider()",
       "source_file": "src/lib/i18n/LanguageContext.tsx",
       "source_location": "L214"
+    },
+    {
+      "id": "src_lib_projectmedia_getprojectmedia",
+      "label": "getProjectMedia()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "projectMedia.ts",
+      "file_type": "code",
+      "norm_label": "getprojectmedia()",
+      "source_file": "src/lib/projectMedia.ts",
+      "source_location": "L39"
+    },
+    {
+      "id": "src_lib_projectmedia_mediakey",
+      "label": "mediaKey()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "projectMedia.ts",
+      "file_type": "code",
+      "norm_label": "mediakey()",
+      "source_file": "src/lib/projectMedia.ts",
+      "source_location": "L30"
+    },
+    {
+      "id": "src_lib_projectmedia_normalizemediafilename",
+      "label": "normalizeMediaFileName()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "projectMedia.ts",
+      "file_type": "code",
+      "norm_label": "normalizemediafilename()",
+      "source_file": "src/lib/projectMedia.ts",
+      "source_location": "L25"
     },
     {
       "id": "src_app_components_hero_projectscontacttransition_bakeglitch",
@@ -1268,42 +1317,6 @@
       "source_location": "L265"
     },
     {
-      "id": "src_lib_projectmedia_getprojectmedia",
-      "label": "getProjectMedia()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "TerminalPanel.tsx",
-      "file_type": "code",
-      "norm_label": "getprojectmedia()",
-      "source_file": "src/lib/projectMedia.ts",
-      "source_location": "L39"
-    },
-    {
-      "id": "src_lib_projectmedia_mediakey",
-      "label": "mediaKey()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "TerminalPanel.tsx",
-      "file_type": "code",
-      "norm_label": "mediakey()",
-      "source_file": "src/lib/projectMedia.ts",
-      "source_location": "L30"
-    },
-    {
-      "id": "src_lib_projectmedia_normalizemediafilename",
-      "label": "normalizeMediaFileName()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "TerminalPanel.tsx",
-      "file_type": "code",
-      "norm_label": "normalizemediafilename()",
-      "source_file": "src/lib/projectMedia.ts",
-      "source_location": "L25"
-    },
-    {
       "id": "src_app_components_hero_expprojectstransition_cellhash",
       "label": "cellHash()",
       "_callable": true,
@@ -1421,7 +1434,7 @@
       "file_type": "code",
       "norm_label": "boxstyle()",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L67"
+      "source_location": "L78"
     },
     {
       "id": "src_app_components_hero_herocrttransition_clamp01",
@@ -1433,7 +1446,7 @@
       "file_type": "code",
       "norm_label": "clamp01()",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L74"
+      "source_location": "L85"
     },
     {
       "id": "src_app_components_hero_herocrttransition_easeinout",
@@ -1445,7 +1458,7 @@
       "file_type": "code",
       "norm_label": "easeinout()",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L76"
+      "source_location": "L87"
     },
     {
       "id": "src_app_components_hero_herocrttransition_pct",
@@ -1457,7 +1470,7 @@
       "file_type": "code",
       "norm_label": "pct()",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L66"
+      "source_location": "L77"
     },
     {
       "id": "src_app_components_hero_herocrttransition_range",
@@ -1469,19 +1482,19 @@
       "file_type": "code",
       "norm_label": "range()",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L75"
+      "source_location": "L86"
     },
     {
-      "id": "src_app_components_hero_herocrttransition_robotyat",
-      "label": "robotYAt()",
+      "id": "src_app_components_hero_herocrttransition_sprite",
+      "label": "sprite()",
       "_callable": true,
       "_origin": "ast",
       "community": 33,
       "community_name": "HeroVideo.tsx",
       "file_type": "code",
-      "norm_label": "robotyat()",
+      "norm_label": "sprite()",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L27"
+      "source_location": "L29"
     },
     {
       "id": "src_app_components_hero_herocrttransition_useherocrttransition",
@@ -1493,7 +1506,31 @@
       "file_type": "code",
       "norm_label": "useherocrttransition()",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L118"
+      "source_location": "L128"
+    },
+    {
+      "id": "src_app_components_hero_heronametreatment_blockletter",
+      "label": "BlockLetter()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "HeroVideo.tsx",
+      "file_type": "code",
+      "norm_label": "blockletter()",
+      "source_file": "src/app/components/hero/HeroNameTreatment.tsx",
+      "source_location": "L16"
+    },
+    {
+      "id": "src_app_components_hero_heronametreatment_heronametreatment",
+      "label": "HeroNameTreatment()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "HeroVideo.tsx",
+      "file_type": "code",
+      "norm_label": "heronametreatment()",
+      "source_file": "src/app/components/hero/HeroNameTreatment.tsx",
+      "source_location": "L59"
     },
     {
       "id": "src_app_components_hero_herovideo_herovideo",
@@ -1505,7 +1542,7 @@
       "file_type": "code",
       "norm_label": "herovideo()",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L89"
+      "source_location": "L88"
     },
     {
       "id": "src_app_components_hero_herovideo_usemediaquery",
@@ -1868,30 +1905,6 @@
       "source_location": "L66"
     },
     {
-      "id": "src_app_components_hero_heronametreatment_blockletter",
-      "label": "BlockLetter()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 38,
-      "community_name": "AiTerminalView.tsx",
-      "file_type": "code",
-      "norm_label": "blockletter()",
-      "source_file": "src/app/components/hero/HeroNameTreatment.tsx",
-      "source_location": "L16"
-    },
-    {
-      "id": "src_app_components_hero_heronametreatment_heronametreatment",
-      "label": "HeroNameTreatment()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 38,
-      "community_name": "AiTerminalView.tsx",
-      "file_type": "code",
-      "norm_label": "heronametreatment()",
-      "source_file": "src/app/components/hero/HeroNameTreatment.tsx",
-      "source_location": "L59"
-    },
-    {
       "id": "src_app_components_hero_contactaitransition_clamp01",
       "label": "clamp01()",
       "_callable": true,
@@ -2115,7 +2128,7 @@
       "label": "App.tsx",
       "_origin": "ast",
       "community": 1,
-      "community_name": "App.tsx",
+      "community_name": "react",
       "file_type": "code",
       "norm_label": "app.tsx",
       "source_file": "src/app/App.tsx",
@@ -2126,7 +2139,7 @@
       "label": "TerminalOverlay.tsx",
       "_origin": "ast",
       "community": 1,
-      "community_name": "App.tsx",
+      "community_name": "react",
       "file_type": "code",
       "norm_label": "terminaloverlay.tsx",
       "source_file": "src/app/components/ui/TerminalOverlay.tsx",
@@ -2137,11 +2150,44 @@
       "label": "main.tsx",
       "_origin": "ast",
       "community": 1,
-      "community_name": "App.tsx",
+      "community_name": "react",
       "file_type": "code",
       "norm_label": "main.tsx",
       "source_file": "src/main.tsx",
       "source_location": "L1"
+    },
+    {
+      "id": "ref_react",
+      "label": "react",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "react",
+      "file_type": "concept",
+      "norm_label": "react",
+      "source_file": "package.json",
+      "source_location": "L23"
+    },
+    {
+      "id": "src_lib_projectmedia",
+      "label": "projectMedia.ts",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "projectMedia.ts",
+      "file_type": "code",
+      "norm_label": "projectmedia.ts",
+      "source_file": "src/lib/projectMedia.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_lib_projectmedia_projectmedia",
+      "label": "projectMedia",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "projectMedia.ts",
+      "file_type": "code",
+      "norm_label": "projectmedia",
+      "source_file": "src/lib/projectMedia.ts",
+      "source_location": "L9"
     },
     {
       "id": "src_app_components_hero_projectscontacttransition",
@@ -2804,39 +2850,6 @@
       "source_location": "L1"
     },
     {
-      "id": "src_lib_projectmedia",
-      "label": "projectMedia.ts",
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "TerminalPanel.tsx",
-      "file_type": "code",
-      "norm_label": "projectmedia.ts",
-      "source_file": "src/lib/projectMedia.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_lib_projectmedia_projectmedia",
-      "label": "projectMedia",
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "TerminalPanel.tsx",
-      "file_type": "code",
-      "norm_label": "projectmedia",
-      "source_file": "src/lib/projectMedia.ts",
-      "source_location": "L9"
-    },
-    {
-      "id": "ref_react",
-      "label": "react",
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "TerminalPanel.tsx",
-      "file_type": "concept",
-      "norm_label": "react",
-      "source_file": "package.json",
-      "source_location": "L23"
-    },
-    {
       "id": "src_app_components_hero_expprojectstransition",
       "label": "expProjectsTransition.ts",
       "_origin": "ast",
@@ -2900,7 +2913,7 @@
       "file_type": "code",
       "norm_label": "claude_head",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L48"
+      "source_location": "L60"
     },
     {
       "id": "src_app_components_hero_herocrttransition_claude_head_left",
@@ -2911,7 +2924,7 @@
       "file_type": "code",
       "norm_label": "claude_head_left",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L63"
+      "source_location": "L62"
     },
     {
       "id": "src_app_components_hero_herocrttransition_crt",
@@ -2922,7 +2935,7 @@
       "file_type": "code",
       "norm_label": "crt",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L64"
+      "source_location": "L75"
     },
     {
       "id": "src_app_components_hero_herocrttransition_crt_command",
@@ -2933,7 +2946,7 @@
       "file_type": "code",
       "norm_label": "crt_command",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L116"
+      "source_location": "L126"
     },
     {
       "id": "src_app_components_hero_herocrttransition_face_box",
@@ -2944,29 +2957,7 @@
       "file_type": "code",
       "norm_label": "face_box",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L61"
-    },
-    {
-      "id": "src_app_components_hero_herocrttransition_freeze_time",
-      "label": "FREEZE_TIME",
-      "_origin": "ast",
-      "community": 33,
-      "community_name": "HeroVideo.tsx",
-      "file_type": "code",
-      "norm_label": "freeze_time",
-      "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L17"
-    },
-    {
-      "id": "src_app_components_hero_herocrttransition_patch",
-      "label": "PATCH",
-      "_origin": "ast",
-      "community": 33,
-      "community_name": "HeroVideo.tsx",
-      "file_type": "code",
-      "norm_label": "patch",
-      "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L45"
+      "source_location": "L73"
     },
     {
       "id": "src_app_components_hero_herocrttransition_robot",
@@ -2977,7 +2968,7 @@
       "file_type": "code",
       "norm_label": "robot",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L38"
+      "source_location": "L57"
     },
     {
       "id": "src_app_components_hero_herocrttransition_robot_boxes",
@@ -2988,18 +2979,18 @@
       "file_type": "code",
       "norm_label": "robot_boxes",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L55"
+      "source_location": "L67"
     },
     {
-      "id": "src_app_components_hero_herocrttransition_robot_y",
-      "label": "ROBOT_Y",
+      "id": "src_app_components_hero_herocrttransition_robot_sprites",
+      "label": "ROBOT_SPRITES",
       "_origin": "ast",
       "community": 33,
       "community_name": "HeroVideo.tsx",
       "file_type": "code",
-      "norm_label": "robot_y",
+      "norm_label": "robot_sprites",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L25"
+      "source_location": "L50"
     },
     {
       "id": "src_app_components_hero_herocrttransition_video_h",
@@ -3010,7 +3001,7 @@
       "file_type": "code",
       "norm_label": "video_h",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L15"
+      "source_location": "L14"
     },
     {
       "id": "src_app_components_hero_herocrttransition_video_w",
@@ -3021,7 +3012,29 @@
       "file_type": "code",
       "norm_label": "video_w",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L14"
+      "source_location": "L13"
+    },
+    {
+      "id": "src_app_components_hero_heronametreatment",
+      "label": "HeroNameTreatment.tsx",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "HeroVideo.tsx",
+      "file_type": "code",
+      "norm_label": "heronametreatment.tsx",
+      "source_file": "src/app/components/hero/HeroNameTreatment.tsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_app_components_hero_heronametreatment_letter_map",
+      "label": "LETTER_MAP",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "HeroVideo.tsx",
+      "file_type": "code",
+      "norm_label": "letter_map",
+      "source_file": "src/app/components/hero/HeroNameTreatment.tsx",
+      "source_location": "L3"
     },
     {
       "id": "src_app_components_hero_herovideo",
@@ -3043,7 +3056,7 @@
       "file_type": "code",
       "norm_label": "autocomplete_commands",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L67"
+      "source_location": "L66"
     },
     {
       "id": "src_app_components_hero_herovideo_hero_commands",
@@ -3054,7 +3067,7 @@
       "file_type": "code",
       "norm_label": "hero_commands",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L65"
+      "source_location": "L64"
     },
     {
       "id": "src_app_components_hero_herovideo_local_commands",
@@ -3065,7 +3078,7 @@
       "file_type": "code",
       "norm_label": "local_commands",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L66"
+      "source_location": "L65"
     },
     {
       "id": "src_app_components_hero_herovideo_log_colors",
@@ -3076,7 +3089,7 @@
       "file_type": "code",
       "norm_label": "log_colors",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L82"
+      "source_location": "L81"
     },
     {
       "id": "src_app_components_hero_herovideo_section_agents",
@@ -3087,7 +3100,7 @@
       "file_type": "code",
       "norm_label": "section_agents",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L53"
+      "source_location": "L52"
     },
     {
       "id": "src_app_components_hero_herovideo_section_labels",
@@ -3098,7 +3111,7 @@
       "file_type": "code",
       "norm_label": "section_labels",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L43"
+      "source_location": "L42"
     },
     {
       "id": "src_app_components_hero_sectionhistory",
@@ -3286,28 +3299,6 @@
       "norm_label": "strings",
       "source_file": "src/app/components/hero/AiTerminalView.tsx",
       "source_location": "L28"
-    },
-    {
-      "id": "src_app_components_hero_heronametreatment",
-      "label": "HeroNameTreatment.tsx",
-      "_origin": "ast",
-      "community": 38,
-      "community_name": "AiTerminalView.tsx",
-      "file_type": "code",
-      "norm_label": "heronametreatment.tsx",
-      "source_file": "src/app/components/hero/HeroNameTreatment.tsx",
-      "source_location": "L1"
-    },
-    {
-      "id": "src_app_components_hero_heronametreatment_letter_map",
-      "label": "LETTER_MAP",
-      "_origin": "ast",
-      "community": 38,
-      "community_name": "AiTerminalView.tsx",
-      "file_type": "code",
-      "norm_label": "letter_map",
-      "source_file": "src/app/components/hero/HeroNameTreatment.tsx",
-      "source_location": "L3"
     },
     {
       "id": "scripts_graphify",
@@ -3588,116 +3579,6 @@
       "source_location": "L3"
     },
     {
-      "id": "package_scripts",
-      "label": "scripts",
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "package.json",
-      "file_type": "code",
-      "norm_label": "scripts",
-      "source_file": "package.json",
-      "source_location": "L6"
-    },
-    {
-      "id": "package_scripts_build",
-      "label": "build",
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "package.json",
-      "file_type": "code",
-      "norm_label": "build",
-      "source_file": "package.json",
-      "source_location": "L7"
-    },
-    {
-      "id": "package_scripts_dev",
-      "label": "dev",
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "package.json",
-      "file_type": "code",
-      "norm_label": "dev",
-      "source_file": "package.json",
-      "source_location": "L8"
-    },
-    {
-      "id": "package_scripts_dev_vercel",
-      "label": "dev:vercel",
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "package.json",
-      "file_type": "code",
-      "norm_label": "dev:vercel",
-      "source_file": "package.json",
-      "source_location": "L11"
-    },
-    {
-      "id": "package_scripts_graphify_detect",
-      "label": "graphify:detect",
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "package.json",
-      "file_type": "code",
-      "norm_label": "graphify:detect",
-      "source_file": "package.json",
-      "source_location": "L13"
-    },
-    {
-      "id": "package_scripts_graphify_extract",
-      "label": "graphify:extract",
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "package.json",
-      "file_type": "code",
-      "norm_label": "graphify:extract",
-      "source_file": "package.json",
-      "source_location": "L14"
-    },
-    {
-      "id": "package_scripts_graphify_init",
-      "label": "graphify:init",
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "package.json",
-      "file_type": "code",
-      "norm_label": "graphify:init",
-      "source_file": "package.json",
-      "source_location": "L12"
-    },
-    {
-      "id": "package_scripts_graphify_update",
-      "label": "graphify:update",
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "package.json",
-      "file_type": "code",
-      "norm_label": "graphify:update",
-      "source_file": "package.json",
-      "source_location": "L15"
-    },
-    {
-      "id": "package_scripts_preview",
-      "label": "preview",
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "package.json",
-      "file_type": "code",
-      "norm_label": "preview",
-      "source_file": "package.json",
-      "source_location": "L9"
-    },
-    {
-      "id": "package_scripts_typecheck",
-      "label": "typecheck",
-      "_origin": "ast",
-      "community": 6,
-      "community_name": "package.json",
-      "file_type": "code",
-      "norm_label": "typecheck",
-      "source_file": "package.json",
-      "source_location": "L10"
-    },
-    {
       "id": "package_type",
       "label": "type",
       "_origin": "ast",
@@ -3907,14 +3788,136 @@
       "source_location": "L1"
     },
     {
+      "id": "package_scripts",
+      "label": "scripts",
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "scripts",
+      "file_type": "code",
+      "norm_label": "scripts",
+      "source_file": "package.json",
+      "source_location": "L6"
+    },
+    {
+      "id": "package_scripts_build",
+      "label": "build",
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "scripts",
+      "file_type": "code",
+      "norm_label": "build",
+      "source_file": "package.json",
+      "source_location": "L7"
+    },
+    {
+      "id": "package_scripts_dev",
+      "label": "dev",
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "scripts",
+      "file_type": "code",
+      "norm_label": "dev",
+      "source_file": "package.json",
+      "source_location": "L8"
+    },
+    {
+      "id": "package_scripts_dev_vercel",
+      "label": "dev:vercel",
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "scripts",
+      "file_type": "code",
+      "norm_label": "dev:vercel",
+      "source_file": "package.json",
+      "source_location": "L11"
+    },
+    {
+      "id": "package_scripts_graphify_detect",
+      "label": "graphify:detect",
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "scripts",
+      "file_type": "code",
+      "norm_label": "graphify:detect",
+      "source_file": "package.json",
+      "source_location": "L13"
+    },
+    {
+      "id": "package_scripts_graphify_extract",
+      "label": "graphify:extract",
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "scripts",
+      "file_type": "code",
+      "norm_label": "graphify:extract",
+      "source_file": "package.json",
+      "source_location": "L14"
+    },
+    {
+      "id": "package_scripts_graphify_init",
+      "label": "graphify:init",
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "scripts",
+      "file_type": "code",
+      "norm_label": "graphify:init",
+      "source_file": "package.json",
+      "source_location": "L12"
+    },
+    {
+      "id": "package_scripts_graphify_update",
+      "label": "graphify:update",
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "scripts",
+      "file_type": "code",
+      "norm_label": "graphify:update",
+      "source_file": "package.json",
+      "source_location": "L15"
+    },
+    {
+      "id": "package_scripts_preview",
+      "label": "preview",
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "scripts",
+      "file_type": "code",
+      "norm_label": "preview",
+      "source_file": "package.json",
+      "source_location": "L9"
+    },
+    {
+      "id": "package_scripts_typecheck",
+      "label": "typecheck",
+      "_origin": "ast",
+      "community": 9,
+      "community_name": "scripts",
+      "file_type": "code",
+      "norm_label": "typecheck",
+      "source_file": "package.json",
+      "source_location": "L10"
+    },
+    {
       "id": "ref_react_dom_client",
       "label": "ref_react_dom_client",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "App.tsx",
+      "community_name": "react",
       "external": true,
       "file_type": "concept",
       "norm_label": "ref_react_dom_client",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "ref_vercel_analytics_react",
+      "label": "ref_vercel_analytics_react",
+      "_origin": "semantic",
+      "community": 1,
+      "community_name": "react",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "ref_vercel_analytics_react",
       "source_file": "",
       "type": "external"
     },
@@ -3923,7 +3926,7 @@
       "label": "src_styles_index",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "App.tsx",
+      "community_name": "react",
       "external": true,
       "file_type": "concept",
       "norm_label": "src_styles_index",
@@ -3946,8 +3949,8 @@
       "id": "ref_motion_react",
       "label": "ref_motion_react",
       "_origin": "semantic",
-      "community": 38,
-      "community_name": "AiTerminalView.tsx",
+      "community": 33,
+      "community_name": "HeroVideo.tsx",
       "external": true,
       "file_type": "concept",
       "norm_label": "ref_motion_react",
@@ -3999,17 +4002,6 @@
       "external": true,
       "file_type": "concept",
       "norm_label": "ref_lib_projectmedia",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "ref_vercel_analytics_react",
-      "label": "ref_vercel_analytics_react",
-      "community": 1,
-      "community_name": "App.tsx",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "ref_vercel_analytics_react",
       "source_file": "",
       "type": "external"
     }
@@ -4516,7 +4508,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L68",
+      "source_location": "L79",
       "weight": 1.0
     },
     {
@@ -4528,7 +4520,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L75",
+      "source_location": "L86",
       "weight": 1.0
     },
     {
@@ -4540,7 +4532,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L315",
+      "source_location": "L327",
       "weight": 1.0
     },
     {
@@ -4552,31 +4544,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L376",
-      "weight": 1.0
-    },
-    {
-      "source": "src_app_components_hero_herocrttransition_useherocrttransition",
-      "target": "src_app_components_hero_herocrttransition_robotyat",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L402",
-      "weight": 1.0
-    },
-    {
-      "source": "src_app_components_hero_herocrttransition_useherocrttransition",
-      "target": "src_app_components_hero_herocrttransition_pct",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L404",
+      "source_location": "L387",
       "weight": 1.0
     },
     {
@@ -4588,7 +4556,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L161",
+      "source_location": "L159",
       "weight": 1.0
     },
     {
@@ -4600,7 +4568,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L165",
+      "source_location": "L163",
       "weight": 1.0
     },
     {
@@ -4648,7 +4616,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L780",
+      "source_location": "L792",
       "weight": 1.0
     },
     {
@@ -4660,7 +4628,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L90",
+      "source_location": "L89",
       "weight": 1.0
     },
     {
@@ -4672,7 +4640,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L92",
+      "source_location": "L91",
       "weight": 1.0
     },
     {
@@ -5649,19 +5617,7 @@
     },
     {
       "source": "src_app_components_hero_herovideo",
-      "target": "src_app_components_hero_herocrttransition_patch",
-      "relation": "imports",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L34",
-      "weight": 1.0
-    },
-    {
-      "source": "src_app_components_hero_herovideo",
-      "target": "src_app_components_hero_herocrttransition_robot",
+      "target": "src_app_components_hero_herocrttransition_robot_sprites",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -7837,13 +7793,24 @@
     },
     {
       "source": "src_app_components_hero_herocrttransition",
+      "target": "src_app_components_hero_herocrttransition_herotransitionrefs",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
+      "source_location": "L109",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_components_hero_herocrttransition",
       "target": "src_app_components_hero_herocrttransition_crt_command",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L116",
+      "source_location": "L126",
       "weight": 1.0
     },
     {
@@ -7854,7 +7821,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L118",
+      "source_location": "L128",
       "weight": 1.0
     },
     {
@@ -7865,7 +7832,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L14",
+      "source_location": "L13",
       "weight": 1.0
     },
     {
@@ -7876,73 +7843,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L15",
-      "weight": 1.0
-    },
-    {
-      "source": "src_app_components_hero_herocrttransition",
-      "target": "src_app_components_hero_herocrttransition_freeze_time",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L17",
-      "weight": 1.0
-    },
-    {
-      "source": "src_app_components_hero_herocrttransition",
-      "target": "src_app_components_hero_herocrttransition_robot_y",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L25",
-      "weight": 1.0
-    },
-    {
-      "source": "src_app_components_hero_herocrttransition",
-      "target": "src_app_components_hero_herocrttransition_robotyat",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L27",
-      "weight": 1.0
-    },
-    {
-      "source": "src_app_components_hero_herocrttransition",
-      "target": "src_app_components_hero_herocrttransition_robot",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L38",
-      "weight": 1.0
-    },
-    {
-      "source": "src_app_components_hero_herocrttransition",
-      "target": "src_app_components_hero_herocrttransition_patch",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L45",
-      "weight": 1.0
-    },
-    {
-      "source": "src_app_components_hero_herocrttransition",
-      "target": "src_app_components_hero_herocrttransition_claude_head",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L48",
+      "source_location": "L14",
       "weight": 1.0
     },
     {
@@ -7953,29 +7854,62 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L49",
+      "source_location": "L16",
       "weight": 1.0
     },
     {
       "source": "src_app_components_hero_herocrttransition",
-      "target": "src_app_components_hero_herocrttransition_robot_boxes",
+      "target": "src_app_components_hero_herocrttransition_robotsprite",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L55",
+      "source_location": "L17",
       "weight": 1.0
     },
     {
       "source": "src_app_components_hero_herocrttransition",
-      "target": "src_app_components_hero_herocrttransition_face_box",
+      "target": "src_app_components_hero_herocrttransition_sprite",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L61",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_components_hero_herocrttransition",
+      "target": "src_app_components_hero_herocrttransition_robot_sprites",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
+      "source_location": "L50",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_components_hero_herocrttransition",
+      "target": "src_app_components_hero_herocrttransition_robot",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
+      "source_location": "L57",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_components_hero_herocrttransition",
+      "target": "src_app_components_hero_herocrttransition_claude_head",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
+      "source_location": "L60",
       "weight": 1.0
     },
     {
@@ -7986,34 +7920,12 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L63",
+      "source_location": "L62",
       "weight": 1.0
     },
     {
       "source": "src_app_components_hero_herocrttransition",
-      "target": "src_app_components_hero_herocrttransition_crt",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L64",
-      "weight": 1.0
-    },
-    {
-      "source": "src_app_components_hero_herocrttransition",
-      "target": "src_app_components_hero_herocrttransition_pct",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L66",
-      "weight": 1.0
-    },
-    {
-      "source": "src_app_components_hero_herocrttransition",
-      "target": "src_app_components_hero_herocrttransition_boxstyle",
+      "target": "src_app_components_hero_herocrttransition_robot_boxes",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -8024,18 +7936,18 @@
     },
     {
       "source": "src_app_components_hero_herocrttransition",
-      "target": "src_app_components_hero_herocrttransition_clamp01",
+      "target": "src_app_components_hero_herocrttransition_face_box",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L74",
+      "source_location": "L73",
       "weight": 1.0
     },
     {
       "source": "src_app_components_hero_herocrttransition",
-      "target": "src_app_components_hero_herocrttransition_range",
+      "target": "src_app_components_hero_herocrttransition_crt",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -8046,18 +7958,18 @@
     },
     {
       "source": "src_app_components_hero_herocrttransition",
-      "target": "src_app_components_hero_herocrttransition_easeinout",
+      "target": "src_app_components_hero_herocrttransition_pct",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L76",
+      "source_location": "L77",
       "weight": 1.0
     },
     {
       "source": "src_app_components_hero_herocrttransition",
-      "target": "src_app_components_hero_herocrttransition_particle",
+      "target": "src_app_components_hero_herocrttransition_boxstyle",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -8068,13 +7980,46 @@
     },
     {
       "source": "src_app_components_hero_herocrttransition",
-      "target": "src_app_components_hero_herocrttransition_herotransitionrefs",
+      "target": "src_app_components_hero_herocrttransition_clamp01",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
-      "source_location": "L98",
+      "source_location": "L85",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_components_hero_herocrttransition",
+      "target": "src_app_components_hero_herocrttransition_range",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
+      "source_location": "L86",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_components_hero_herocrttransition",
+      "target": "src_app_components_hero_herocrttransition_easeinout",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
+      "source_location": "L87",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_components_hero_herocrttransition",
+      "target": "src_app_components_hero_herocrttransition_particle",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/app/components/hero/HeroCrtTransition.tsx",
+      "source_location": "L89",
       "weight": 1.0
     },
     {
@@ -8140,7 +8085,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L43",
+      "source_location": "L42",
       "weight": 1.0
     },
     {
@@ -8151,7 +8096,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L53",
+      "source_location": "L52",
       "weight": 1.0
     },
     {
@@ -8162,7 +8107,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L65",
+      "source_location": "L64",
       "weight": 1.0
     },
     {
@@ -8173,7 +8118,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L66",
+      "source_location": "L65",
       "weight": 1.0
     },
     {
@@ -8184,7 +8129,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L67",
+      "source_location": "L66",
       "weight": 1.0
     },
     {
@@ -8195,7 +8140,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L79",
+      "source_location": "L78",
       "weight": 1.0
     },
     {
@@ -8206,7 +8151,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L80",
+      "source_location": "L79",
       "weight": 1.0
     },
     {
@@ -8217,7 +8162,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L82",
+      "source_location": "L81",
       "weight": 1.0
     },
     {
@@ -8228,7 +8173,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L89",
+      "source_location": "L88",
       "weight": 1.0
     },
     {
@@ -9694,5 +9639,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "3a520797d3c8d9d6cd8a081ca39d3ee04f5a2bfb"
+  "built_at_commit": "f51dbe2bdfdc35c7777b8fa08f860628aea07657"
 }
