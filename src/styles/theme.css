@@ -627,60 +627,36 @@ body:has([data-section-overlay][data-view="projects"]) .crt-vignette {
   animation-iteration-count: infinite;
   will-change: transform;
 }
-/* Inside each robot: .act carries its personality (tics, hover hop, cheer),
-   the body and the flame are the same sprite cut at the flame line (71.6%)
-   so the flame can flicker on its own. Eyes are swapped frames (data-eyes). */
+/* Inside each robot: .act carries its personality (tic, hover hop, cheer)
+   and .frames plays the 4-frame idle strip (frame 3 = happy blink). */
 .hero-robot-act {
   position: absolute;
   inset: 0;
   pointer-events: auto;
   transform-origin: 50% 45%;
 }
-.hero-robot-body {
-  position: absolute;
-  inset: 0;
-  clip-path: inset(0 0 28.4% 0);
+@keyframes hero-robot-frames {
+  0% { background-position: 0% 0; }
+  24% { background-position: 33.333% 0; }
+  36% { background-position: 0% 0; }
+  58% { background-position: 100% 0; }
+  72% { background-position: 0% 0; }
+  93% { background-position: 66.667% 0; }
+  97% { background-position: 0% 0; }
 }
-.hero-robot-act img {
+.hero-robot-frames {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  background-size: 400% 100%;
+  background-repeat: no-repeat;
+  background-position: 0% 0;
   image-rendering: pixelated;
-  -webkit-user-drag: none;
-  user-select: none;
-}
-.hero-robot-look { opacity: 0; }
-.hero-robot-act[data-eyes="l"] .hero-robot-look[data-look="l"],
-.hero-robot-act[data-eyes="r"] .hero-robot-look[data-look="r"],
-.hero-robot-act[data-eyes="d"] .hero-robot-look[data-look="d"] { opacity: 1; }
-
-/* Blink: the happy-eyes frame shows for a moment every few seconds. */
-@keyframes hero-robot-blink {
-  0%, 93% { opacity: 0; }
-  94%, 97% { opacity: 1; }
-  98%, 100% { opacity: 0; }
-}
-.hero-robot-blink {
-  opacity: 0;
-  animation-name: hero-robot-blink;
+  animation-name: hero-robot-frames;
   animation-timing-function: steps(1, end);
   animation-iteration-count: infinite;
 }
-.hero-robot-act:hover .hero-robot-blink,
-.hero-robot-act.is-cheer .hero-robot-blink { animation: none; opacity: 1; }
-
-/* Jetpack flame: stepped flicker from the flame line down. */
-@keyframes hero-robot-flame {
-  0% { transform: scale(1, 1); }
-  33% { transform: scale(0.92, 1.14); }
-  66% { transform: scale(1.05, 0.88); }
-}
-.hero-robot-act .hero-robot-flame {
-  clip-path: inset(71.6% 0 0 0);
-  transform-origin: 50% 71.6%;
-  animation: hero-robot-flame 0.32s steps(1, end) infinite;
-}
+.hero-robot-act:hover .hero-robot-frames,
+.hero-robot-act.is-cheer .hero-robot-frames { animation: none; background-position: 66.667% 0; }
 
 /* Personalities */
 @keyframes hero-tic-claude { /* the thinker: tilts its head, pondering */
@@ -726,27 +702,9 @@ body:has([data-section-overlay][data-view="projects"]) .crt-vignette {
 }
 .hero-robot-act.is-cheer { animation: hero-robot-hop 0.6s cubic-bezier(0.3, 0.7, 0.4, 1) 1; }
 
-/* Gemini's sparkles: tiny pixel plus signs that twinkle */
-@keyframes hero-spark {
-  0%, 100% { opacity: 0; transform: scale(0.6); }
-  20%, 45% { opacity: 1; transform: scale(1); }
-  60% { opacity: 0; }
-}
-.hero-spark {
-  position: absolute;
-  width: 6%;
-  aspect-ratio: 1;
-  opacity: 0;
-  background:
-    linear-gradient(#c4b5fd, #c4b5fd) center / 34% 100% no-repeat,
-    linear-gradient(#c4b5fd, #c4b5fd) center / 100% 34% no-repeat;
-  animation: hero-spark 2.2s steps(4, end) infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .hero-robot, .hero-robot-blink, .hero-robot-act, .hero-robot-act:hover,
-  .hero-robot-act.is-cheer, .hero-robot-act .hero-robot-flame, .hero-spark { animation: none; }
-  .hero-robot-blink { opacity: 0; }
+  .hero-robot, .hero-robot-frames, .hero-robot-act, .hero-robot-act:hover,
+  .hero-robot-act.is-cheer { animation: none; }
 }
 
 /* Hero video box: the right and bottom edges of the scene melt into the page

@@ -16,8 +16,11 @@ export const VIDEO_H = 720;
 type Box = { x: number; y: number; w: number; h: number };
 export type RobotSprite = Box & {
   id: 'claude' | 'chatgpt' | 'gemini' | 'cursor';
+  /** First idle frame (also the source of the dissolve particles). */
   src: string;
-  /** Source sprite size (px). */
+  /** The 4 idle frames side by side. */
+  strip: string;
+  /** Size of one frame (px). */
   srcW: number;
   srcH: number;
   /** Idle bob period / phase (s). */
@@ -25,22 +28,24 @@ export type RobotSprite = Box & {
   phase: number;
 };
 
-const ROBOT_H = 150;
+const ROBOT_H = 154;
 const sprite = (
   id: RobotSprite['id'],
   srcW: number,
+  srcH: number,
   x: number,
   y: number,
   bob: number,
   phase: number,
 ): RobotSprite => ({
   id,
-  src: `/hero/agents/${id}.png`,
+  src: `/hero/agents/${id}-hero.png`,
+  strip: `/hero/agents/${id}-hero-strip.png`,
   srcW,
-  srcH: 296,
+  srcH,
   x,
   y,
-  w: Math.round((ROBOT_H * srcW) / 296),
+  w: Math.round((ROBOT_H * srcW) / srcH),
   h: ROBOT_H,
   bob,
   phase,
@@ -48,10 +53,10 @@ const sprite = (
 
 /** The four robots above Roiner, left to right (rest position, video px). */
 export const ROBOT_SPRITES: RobotSprite[] = [
-  sprite('claude', 201, 660, 95, 3.6, 0),
-  sprite('chatgpt', 191, 800, 40, 3.2, 0.9),
-  sprite('gemini', 199, 955, 50, 3.9, 1.7),
-  sprite('cursor', 193, 1110, 100, 3.4, 0.5),
+  sprite('claude', 213, 305, 652, 92, 3.6, 0),
+  sprite('chatgpt', 213, 306, 795, 38, 3.2, 0.9),
+  sprite('gemini', 228, 310, 945, 46, 3.9, 1.7),
+  sprite('cursor', 217, 311, 1104, 96, 3.4, 0.5),
 ];
 /** Cursor robot: the one that dissolves into the CRT. */
 export const ROBOT = ROBOT_SPRITES[3];

@@ -788,12 +788,7 @@ export function HeroVideo() {
           >
             {/* The four agent robots (sprites over the video, same frame
                 coordinates). Cursor is the one that dissolves into the CRT. */}
-            <HeroRobots
-              cursorRef={robotRef}
-              paused={sectionOpen}
-              typed={inputValue}
-              cheer={cheer}
-            />
+            <HeroRobots cursorRef={robotRef} cheer={cheer} />
             <canvas
               ref={canvasRef}
               width={VIDEO_W}
