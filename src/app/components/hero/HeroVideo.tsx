@@ -10,6 +10,7 @@ import { motion, useReducedMotion, type Variants } from 'motion/react';
 import { useLanguage } from '../../../lib/i18n/LanguageContext';
 import { commands, TerminalPanel, type TerminalPanelHandle } from './TerminalPanel';
 import { HeroNameTreatment } from './HeroNameTreatment';
+import { HeroCircuitLights } from './HeroCircuitLights';
 import {
   formatHash,
   parseHash,
@@ -96,7 +97,7 @@ export function HeroVideo() {
   const stickyRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
-  const robotRef = useRef<HTMLImageElement>(null);
+  const robotRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const uiRef = useRef<HTMLDivElement>(null);
   const shadesRef = useRef<HTMLDivElement>(null);
@@ -779,22 +780,38 @@ export function HeroVideo() {
           >
             {/* The four agent robots (sprites over the video, same frame
                 coordinates). Cursor is the one that dissolves into the CRT. */}
-            {ROBOT_SPRITES.map((r) => (
-              <img
+            {ROBOT_SPRITES.map((r, i) => (
+              <div
                 key={r.id}
                 ref={r.id === 'cursor' ? robotRef : undefined}
-                src={r.src}
-                alt=""
-                draggable={false}
                 data-hero-robot={r.id}
                 className="hero-robot absolute"
                 style={{
                   ...boxStyle(r),
-                  imageRendering: 'pixelated',
                   animationDuration: `${r.bob}s`,
                   animationDelay: `-${r.phase}s`,
                 }}
-              />
+              >
+                <img
+                  src={r.src}
+                  alt=""
+                  draggable={false}
+                  className="block h-full w-full"
+                  style={{ imageRendering: 'pixelated' }}
+                />
+                {/* Happy-eyes blink frame, flashed on briefly by CSS */}
+                <img
+                  src={r.src.replace('.png', '-blink.png')}
+                  alt=""
+                  draggable={false}
+                  className="hero-robot-blink absolute inset-0 h-full w-full"
+                  style={{
+                    imageRendering: 'pixelated',
+                    animationDuration: `${4.8 + i * 0.7}s`,
+                    animationDelay: `-${(i * 1.9).toFixed(1)}s`,
+                  }}
+                />
+              </div>
             ))}
             <canvas
               ref={canvasRef}
@@ -809,6 +826,14 @@ export function HeroVideo() {
       </div>
 
       <div ref={shadesRef}>
+
+      <HeroCircuitLights
+        host={stickyRef}
+        frame={frameRef}
+        ui={uiRef}
+        reduceMotion={reduceMotion}
+        active={!sectionOpen}
+      />
 
       {/* Subtle top & bottom edge fade into #030213 for vertical margin blending */}
       <div

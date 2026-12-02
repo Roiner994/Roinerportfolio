@@ -627,19 +627,31 @@ body:has([data-section-overlay][data-view="projects"]) .crt-vignette {
   animation-iteration-count: infinite;
   will-change: transform;
 }
+/* Blink: the happy-eyes frame shows for a moment every few seconds. */
+@keyframes hero-robot-blink {
+  0%, 93% { opacity: 0; }
+  94%, 97% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+.hero-robot-blink {
+  opacity: 0;
+  animation-name: hero-robot-blink;
+  animation-timing-function: steps(1, end);
+  animation-iteration-count: infinite;
+}
 @media (prefers-reduced-motion: reduce) {
-  .hero-robot { animation: none; }
+  .hero-robot, .hero-robot-blink { animation: none; }
 }
 
-/* Hero video box: the bottom and right edges of the scene melt into the page
-   instead of ending on a hard line. */
+/* Hero video box: the right and bottom edges of the scene melt into the page
+   in a short band instead of ending on a hard line. */
 .hero-video-box {
   -webkit-mask-image:
-    linear-gradient(to bottom, #000 80%, transparent 100%),
+    linear-gradient(to bottom, #000 95%, transparent 100%),
     linear-gradient(to left, transparent 0, #000 4%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to bottom, #000 80%, transparent 100%),
+    linear-gradient(to bottom, #000 95%, transparent 100%),
     linear-gradient(to left, transparent 0, #000 4%);
   mask-composite: intersect;
 }

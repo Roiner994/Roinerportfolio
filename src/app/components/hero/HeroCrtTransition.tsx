@@ -112,7 +112,7 @@ export type HeroTransitionRefs = {
   stage: RefObject<HTMLDivElement | null>;
   video: RefObject<HTMLVideoElement | null>;
   frame: RefObject<HTMLDivElement | null>;
-  robot: RefObject<HTMLImageElement | null>;
+  robot: RefObject<HTMLElement | null>;
   canvas: RefObject<HTMLCanvasElement | null>;
   ui: RefObject<HTMLDivElement | null>;
   shades: RefObject<HTMLDivElement | null>;
