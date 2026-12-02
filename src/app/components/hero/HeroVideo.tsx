@@ -78,8 +78,8 @@ const MAX_LOG_LINES = 4;
  *  motion keeps its own short linear fade. */
 const CINEMATIC_MS = 2200;
 const CINEMATIC_HOLD_MS = 350;
-const QUICK_MS = 650;
-const QUICK_HOLD_MS = 100;
+const QUICK_MS = 1500;
+const QUICK_HOLD_MS = 200;
 const REDUCED_MS = 600;
 
 type LogKind = 'cmd' | 'dispatch' | 'ok' | 'info';
