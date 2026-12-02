@@ -662,6 +662,28 @@ body:has([data-section-overlay][data-view="projects"]) .crt-vignette {
   animation: hero-robot-blink var(--hr-blink) linear var(--hr-phase) infinite;
 }
 
+/* Jet flame: the sprite's own flame, redrawn below the nozzle and flickering
+   in hard pixel-art steps (length and width) so the robots read as flying. */
+@keyframes hero-robot-flame {
+  0% { transform: scale(1, 1); }
+  25% { transform: scale(0.94, 1.16); }
+  50% { transform: scale(1, 0.9); }
+  75% { transform: scale(0.97, 1.08); }
+}
+.hero-robot-flame {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  image-rendering: pixelated;
+  transform-origin: 50% 0;
+  pointer-events: none;
+  animation: hero-robot-flame 0.36s steps(1, end) var(--hr-phase) infinite;
+}
+
 /* Hover hop, and the dispatched agent's cheer */
 @keyframes hero-robot-hop {
   0% { transform: none; }
@@ -681,7 +703,7 @@ body:has([data-section-overlay][data-view="projects"]) .crt-vignette {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-robot, .hero-robot-glance, .hero-robot-lid, .hero-robot-act:hover,
-  .hero-robot-act.is-cheer { animation: none; }
+  .hero-robot-act.is-cheer, .hero-robot-flame { animation: none; }
 }
 
 /* Hero video box: the right and bottom edges of the scene melt into the page

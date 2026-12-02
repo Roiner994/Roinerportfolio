@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { AGENT_SPRITES, type AgentId } from './agentSprites';
+import { AGENT_SPRITES, flameParts, type AgentId } from './agentSprites';
 
 /**
  * One agent robot sprite with the hero's life: a short glance (small tilt)
@@ -25,6 +25,7 @@ export function AgentRobot({
   glance?: 'l' | 'r';
 }) {
   const a = AGENT_SPRITES[id];
+  const fp = flameParts(a);
   const vars = {
     '--hr-glance': `${7.3 + index * 0.6}s`,
     '--hr-blink': `${4.4 + index * 0.9}s`,
@@ -35,7 +36,7 @@ export function AgentRobot({
   return (
     <div className={`relative ${className}`} style={vars}>
       <div className={`hero-robot-glance hero-robot-glance--${glance}`}>
-        <img src={a.src} alt={alt} decoding="async" draggable={false} />
+        <img src={a.src} alt={alt} decoding="async" draggable={false} style={fp.clip} />
         <img
           src={a.src.replace('.png', '-happy.png')}
           alt=""
@@ -43,7 +44,9 @@ export function AgentRobot({
           decoding="async"
           draggable={false}
           className="hero-robot-happy"
+          style={fp.clip}
         />
+        <span className="hero-robot-flame" aria-hidden="true" style={fp.flame} />
         {a.eyes.map(([x0, y0, x1, y1], k) => (
           <span
             key={k}

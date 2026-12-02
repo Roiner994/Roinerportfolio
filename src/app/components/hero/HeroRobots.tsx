@@ -1,5 +1,5 @@
 import { useEffect, useRef, type CSSProperties, type Ref } from 'react';
-import { AGENT_SPRITES, type AgentId } from './agentSprites';
+import { AGENT_SPRITES, flameParts, type AgentId } from './agentSprites';
 import { FACE_BOX, ROBOT_SPRITES, boxStyle } from './HeroCrtTransition';
 
 /**
@@ -40,6 +40,7 @@ export function HeroRobots({
     <>
       {ROBOT_SPRITES.map((r, i) => {
         const a = AGENT_SPRITES[r.id];
+        const fp = flameParts(a);
         // glance toward Roiner: robots left of his face tilt right, the rest left
         const toward = r.x + r.w / 2 < FACE_CX - 30 ? 'r' : 'l';
         const vars = {
@@ -67,14 +68,16 @@ export function HeroRobots({
               style={vars}
             >
               <div className={`hero-robot-glance hero-robot-glance--${toward}`}>
-                <img src={a.src} alt="" draggable={false} />
+                <img src={a.src} alt="" draggable={false} style={fp.clip} />
                 {/* Happy "^ ^" face, shown on hover and when dispatched */}
                 <img
                   src={a.src.replace('.png', '-happy.png')}
                   alt=""
                   draggable={false}
                   className="hero-robot-happy"
+                  style={fp.clip}
                 />
+                <span className="hero-robot-flame" aria-hidden="true" style={fp.flame} />
                 {a.eyes.map(([x0, y0, x1, y1], k) => (
                   <span
                     key={k}
