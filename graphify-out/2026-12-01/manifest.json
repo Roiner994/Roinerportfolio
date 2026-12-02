@@ -396,63 +396,63 @@
     "semantic_hash": ""
   },
   "src/app/components/hero/HeroVideo.tsx": {
-    "mtime": 1796172968.9387047,
-    "seen": 1796173054.84897,
-    "ast_hash": "ab20d66e6c63cdb79ff4acf0676292f2",
+    "mtime": 1796174973.5654423,
+    "seen": 1796175246.762413,
+    "ast_hash": "4b5125999581f544f9b2ff9d5070e005",
     "semantic_hash": ""
   },
   "public/hero/hero-poster.jpg": {
-    "mtime": 1796172677.3661392,
-    "seen": 1796172735.290957,
+    "mtime": 1796174973.561372,
+    "seen": 1796175246.7624478,
     "ast_hash": "a22cb5b20a2a37d632d4c947ae10a709",
     "semantic_hash": ""
   },
   "public/hero/hero.mp4": {
-    "mtime": 1796172674.7711897,
-    "seen": 1796172735.2909849,
+    "mtime": 1796174973.562432,
+    "seen": 1796175246.762483,
     "ast_hash": "e196bf756a3c96efbdc1cacfbec3bfce",
     "semantic_hash": ""
   },
   "public/hero/hero.webm": {
-    "mtime": 1796172677.3302279,
-    "seen": 1796172735.2909849,
+    "mtime": 1796174973.563711,
+    "seen": 1796175246.762484,
     "ast_hash": "639ca7b43f373b708213aaa986a9cccf",
     "semantic_hash": ""
   },
   "src/app/components/hero/HeroCrtTransition.tsx": {
-    "mtime": 1796172677.4644995,
-    "seen": 1796172735.2909172,
-    "ast_hash": "afd5811e2c2cee3d8cefb95e93a0499e",
+    "mtime": 1796175206.5779748,
+    "seen": 1796175246.762411,
+    "ast_hash": "95db677610d160222917a289421599a7",
     "semantic_hash": ""
   },
   "public/hero/agents/chatgpt.png": {
-    "mtime": 1796171154.3515136,
-    "seen": 1796171453.774761,
+    "mtime": 1796174973.5529692,
+    "seen": 1796175246.762447,
     "ast_hash": "8d9d95730ca4f893e008c07a2da75bce",
     "semantic_hash": ""
   },
   "public/hero/agents/claude.png": {
-    "mtime": 1796171154.3522875,
-    "seen": 1796171453.774761,
+    "mtime": 1796174973.5550787,
+    "seen": 1796175246.762447,
     "ast_hash": "c052b55121cdb0a5e86933a880d8eaa4",
     "semantic_hash": ""
   },
   "public/hero/agents/cursor.png": {
-    "mtime": 1796171154.3529494,
-    "seen": 1796171453.774762,
+    "mtime": 1796174973.558425,
+    "seen": 1796175246.7624478,
     "ast_hash": "ff793f661c85643bb4a72426bd688f3e",
     "semantic_hash": ""
   },
   "public/hero/agents/gemini.png": {
-    "mtime": 1796171154.3534403,
-    "seen": 1796171453.774762,
+    "mtime": 1796174973.5605369,
+    "seen": 1796175246.7624478,
     "ast_hash": "f9b2f59cafba87b980a438109e5480f8",
     "semantic_hash": ""
   },
   "src/app/components/hero/AiAgentsCrew.tsx": {
-    "mtime": 1796171302.140605,
-    "seen": 1796171453.774724,
-    "ast_hash": "dd5cf13f74cbf10b56a1b82c546c1a61",
+    "mtime": 1796175182.8705316,
+    "seen": 1796175246.76241,
+    "ast_hash": "56a6df90edf80eafa6c2035ef228e3c0",
     "semantic_hash": ""
   },
   "src/app/components/hero/AiTerminalView.tsx": {
@@ -785,106 +785,40 @@
     "ast_hash": "fb4cef44a2920cf14ac2d72efa75df74",
     "semantic_hash": ""
   },
-  "public/hero/agents/chatgpt-blink.png": {
-    "mtime": 1796172170.4043643,
-    "seen": 1796172272.1225028,
+  "src/app/components/hero/HeroRobots.tsx": {
+    "mtime": 1796175376.3063009,
+    "seen": 1796175394.413975,
+    "ast_hash": "903c335e3186ae01410e70a6e8548660",
+    "semantic_hash": ""
+  },
+  "src/app/components/hero/agentSprites.ts": {
+    "mtime": 1796175182.7537675,
+    "seen": 1796175246.762414,
+    "ast_hash": "61fe6be4ea74c55351e7a912134c2444",
+    "semantic_hash": ""
+  },
+  "public/hero/agents/chatgpt-happy.png": {
+    "mtime": 1796175376.2078655,
+    "seen": 1796175394.4140081,
     "ast_hash": "65b019d490ffb85b47a639d50cdeffe1",
     "semantic_hash": ""
   },
-  "public/hero/agents/claude-blink.png": {
-    "mtime": 1796172170.3845909,
-    "seen": 1796172272.122504,
+  "public/hero/agents/claude-happy.png": {
+    "mtime": 1796175376.1879857,
+    "seen": 1796175394.41401,
     "ast_hash": "d11a5aba01c6224a5ac81198aff8ea02",
     "semantic_hash": ""
   },
-  "public/hero/agents/cursor-blink.png": {
-    "mtime": 1796172170.4255402,
-    "seen": 1796172272.122505,
+  "public/hero/agents/cursor-happy.png": {
+    "mtime": 1796175376.2283957,
+    "seen": 1796175394.4140108,
     "ast_hash": "59a0783b871cc3b8f185ef3653898c9e",
     "semantic_hash": ""
   },
-  "public/hero/agents/gemini-blink.png": {
-    "mtime": 1796172170.3636098,
-    "seen": 1796172272.122506,
+  "public/hero/agents/gemini-happy.png": {
+    "mtime": 1796175376.167307,
+    "seen": 1796175394.414012,
     "ast_hash": "6dd6723f230cc4cbad1d81c37fc2cdc1",
-    "semantic_hash": ""
-  },
-  "src/app/components/hero/HeroRobots.tsx": {
-    "mtime": 1796172968.9383998,
-    "seen": 1796173054.848969,
-    "ast_hash": "b89e44be0c210987dd110aa78ad9ae07",
-    "semantic_hash": ""
-  },
-  "public/hero/agents/chatgpt-look-d.png": {
-    "mtime": 1796172911.8242815,
-    "seen": 1796173054.8490088,
-    "ast_hash": "1976ec303f0720b3ce8c14412a604bb9",
-    "semantic_hash": ""
-  },
-  "public/hero/agents/chatgpt-look-l.png": {
-    "mtime": 1796172911.784677,
-    "seen": 1796173054.84901,
-    "ast_hash": "39676d09d27fd84f339727bc55682f15",
-    "semantic_hash": ""
-  },
-  "public/hero/agents/chatgpt-look-r.png": {
-    "mtime": 1796172911.8044746,
-    "seen": 1796173054.849011,
-    "ast_hash": "ad0d2b7f8de51a47621704be0d23129d",
-    "semantic_hash": ""
-  },
-  "public/hero/agents/claude-look-d.png": {
-    "mtime": 1796172911.7638965,
-    "seen": 1796173054.849013,
-    "ast_hash": "3405c56d2bddffc05bfc7743b9b9a3ba",
-    "semantic_hash": ""
-  },
-  "public/hero/agents/claude-look-l.png": {
-    "mtime": 1796172911.7211263,
-    "seen": 1796173054.849013,
-    "ast_hash": "9e811a516b3dee1bfd5000b958421c42",
-    "semantic_hash": ""
-  },
-  "public/hero/agents/claude-look-r.png": {
-    "mtime": 1796172911.742341,
-    "seen": 1796173054.849014,
-    "ast_hash": "b7281c1810e7b8e78a1a54512c520458",
-    "semantic_hash": ""
-  },
-  "public/hero/agents/cursor-look-d.png": {
-    "mtime": 1796172911.8890438,
-    "seen": 1796173054.849016,
-    "ast_hash": "a832b9df7264a1c7379fadec8cff6c73",
-    "semantic_hash": ""
-  },
-  "public/hero/agents/cursor-look-l.png": {
-    "mtime": 1796172911.846117,
-    "seen": 1796173054.849016,
-    "ast_hash": "94a199ca457dc5d2b6dc6983460658c7",
-    "semantic_hash": ""
-  },
-  "public/hero/agents/cursor-look-r.png": {
-    "mtime": 1796172911.867458,
-    "seen": 1796173054.8490171,
-    "ast_hash": "744621dfa1520aa7e1514991e8806bfe",
-    "semantic_hash": ""
-  },
-  "public/hero/agents/gemini-look-d.png": {
-    "mtime": 1796172911.6990085,
-    "seen": 1796173054.849018,
-    "ast_hash": "bba0f85bc0b137c13ee6d0bd87bb7944",
-    "semantic_hash": ""
-  },
-  "public/hero/agents/gemini-look-l.png": {
-    "mtime": 1796172911.6606154,
-    "seen": 1796173054.849018,
-    "ast_hash": "1cc150dd2605fa25f06ea77937b4339b",
-    "semantic_hash": ""
-  },
-  "public/hero/agents/gemini-look-r.png": {
-    "mtime": 1796172911.6799314,
-    "seen": 1796173054.8490188,
-    "ast_hash": "9729ecaa35fbd1651cf338bb8197c63a",
     "semantic_hash": ""
   }
 }

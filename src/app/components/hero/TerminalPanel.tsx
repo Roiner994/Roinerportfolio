@@ -58,6 +58,12 @@ import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { getProjectMedia } from "@/lib/projectMedia";
 import { useIsMobile } from "@/app/components/ui/use-mobile";
 import { AiTerminalView } from "./AiTerminalView";
+import { AgentRobot } from "./AgentRobot";
+import type { AgentId as SpriteId } from "./agentSprites";
+
+/** "/hero/agents/claude.png" -> "claude" */
+const agentRobotId = (sprite: string) =>
+  sprite.split("/").pop()!.replace(".png", "") as SpriteId;
 
 const TypewriterText = ({
   text,
@@ -4712,7 +4718,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                       )
                                     : startAboutExpTransition("forward")
                                 }
-                                className={`group relative flex flex-col items-center justify-between rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-3 sm:p-4 text-center font-mono cursor-pointer transition-all duration-300 hover:border-emerald-500/40 hover:bg-zinc-900/60${
+                                className={`about-robot-card group relative flex flex-col items-center justify-between rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-3 sm:p-4 text-center font-mono cursor-pointer transition-all duration-300 hover:border-emerald-500/40 hover:bg-zinc-900/60${
                                   isMobile && chipsOpen
                                     ? " border-emerald-500/50 bg-emerald-500/[0.06]"
                                     : ""
@@ -4728,19 +4734,18 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                   >
                                     {/* hover lift + shadow on a static wrapper; the float is a CSS (compositor) animation on the img */}
                                     <div className="flex h-full w-full items-center justify-center drop-shadow-[0_4px_10px_rgba(0,0,0,0.5)] transition-transform duration-200 group-hover:-translate-y-1.5">
-                                      <img
-                                        decoding="async"
-                                        src={agent.sprite}
+                                      <AgentRobot
+                                        id={agentRobotId(agent.sprite)}
                                         alt={agent.area}
-                                        className="robot-float-3-5 h-[62px] w-auto sm:h-[71px] max-w-full object-contain cursor-pointer"
+                                        index={idx}
+                                        glance={idx % 2 ? "l" : "r"}
+                                        className="robot-float-3-5 h-[62px] sm:h-[71px] max-w-full cursor-pointer"
                                         style={{
-                                          imageRendering: "pixelated",
                                           animationDelay: `${idx * 0.45}s`,
                                           visibility: aboutExpTransition
                                             ? "hidden"
                                             : "visible",
                                         }}
-                                        draggable={false}
                                       />
                                     </div>
                                   </div>

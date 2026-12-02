@@ -675,6 +675,7 @@ body:has([data-section-overlay][data-view="projects"]) .crt-vignette {
 }
 .hero-robot-act.is-cheer { animation: hero-robot-hop 0.6s cubic-bezier(0.3, 0.7, 0.4, 1) 1; }
 .hero-robot-glance .hero-robot-happy { opacity: 0; z-index: 1; }
+.about-robot-card:hover .hero-robot-happy,
 .hero-robot-act:hover .hero-robot-happy,
 .hero-robot-act.is-cheer .hero-robot-happy { opacity: 1; }
 
