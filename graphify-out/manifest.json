@@ -6,14 +6,14 @@
     "semantic_hash": ""
   },
   "vite.config.ts": {
-    "mtime": 1796074718.3625798,
-    "seen": 1796084271.278603,
+    "mtime": 1796085387.5711985,
+    "seen": 1796171453.7747352,
     "ast_hash": "498d478e30dd8b9d8aa2b5d477d98185",
     "semantic_hash": ""
   },
   "api/chat.ts": {
-    "mtime": 1796074718.3620815,
-    "seen": 1796084271.2785752,
+    "mtime": 1796085387.5516052,
+    "seen": 1796171453.774721,
     "ast_hash": "715d6395ce61e211df52620694a3f00e",
     "semantic_hash": ""
   },
@@ -30,8 +30,8 @@
     "semantic_hash": ""
   },
   "src/app/App.tsx": {
-    "mtime": 1796075899.7680094,
-    "seen": 1796084271.278581,
+    "mtime": 1796085387.563205,
+    "seen": 1796171453.774724,
     "ast_hash": "86a5d8a8d846035fec5c986f765a3559",
     "semantic_hash": ""
   },
@@ -48,50 +48,50 @@
     "semantic_hash": ""
   },
   "src/app/components/hero/TerminalPanel.tsx": {
-    "mtime": 1796083610.1396363,
-    "seen": 1796084271.2785878,
+    "mtime": 1796085387.5666034,
+    "seen": 1796171453.7747278,
     "ast_hash": "ec5594500aac38cba5e8b46e606fa029",
     "semantic_hash": ""
   },
   "src/app/components/hero/HeroNameTreatment.tsx": {
-    "mtime": 1796078070.8971074,
-    "seen": 1796084271.2785852,
+    "mtime": 1796085387.5649366,
+    "seen": 1796171453.7747269,
     "ast_hash": "23df66ba0c69fcd5cff7e95b46e885ed",
     "semantic_hash": ""
   },
   "src/lib/projectMedia.ts": {
-    "mtime": 1796074802.182316,
-    "seen": 1796084271.278599,
+    "mtime": 1796085387.5680506,
+    "seen": 1796171453.774733,
     "ast_hash": "f825cb12bf11483f203f235e5e5f8ecf",
     "semantic_hash": ""
   },
   "src/lib/i18n/LanguageContext.tsx": {
-    "mtime": 1796074707.2076008,
-    "seen": 1796084271.2785978,
+    "mtime": 1796085387.567709,
+    "seen": 1796171453.774732,
     "ast_hash": "746e3e9c7420175559470e9e52949577",
     "semantic_hash": ""
   },
   "src/data/portfolioProfile.ts": {
-    "mtime": 1796074734.3458726,
-    "seen": 1796084271.278597,
+    "mtime": 1796085387.5673056,
+    "seen": 1796171453.774732,
     "ast_hash": "79251ec74eb9076c0eff750deef8cd27",
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796074707.3024004,
-    "seen": 1796084271.2786071,
+    "mtime": 1796085387.5587025,
+    "seen": 1796171453.774737,
     "ast_hash": "71ffd16fbae3fc62d1968f1fc6126af2",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796074810.1525152,
-    "seen": 1796084271.2786062,
+    "mtime": 1796085387.551127,
+    "seen": 1796171453.774736,
     "ast_hash": "470bfe435fdee935c34fb424e6b0b8d0",
     "semantic_hash": ""
   },
   "ATTRIBUTIONS.md": {
-    "mtime": 1796076919.192582,
-    "seen": 1796084271.278605,
+    "mtime": 1796085387.5507274,
+    "seen": 1796171453.774736,
     "ast_hash": "d1a588ecd89436ccdeb82801546d3e6e",
     "semantic_hash": ""
   },
@@ -270,8 +270,8 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1796076907.4921424,
-    "seen": 1796084271.2785761,
+    "mtime": 1796085387.5602171,
+    "seen": 1796171453.774721,
     "ast_hash": "81d746183731fbc22c2d1b908363f5d1",
     "semantic_hash": ""
   },
@@ -282,8 +282,8 @@
     "semantic_hash": ""
   },
   "tsconfig.json": {
-    "mtime": 1796074739.807161,
-    "seen": 1796084271.278602,
+    "mtime": 1796085387.5706668,
+    "seen": 1796171453.774734,
     "ast_hash": "150adb515f5bade74e7dba763b13ed98",
     "semantic_hash": ""
   },
@@ -396,80 +396,68 @@
     "semantic_hash": ""
   },
   "src/app/components/hero/HeroVideo.tsx": {
-    "mtime": 1796083682.1447625,
-    "seen": 1796084271.2785861,
-    "ast_hash": "d1c9c11c5a2f7fe311cd935ef907174d",
+    "mtime": 1796171363.383966,
+    "seen": 1796171453.7747269,
+    "ast_hash": "32f58bc0d3854306b31dfc7ab7f7e0dd",
     "semantic_hash": ""
   },
   "public/hero/hero-poster.jpg": {
-    "mtime": 1791942503.5497732,
-    "seen": 1791943268.685034,
-    "ast_hash": "f5a71c92736950f435ae1c6b0be4b175",
+    "mtime": 1796171154.3482745,
+    "seen": 1796171453.774763,
+    "ast_hash": "a7ff0cd2bda8d6a6467f5e83b4232059",
     "semantic_hash": ""
   },
   "public/hero/hero.mp4": {
-    "mtime": 1791942494.3089747,
-    "seen": 1791943268.685058,
-    "ast_hash": "aa547dad0ea3e5b21a421817cea75adf",
+    "mtime": 1796171154.3469048,
+    "seen": 1796171453.774791,
+    "ast_hash": "861e8eedfd154d4556c54a7d7cef5c5b",
     "semantic_hash": ""
   },
   "public/hero/hero.webm": {
-    "mtime": 1791942505.5701509,
-    "seen": 1791943268.685058,
-    "ast_hash": "888e5214064941e58673c0457414cf68",
+    "mtime": 1796171154.3477187,
+    "seen": 1796171453.774791,
+    "ast_hash": "3eb276e534e84b7976841f2647b4e818",
     "semantic_hash": ""
   },
   "src/app/components/hero/HeroCrtTransition.tsx": {
-    "mtime": 1796077653.1889422,
-    "seen": 1796084271.278584,
-    "ast_hash": "ae761939497b24170a50d40f1cd7563c",
-    "semantic_hash": ""
-  },
-  "public/hero/robot-cursor.png": {
-    "mtime": 1792026609.3680365,
-    "seen": 1792114121.356574,
-    "ast_hash": "a0dadcface510ed93e6a81e41093adc9",
-    "semantic_hash": ""
-  },
-  "public/hero/robot-patch.png": {
-    "mtime": 1792113213.1575177,
-    "seen": 1792114121.356575,
-    "ast_hash": "5b5e8b99153249da8a0cc62b4c11143c",
+    "mtime": 1796171363.383693,
+    "seen": 1796171453.774726,
+    "ast_hash": "3154c8676bf204017a8015fedef3b4ec",
     "semantic_hash": ""
   },
   "public/hero/agents/chatgpt.png": {
-    "mtime": 1792114888.0978043,
-    "seen": 1792121287.500542,
-    "ast_hash": "0149eb16945b8d0416b9949335bf51d5",
+    "mtime": 1796171154.3515136,
+    "seen": 1796171453.774761,
+    "ast_hash": "8d9d95730ca4f893e008c07a2da75bce",
     "semantic_hash": ""
   },
   "public/hero/agents/claude.png": {
-    "mtime": 1792114888.0953732,
-    "seen": 1792121287.5005429,
-    "ast_hash": "1cc041fa315d787ddaa2a731ccf4de0c",
+    "mtime": 1796171154.3522875,
+    "seen": 1796171453.774761,
+    "ast_hash": "c052b55121cdb0a5e86933a880d8eaa4",
     "semantic_hash": ""
   },
   "public/hero/agents/cursor.png": {
-    "mtime": 1792114845.9096124,
-    "seen": 1792121287.500544,
-    "ast_hash": "a0dadcface510ed93e6a81e41093adc9",
+    "mtime": 1796171154.3529494,
+    "seen": 1796171453.774762,
+    "ast_hash": "ff793f661c85643bb4a72426bd688f3e",
     "semantic_hash": ""
   },
   "public/hero/agents/gemini.png": {
-    "mtime": 1792114888.100112,
-    "seen": 1792121287.500544,
-    "ast_hash": "f62f74b4a20539ab9a93c10306c36ea7",
+    "mtime": 1796171154.3534403,
+    "seen": 1796171453.774762,
+    "ast_hash": "f9b2f59cafba87b980a438109e5480f8",
     "semantic_hash": ""
   },
   "src/app/components/hero/AiAgentsCrew.tsx": {
-    "mtime": 1796075404.9163485,
-    "seen": 1796084271.278582,
-    "ast_hash": "ffa5f4dd1e3cfdba20cfd901f15c8fde",
+    "mtime": 1796171302.140605,
+    "seen": 1796171453.774724,
+    "ast_hash": "dd5cf13f74cbf10b56a1b82c546c1a61",
     "semantic_hash": ""
   },
   "src/app/components/hero/AiTerminalView.tsx": {
-    "mtime": 1796083943.8324113,
-    "seen": 1796084271.278583,
+    "mtime": 1796085387.5641906,
+    "seen": 1796171453.7747252,
     "ast_hash": "c6672239981356d7c973df9559b99b65",
     "semantic_hash": ""
   },
@@ -768,32 +756,32 @@
     "semantic_hash": ""
   },
   "src/app/components/hero/sectionHistory.ts": {
-    "mtime": 1796083553.4317663,
-    "seen": 1796084271.278593,
+    "mtime": 1796085387.566882,
+    "seen": 1796171453.77473,
     "ast_hash": "e5aef7cd36c7b9142e2a8395c0d89390",
     "semantic_hash": ""
   },
   "src/vite-env.d.ts": {
-    "mtime": 1796074739.808094,
-    "seen": 1796084271.278601,
+    "mtime": 1796085387.5703113,
+    "seen": 1796171453.774734,
     "ast_hash": "0352474ba2918efe13895edbc3780d94",
     "semantic_hash": ""
   },
   "public/apple-touch-icon.png": {
-    "mtime": 1796074707.290039,
-    "seen": 1796084271.278639,
+    "mtime": 1796085387.5609992,
+    "seen": 1796171453.774753,
     "ast_hash": "51bcea97bdd26c934e2d242db4859a1a",
     "semantic_hash": ""
   },
   "public/favicon.png": {
-    "mtime": 1796074707.2499368,
-    "seen": 1796084271.278652,
+    "mtime": 1796085387.5613036,
+    "seen": 1796171453.77476,
     "ast_hash": "1d1a1c86dc8569da608604934ed3ac22",
     "semantic_hash": ""
   },
   "public/og.jpg": {
-    "mtime": 1796084124.1847644,
-    "seen": 1796084271.27866,
+    "mtime": 1796085387.5626726,
+    "seen": 1796171453.774763,
     "ast_hash": "fb4cef44a2920cf14ac2d72efa75df74",
     "semantic_hash": ""
   }
