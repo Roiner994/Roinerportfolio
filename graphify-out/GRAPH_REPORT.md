@@ -1,23 +1,23 @@
 # Graph Report - Roinerportfolio  (2026-12-01)
 
 ## Corpus Check
-- 29 files · ~844,181 words
+- 30 files · ~871,745 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: .css 5, (none) 2, .example 1)
 
 ## Summary
-- 340 nodes · 493 edges · 25 communities (17 shown, 8 thin omitted)
+- 347 nodes · 507 edges · 25 communities (17 shown, 8 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c256b5dd`
+- Built from commit: `9a6eb41a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - dependencies
-- react
+- App.tsx
 - portfolioProfile.ts
 - TerminalPanel.tsx
 - ref_app_components_ui_use_mobile
@@ -46,8 +46,8 @@
 4. `runExpProjectsTransition()` - 11 edges
 5. `handler()` - 10 edges
 6. `scripts` - 10 edges
-7. `HeroVideo()` - 10 edges
-8. `react` - 9 edges
+7. `react` - 10 edges
+8. `HeroVideo()` - 9 edges
 9. `runContactAiTransition()` - 9 edges
 10. `useLanguage()` - 6 edges
 
@@ -72,9 +72,9 @@
 Cohesion: 0.22
 Nodes (9): dependencies, @fontsource-variable/ibm-plex-sans, @fontsource-variable/jetbrains-mono, lucide-react, motion, react, react-dom, tw-animate-css (+1 more)
 
-### Community 1 - "react"
-Cohesion: 0.24
-Nodes (7): react, ref_react_dom_client, ref_vercel_analytics_react, App(), TerminalOverlay(), LanguageProvider(), src_styles_index
+### Community 1 - "App.tsx"
+Cohesion: 0.28
+Nodes (6): ref_react_dom_client, ref_vercel_analytics_react, App(), TerminalOverlay(), LanguageProvider(), src_styles_index
 
 ### Community 2 - "portfolioProfile.ts"
 Cohesion: 0.08
@@ -82,7 +82,7 @@ Nodes (30): aboutData, aboutDataEn, aboutDataEs, AboutProject, cvData, cvDataEn,
 
 ### Community 3 - "TerminalPanel.tsx"
 Cohesion: 0.06
-Nodes (36): Box, PanelKey, AgentId, AI_SLASH_COMMANDS, allAutocompleteCommands, AVATAR_COMMAND_CONFIG, AVATAR_POSES, AvatarPose (+28 more)
+Nodes (37): react, Box, PanelKey, AgentId, AI_SLASH_COMMANDS, allAutocompleteCommands, AVATAR_COMMAND_CONFIG, AVATAR_POSES (+29 more)
 
 ### Community 6 - "package.json"
 Cohesion: 0.08
@@ -114,15 +114,15 @@ Nodes (15): cellHash(), clamp01(), easeInOutSine(), easeOutBack(), easeOutCubic(
 
 ### Community 33 - "HeroVideo.tsx"
 Cohesion: 0.06
-Nodes (44): ref_motion_react, Box, boxStyle(), clamp01(), CLAUDE_HEAD, CLAUDE_HEAD_LEFT, CRT, CRT_COMMAND (+36 more)
+Nodes (46): Box, boxStyle(), clamp01(), CLAUDE_HEAD, CLAUDE_HEAD_LEFT, CRT, CRT_COMMAND, easeInOut() (+38 more)
 
 ### Community 34 - "chat.ts"
 Cohesion: 0.16
 Nodes (22): buildSystemPrompt(), ChatMessage, ERROR_MESSAGES, ErrorCode, fetchOpenRouterReply(), getClientIp(), getEnv(), globalHits (+14 more)
 
 ### Community 38 - "AiTerminalView.tsx"
-Cohesion: 0.09
-Nodes (22): Agent, AGENTS, AiAgentsCrew(), AiAgentsCrewProps, ensureGlobalStyle(), ENTRANCE_ORDER, Eye, fireBeam() (+14 more)
+Cohesion: 0.08
+Nodes (26): ref_motion_react, Agent, AGENTS, AiAgentsCrew(), AiAgentsCrewProps, ensureGlobalStyle(), ENTRANCE_ORDER, Eye (+18 more)
 
 ### Community 42 - "graphify.sh"
 Cohesion: 0.83
@@ -137,24 +137,24 @@ Cohesion: 0.33
 Nodes (5): AI mode with Vercel Functions, Folder map, Roiner Hernandez - Portfolio, Scripts, Stack
 
 ## Knowledge Gaps
-- **165 isolated node(s):** `ChatMessage`, `Lang`, `ErrorCode`, `ERROR_MESSAGES`, `ipHits` (+160 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 193 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **167 isolated node(s):** `ChatMessage`, `Lang`, `ErrorCode`, `ERROR_MESSAGES`, `ipHits` (+162 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 195 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `HeroVideo.tsx`, `portfolioProfile.ts`, `TerminalPanel.tsx`, `AiTerminalView.tsx`, `package.json`?**
-  _High betweenness centrality (0.195) - this node is a cross-community bridge._
+- **Why does `react` connect `TerminalPanel.tsx` to `HeroVideo.tsx`, `portfolioProfile.ts`, `App.tsx`, `AiTerminalView.tsx`, `package.json`?**
+  _High betweenness centrality (0.204) - this node is a cross-community bridge._
 - **Why does `scripts` connect `scripts` to `package.json`?**
   _High betweenness centrality (0.046) - this node is a cross-community bridge._
 - **Why does `devDependencies` connect `devDependencies` to `package.json`?**
   _High betweenness centrality (0.046) - this node is a cross-community bridge._
 - **What connects `ChatMessage`, `Lang`, `ErrorCode` to the rest of the system?**
-  _165 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _167 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `portfolioProfile.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.08064516129032258 - nodes in this community are weakly interconnected._
 - **Should `TerminalPanel.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.06060606060606061 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05990338164251208 - nodes in this community are weakly interconnected._
 - **Should `package.json` be split into smaller, more focused modules?**
   _Cohesion score 0.07671957671957672 - nodes in this community are weakly interconnected._

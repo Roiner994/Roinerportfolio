@@ -563,17 +563,30 @@
       "source_location": "L17"
     },
     {
-      "id": "src_app_components_hero_heronametreatment_heronametreatmentprops",
-      "label": "HeroNameTreatmentProps",
+      "id": "src_app_components_hero_herorobots_gaze",
+      "label": "Gaze",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 33,
       "community_name": "HeroVideo.tsx",
       "file_type": "code",
-      "norm_label": "heronametreatmentprops",
-      "source_file": "src/app/components/hero/HeroNameTreatment.tsx",
-      "source_location": "L54"
+      "norm_label": "gaze",
+      "source_file": "src/app/components/hero/HeroRobots.tsx",
+      "source_location": "L21"
+    },
+    {
+      "id": "src_app_components_hero_herorobots_robotid",
+      "label": "RobotId",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "HeroVideo.tsx",
+      "file_type": "code",
+      "norm_label": "robotid",
+      "source_file": "src/app/components/hero/HeroRobots.tsx",
+      "source_location": "L22"
     },
     {
       "id": "src_app_components_hero_herovideo_logkind",
@@ -586,7 +599,7 @@
       "file_type": "code",
       "norm_label": "logkind",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L78"
+      "source_location": "L85"
     },
     {
       "id": "src_app_components_hero_herovideo_logline",
@@ -599,7 +612,7 @@
       "file_type": "code",
       "norm_label": "logline",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L79"
+      "source_location": "L86"
     },
     {
       "id": "src_app_components_hero_sectionhistory_sectionid",
@@ -810,6 +823,19 @@
       "source_location": "L106"
     },
     {
+      "id": "src_app_components_hero_heronametreatment_heronametreatmentprops",
+      "label": "HeroNameTreatmentProps",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 38,
+      "community_name": "AiTerminalView.tsx",
+      "file_type": "code",
+      "norm_label": "heronametreatmentprops",
+      "source_file": "src/app/components/hero/HeroNameTreatment.tsx",
+      "source_location": "L54"
+    },
+    {
       "id": "src_app_components_hero_contactaitransition_cabox",
       "label": "CaBox",
       "_callable": true,
@@ -854,7 +880,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 1,
-      "community_name": "react",
+      "community_name": "App.tsx",
       "file_type": "code",
       "norm_label": "app()",
       "source_file": "src/app/App.tsx",
@@ -866,7 +892,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 1,
-      "community_name": "react",
+      "community_name": "App.tsx",
       "file_type": "code",
       "norm_label": "terminaloverlay()",
       "source_file": "src/app/components/ui/TerminalOverlay.tsx",
@@ -878,7 +904,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 1,
-      "community_name": "react",
+      "community_name": "App.tsx",
       "file_type": "code",
       "norm_label": "languageprovider()",
       "source_file": "src/lib/i18n/LanguageContext.tsx",
@@ -1509,28 +1535,16 @@
       "source_location": "L128"
     },
     {
-      "id": "src_app_components_hero_heronametreatment_blockletter",
-      "label": "BlockLetter()",
+      "id": "src_app_components_hero_herorobots_herorobots",
+      "label": "HeroRobots()",
       "_callable": true,
       "_origin": "ast",
       "community": 33,
       "community_name": "HeroVideo.tsx",
       "file_type": "code",
-      "norm_label": "blockletter()",
-      "source_file": "src/app/components/hero/HeroNameTreatment.tsx",
-      "source_location": "L16"
-    },
-    {
-      "id": "src_app_components_hero_heronametreatment_heronametreatment",
-      "label": "HeroNameTreatment()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 33,
-      "community_name": "HeroVideo.tsx",
-      "file_type": "code",
-      "norm_label": "heronametreatment()",
-      "source_file": "src/app/components/hero/HeroNameTreatment.tsx",
-      "source_location": "L59"
+      "norm_label": "herorobots()",
+      "source_file": "src/app/components/hero/HeroRobots.tsx",
+      "source_location": "L37"
     },
     {
       "id": "src_app_components_hero_herovideo_herovideo",
@@ -1542,7 +1556,7 @@
       "file_type": "code",
       "norm_label": "herovideo()",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L88"
+      "source_location": "L95"
     },
     {
       "id": "src_app_components_hero_herovideo_usemediaquery",
@@ -1554,7 +1568,7 @@
       "file_type": "code",
       "norm_label": "usemediaquery()",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L21"
+      "source_location": "L22"
     },
     {
       "id": "src_app_components_hero_sectionhistory_formathash",
@@ -1905,6 +1919,30 @@
       "source_location": "L66"
     },
     {
+      "id": "src_app_components_hero_heronametreatment_blockletter",
+      "label": "BlockLetter()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 38,
+      "community_name": "AiTerminalView.tsx",
+      "file_type": "code",
+      "norm_label": "blockletter()",
+      "source_file": "src/app/components/hero/HeroNameTreatment.tsx",
+      "source_location": "L16"
+    },
+    {
+      "id": "src_app_components_hero_heronametreatment_heronametreatment",
+      "label": "HeroNameTreatment()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 38,
+      "community_name": "AiTerminalView.tsx",
+      "file_type": "code",
+      "norm_label": "heronametreatment()",
+      "source_file": "src/app/components/hero/HeroNameTreatment.tsx",
+      "source_location": "L59"
+    },
+    {
       "id": "src_app_components_hero_contactaitransition_clamp01",
       "label": "clamp01()",
       "_callable": true,
@@ -2128,7 +2166,7 @@
       "label": "App.tsx",
       "_origin": "ast",
       "community": 1,
-      "community_name": "react",
+      "community_name": "App.tsx",
       "file_type": "code",
       "norm_label": "app.tsx",
       "source_file": "src/app/App.tsx",
@@ -2139,7 +2177,7 @@
       "label": "TerminalOverlay.tsx",
       "_origin": "ast",
       "community": 1,
-      "community_name": "react",
+      "community_name": "App.tsx",
       "file_type": "code",
       "norm_label": "terminaloverlay.tsx",
       "source_file": "src/app/components/ui/TerminalOverlay.tsx",
@@ -2150,22 +2188,11 @@
       "label": "main.tsx",
       "_origin": "ast",
       "community": 1,
-      "community_name": "react",
+      "community_name": "App.tsx",
       "file_type": "code",
       "norm_label": "main.tsx",
       "source_file": "src/main.tsx",
       "source_location": "L1"
-    },
-    {
-      "id": "ref_react",
-      "label": "react",
-      "_origin": "ast",
-      "community": 1,
-      "community_name": "react",
-      "file_type": "concept",
-      "norm_label": "react",
-      "source_file": "package.json",
-      "source_location": "L23"
     },
     {
       "id": "src_lib_projectmedia",
@@ -2850,6 +2877,17 @@
       "source_location": "L1"
     },
     {
+      "id": "ref_react",
+      "label": "react",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "TerminalPanel.tsx",
+      "file_type": "concept",
+      "norm_label": "react",
+      "source_file": "package.json",
+      "source_location": "L23"
+    },
+    {
       "id": "src_app_components_hero_expprojectstransition",
       "label": "expProjectsTransition.ts",
       "_origin": "ast",
@@ -3015,26 +3053,37 @@
       "source_location": "L13"
     },
     {
-      "id": "src_app_components_hero_heronametreatment",
-      "label": "HeroNameTreatment.tsx",
+      "id": "src_app_components_hero_herorobots",
+      "label": "HeroRobots.tsx",
       "_origin": "ast",
       "community": 33,
       "community_name": "HeroVideo.tsx",
       "file_type": "code",
-      "norm_label": "heronametreatment.tsx",
-      "source_file": "src/app/components/hero/HeroNameTreatment.tsx",
+      "norm_label": "herorobots.tsx",
+      "source_file": "src/app/components/hero/HeroRobots.tsx",
       "source_location": "L1"
     },
     {
-      "id": "src_app_components_hero_heronametreatment_letter_map",
-      "label": "LETTER_MAP",
+      "id": "src_app_components_hero_herorobots_gazes",
+      "label": "GAZES",
       "_origin": "ast",
       "community": 33,
       "community_name": "HeroVideo.tsx",
       "file_type": "code",
-      "norm_label": "letter_map",
-      "source_file": "src/app/components/hero/HeroNameTreatment.tsx",
-      "source_location": "L3"
+      "norm_label": "gazes",
+      "source_file": "src/app/components/hero/HeroRobots.tsx",
+      "source_location": "L32"
+    },
+    {
+      "id": "src_app_components_hero_herorobots_idle_gaze",
+      "label": "IDLE_GAZE",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "HeroVideo.tsx",
+      "file_type": "code",
+      "norm_label": "idle_gaze",
+      "source_file": "src/app/components/hero/HeroRobots.tsx",
+      "source_location": "L26"
     },
     {
       "id": "src_app_components_hero_herovideo",
@@ -3048,6 +3097,17 @@
       "source_location": "L1"
     },
     {
+      "id": "src_app_components_hero_herovideo_agent_robot",
+      "label": "AGENT_ROBOT",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "HeroVideo.tsx",
+      "file_type": "code",
+      "norm_label": "agent_robot",
+      "source_file": "src/app/components/hero/HeroVideo.tsx",
+      "source_location": "L62"
+    },
+    {
       "id": "src_app_components_hero_herovideo_autocomplete_commands",
       "label": "AUTOCOMPLETE_COMMANDS",
       "_origin": "ast",
@@ -3056,7 +3116,7 @@
       "file_type": "code",
       "norm_label": "autocomplete_commands",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L66"
+      "source_location": "L73"
     },
     {
       "id": "src_app_components_hero_herovideo_hero_commands",
@@ -3067,7 +3127,7 @@
       "file_type": "code",
       "norm_label": "hero_commands",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L64"
+      "source_location": "L71"
     },
     {
       "id": "src_app_components_hero_herovideo_local_commands",
@@ -3078,7 +3138,7 @@
       "file_type": "code",
       "norm_label": "local_commands",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L65"
+      "source_location": "L72"
     },
     {
       "id": "src_app_components_hero_herovideo_log_colors",
@@ -3089,7 +3149,7 @@
       "file_type": "code",
       "norm_label": "log_colors",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L81"
+      "source_location": "L88"
     },
     {
       "id": "src_app_components_hero_herovideo_section_agents",
@@ -3299,6 +3359,28 @@
       "norm_label": "strings",
       "source_file": "src/app/components/hero/AiTerminalView.tsx",
       "source_location": "L28"
+    },
+    {
+      "id": "src_app_components_hero_heronametreatment",
+      "label": "HeroNameTreatment.tsx",
+      "_origin": "ast",
+      "community": 38,
+      "community_name": "AiTerminalView.tsx",
+      "file_type": "code",
+      "norm_label": "heronametreatment.tsx",
+      "source_file": "src/app/components/hero/HeroNameTreatment.tsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "src_app_components_hero_heronametreatment_letter_map",
+      "label": "LETTER_MAP",
+      "_origin": "ast",
+      "community": 38,
+      "community_name": "AiTerminalView.tsx",
+      "file_type": "code",
+      "norm_label": "letter_map",
+      "source_file": "src/app/components/hero/HeroNameTreatment.tsx",
+      "source_location": "L3"
     },
     {
       "id": "scripts_graphify",
@@ -3902,7 +3984,7 @@
       "label": "ref_react_dom_client",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "react",
+      "community_name": "App.tsx",
       "external": true,
       "file_type": "concept",
       "norm_label": "ref_react_dom_client",
@@ -3914,7 +3996,7 @@
       "label": "ref_vercel_analytics_react",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "react",
+      "community_name": "App.tsx",
       "external": true,
       "file_type": "concept",
       "norm_label": "ref_vercel_analytics_react",
@@ -3926,7 +4008,7 @@
       "label": "src_styles_index",
       "_origin": "semantic",
       "community": 1,
-      "community_name": "react",
+      "community_name": "App.tsx",
       "external": true,
       "file_type": "concept",
       "norm_label": "src_styles_index",
@@ -3949,8 +4031,8 @@
       "id": "ref_motion_react",
       "label": "ref_motion_react",
       "_origin": "semantic",
-      "community": 33,
-      "community_name": "HeroVideo.tsx",
+      "community": 38,
+      "community_name": "AiTerminalView.tsx",
       "external": true,
       "file_type": "concept",
       "norm_label": "ref_motion_react",
@@ -4548,6 +4630,18 @@
       "weight": 1.0
     },
     {
+      "source": "src_app_components_hero_herorobots_herorobots",
+      "target": "src_app_components_hero_herocrttransition_boxstyle",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "src/app/components/hero/HeroRobots.tsx",
+      "source_location": "L153",
+      "weight": 1.0
+    },
+    {
       "source": "src_app_components_hero_herovideo_herovideo",
       "target": "src_app_components_hero_sectionhistory_parsehash",
       "relation": "calls",
@@ -4556,7 +4650,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L159",
+      "source_location": "L167",
       "weight": 1.0
     },
     {
@@ -4568,7 +4662,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L163",
+      "source_location": "L171",
       "weight": 1.0
     },
     {
@@ -4580,7 +4674,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L380",
+      "source_location": "L388",
       "weight": 1.0
     },
     {
@@ -4592,7 +4686,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L385",
+      "source_location": "L393",
       "weight": 1.0
     },
     {
@@ -4604,19 +4698,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L385",
-      "weight": 1.0
-    },
-    {
-      "source": "src_app_components_hero_herovideo_herovideo",
-      "target": "src_app_components_hero_herocrttransition_boxstyle",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L789",
+      "source_location": "L393",
       "weight": 1.0
     },
     {
@@ -4628,7 +4710,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L89",
+      "source_location": "L96",
       "weight": 1.0
     },
     {
@@ -4640,7 +4722,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L91",
+      "source_location": "L98",
       "weight": 1.0
     },
     {
@@ -5484,6 +5566,54 @@
       "weight": 1.0
     },
     {
+      "source": "src_app_components_hero_herorobots",
+      "target": "src_app_components_hero_herocrttransition_boxstyle",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/app/components/hero/HeroRobots.tsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_components_hero_herorobots",
+      "target": "src_app_components_hero_herocrttransition_face_box",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/app/components/hero/HeroRobots.tsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_components_hero_herorobots",
+      "target": "src_app_components_hero_herocrttransition_robot_sprites",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/app/components/hero/HeroRobots.tsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_components_hero_herorobots",
+      "target": "src_app_components_hero_herocrttransition_robotsprite",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/app/components/hero/HeroRobots.tsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
       "source": "src_app_components_hero_herovideo",
       "target": "src_lib_i18n_languagecontext_uselanguage",
       "relation": "imports",
@@ -5545,7 +5675,7 @@
     },
     {
       "source": "src_app_components_hero_herovideo",
-      "target": "src_app_components_hero_sectionhistory_formathash",
+      "target": "src_app_components_hero_herorobots_herorobots",
       "relation": "imports",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -5553,6 +5683,30 @@
       "context": "import",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
       "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_components_hero_herovideo",
+      "target": "src_app_components_hero_herorobots_robotid",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/app/components/hero/HeroVideo.tsx",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_components_hero_herovideo",
+      "target": "src_app_components_hero_sectionhistory_formathash",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/app/components/hero/HeroVideo.tsx",
+      "source_location": "L14",
       "weight": 1.0
     },
     {
@@ -5564,7 +5718,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0
     },
     {
@@ -5576,7 +5730,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0
     },
     {
@@ -5588,7 +5742,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0
     },
     {
@@ -5600,7 +5754,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0
     },
     {
@@ -5612,19 +5766,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L34",
-      "weight": 1.0
-    },
-    {
-      "source": "src_app_components_hero_herovideo",
-      "target": "src_app_components_hero_herocrttransition_robot_sprites",
-      "relation": "imports",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L34",
+      "source_location": "L35",
       "weight": 1.0
     },
     {
@@ -5636,7 +5778,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L34",
+      "source_location": "L35",
       "weight": 1.0
     },
     {
@@ -5648,7 +5790,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L34",
+      "source_location": "L35",
       "weight": 1.0
     },
     {
@@ -5660,7 +5802,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L34",
+      "source_location": "L35",
       "weight": 1.0
     },
     {
@@ -6109,6 +6251,30 @@
       "weight": 1.0
     },
     {
+      "source": "src_app_components_hero_herorobots",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/app/components/hero/HeroRobots.tsx",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_components_hero_herorobots",
+      "target": "src_app_components_hero_herocrttransition",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/app/components/hero/HeroRobots.tsx",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
       "source": "src_app_components_hero_herovideo",
       "target": "ref_react",
       "relation": "imports_from",
@@ -6158,7 +6324,7 @@
     },
     {
       "source": "src_app_components_hero_herovideo",
-      "target": "src_app_components_hero_sectionhistory",
+      "target": "src_app_components_hero_herorobots",
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -6170,6 +6336,18 @@
     },
     {
       "source": "src_app_components_hero_herovideo",
+      "target": "src_app_components_hero_sectionhistory",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "src/app/components/hero/HeroVideo.tsx",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_components_hero_herovideo",
       "target": "src_app_components_hero_herocrttransition",
       "relation": "imports_from",
       "_origin": "ast",
@@ -6177,7 +6355,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L34",
+      "source_location": "L35",
       "weight": 1.0
     },
     {
@@ -8067,6 +8245,61 @@
       "weight": 1.0
     },
     {
+      "source": "src_app_components_hero_herorobots",
+      "target": "src_app_components_hero_herorobots_gaze",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/app/components/hero/HeroRobots.tsx",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_components_hero_herorobots",
+      "target": "src_app_components_hero_herorobots_robotid",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/app/components/hero/HeroRobots.tsx",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_components_hero_herorobots",
+      "target": "src_app_components_hero_herorobots_idle_gaze",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/app/components/hero/HeroRobots.tsx",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_components_hero_herorobots",
+      "target": "src_app_components_hero_herorobots_gazes",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/app/components/hero/HeroRobots.tsx",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_components_hero_herorobots",
+      "target": "src_app_components_hero_herorobots_herorobots",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/app/components/hero/HeroRobots.tsx",
+      "source_location": "L37",
+      "weight": 1.0
+    },
+    {
       "source": "src_app_components_hero_herovideo",
       "target": "src_app_components_hero_herovideo_usemediaquery",
       "relation": "contains",
@@ -8074,7 +8307,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L21",
+      "source_location": "L22",
       "weight": 1.0
     },
     {
@@ -8101,13 +8334,24 @@
     },
     {
       "source": "src_app_components_hero_herovideo",
+      "target": "src_app_components_hero_herovideo_agent_robot",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "src/app/components/hero/HeroVideo.tsx",
+      "source_location": "L62",
+      "weight": 1.0
+    },
+    {
+      "source": "src_app_components_hero_herovideo",
       "target": "src_app_components_hero_herovideo_hero_commands",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L64",
+      "source_location": "L71",
       "weight": 1.0
     },
     {
@@ -8118,7 +8362,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L65",
+      "source_location": "L72",
       "weight": 1.0
     },
     {
@@ -8129,7 +8373,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L66",
+      "source_location": "L73",
       "weight": 1.0
     },
     {
@@ -8140,7 +8384,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L78",
+      "source_location": "L85",
       "weight": 1.0
     },
     {
@@ -8151,7 +8395,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L79",
+      "source_location": "L86",
       "weight": 1.0
     },
     {
@@ -8162,7 +8406,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L81",
+      "source_location": "L88",
       "weight": 1.0
     },
     {
@@ -8173,7 +8417,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/app/components/hero/HeroVideo.tsx",
-      "source_location": "L88",
+      "source_location": "L95",
       "weight": 1.0
     },
     {
@@ -9639,5 +9883,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "c256b5ddd698d1b23eb0e85ac9b7b55967ffb4de"
+  "built_at_commit": "9a6eb41ab2801db84c04685beea7f8794ef672c4"
 }
