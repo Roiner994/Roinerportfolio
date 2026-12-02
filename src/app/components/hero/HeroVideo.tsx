@@ -751,11 +751,11 @@ export function HeroVideo() {
       >
       {/* Video wrapper with responsive vertical margin and max height */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-end overflow-hidden px-0 py-3 max-md:pb-[calc(13rem+env(safe-area-inset-bottom))] max-md:pt-[max(3.25rem,calc(env(safe-area-inset-top)+2.75rem))] sm:py-5 tp:pb-[var(--hero-tp-ui)] lg:py-6 xl:py-8">
-        {/* Phones: the box is as tall as needed for the 4 robots (x 660..1208 of
+        {/* Phones: the box is as tall as needed for the 4 robots (x 660..1202 of, plus ~36 px air per side,
             the 1280x720 frame) to fit the width; see HeroCrtTransition measure().
             Portrait tablets: the box fills what the name + terminal card leave
             free (--hero-tp-ui, theme.css) and measure() frames the scene in it. */}
-        <div className="hero-video-box relative flex h-full max-h-[82vh] lg:max-h-[660px] xl:max-h-[720px] 2xl:max-h-[760px] w-full max-w-[1920px] items-center justify-end max-md:h-[calc((100vw-20px)*1.3139)] stacked:max-h-full">
+        <div className="hero-video-box relative flex h-full max-h-[82vh] lg:max-h-[660px] xl:max-h-[720px] 2xl:max-h-[760px] w-full max-w-[1920px] items-center justify-end max-md:h-[calc((100vw-20px)*1.1726)] stacked:max-h-full">
           <video
             key={reduceMotion ? 'still' : 'motion'}
             ref={videoRef}

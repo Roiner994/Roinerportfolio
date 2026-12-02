@@ -5215,7 +5215,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/app/components/hero/TerminalPanel.tsx",
-      "source_location": "L4738",
+      "source_location": "L4744",
       "weight": 1.0
     },
     {
@@ -5227,7 +5227,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/app/components/hero/TerminalPanel.tsx",
-      "source_location": "L5805",
+      "source_location": "L5811",
       "weight": 1.0
     },
     {
@@ -10171,5 +10171,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "e3c934d771c68c83332bbd097d4d07c0cc1ce400"
+  "built_at_commit": "9f07908671d6f0b8e9c2028fa0b14e6e933328e3"
 }

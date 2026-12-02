@@ -1,7 +1,7 @@
 # Graph Report - Roinerportfolio  (2026-12-01)
 
 ## Corpus Check
-- 32 files · ~844,917 words
+- 32 files · ~844,972 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: .css 5, (none) 2, .example 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e3c934d7`
+- Built from commit: `9f079086`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

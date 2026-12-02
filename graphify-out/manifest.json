@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "src/app/components/hero/TerminalPanel.tsx": {
-    "mtime": 1796175673.0362048,
-    "seen": 1796175726.813249,
-    "ast_hash": "ace4b7a488f4c33ab3d989c2a4aed853",
+    "mtime": 1796176036.1814327,
+    "seen": 1796176114.765965,
+    "ast_hash": "43353fad0b385da14265b661fe125286",
     "semantic_hash": ""
   },
   "src/app/components/hero/HeroNameTreatment.tsx": {
@@ -396,9 +396,9 @@
     "semantic_hash": ""
   },
   "src/app/components/hero/HeroVideo.tsx": {
-    "mtime": 1796174973.5654423,
-    "seen": 1796175246.762413,
-    "ast_hash": "4b5125999581f544f9b2ff9d5070e005",
+    "mtime": 1796176055.4586782,
+    "seen": 1796176114.765965,
+    "ast_hash": "3552a441a5a34c44b1a0e80823e21185",
     "semantic_hash": ""
   },
   "public/hero/hero-poster.jpg": {
@@ -822,8 +822,8 @@
     "semantic_hash": ""
   },
   "src/app/components/hero/AgentRobot.tsx": {
-    "mtime": 1796175657.814296,
-    "seen": 1796175726.8132439,
+    "mtime": 1796175760.8632793,
+    "seen": 1796176114.765961,
     "ast_hash": "18fb62d047b0b58b62be0e33a6d87fa8",
     "semantic_hash": ""
   }

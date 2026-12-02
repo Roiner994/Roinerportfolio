@@ -3862,7 +3862,8 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
     const sc = getActiveScroller();
     const layer = expRidersRef.current;
     if (!sc || !layer) return;
-    const SIZE = 28;
+    const SIZE = 28; // robot size on the rail
+    const BASE = 56; // rendered size; scaled down (never up, stays sharp)
     const GAP = 40; // spacing in the single file
     const RAIL_X = 12 - SIZE / 2; // rail centre is 12px into the gutter
     // The header row scrolls away quickly, so the row -> rail move happens
@@ -3888,6 +3889,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
     let top: P[] = [];
     let end: P[] = [];
     let endScale = 1;
+    let topScale = 1;
     let layerY = 0;
     let railH = 0;
     let sMax = 0;
@@ -3905,11 +3907,13 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
       const ends = sc.querySelectorAll("[data-exp-crew-back] > span");
       top = [...tops].map((el) => {
         const p = contentPos(el);
-        return { x: p.x - lp.x + (p.w - SIZE) / 2, y: p.y - lp.y + (p.h - SIZE) / 2 };
+        // bigger in the header row; they shrink to SIZE to ride the rail
+        topScale = p.w / BASE;
+        return { x: p.x - lp.x, y: p.y - lp.y };
       });
       end = [...ends].map((el) => {
         const p = contentPos(el);
-        endScale = p.w / SIZE;
+        endScale = p.w / BASE;
         // translate is applied with transform-origin at the top-left
         return { x: p.x - lp.x, y: p.y - lp.y };
       });
@@ -3967,8 +3971,11 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
         // into the gutter; the leader goes first so nobody crosses.
         const s0 = S - i * IN_STAGGER;
         const inX = IN_X_BASE + Math.abs(top[i].x - RAIL_X) * IN_X_PER_PX;
-        let x = lerp(top[i].x, RAIL_X, ease(clamp01(s0 / inX)));
+        const tx = ease(clamp01(s0 / inX));
+        let x = lerp(top[i].x, RAIL_X, tx);
         let y = lerp(top[i].y, railY, ease(clamp01((s0 - 0.6 * inX) / IN_Y)));
+        // shrink from the header-row size while sliding toward the gutter
+        let k = lerp(topScale, SIZE / BASE, tx);
         // Keep clear of the robot ahead: until it is a body-length lower,
         // stay (smoothly) to its right.
         if (i > 0) {
@@ -3977,18 +3984,17 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
         }
         prevX = x;
         prevY = y;
-        let k = 1;
         // rail -> closing row: leader first; drop down the gutter, then
         // slide across (leader to the far right so nobody crosses).
         const slot = end[3 - i];
         const by = ease(clamp01((S - (sMax - DROP_START) - i * DROP_STAGGER) / DROP));
         if (by > 0) {
           // glide down the gutter towards the slot, waiting above the fold
-          const limit = S - layerY + sc.clientHeight - SIZE * endScale - 12 - i * GAP;
+          const limit = S - layerY + sc.clientHeight - BASE * endScale - 12 - i * GAP;
           y = Math.min(lerp(y, slot.y, by), limit);
           const bx = ease(clamp01((S - (sMax - SLIDE_START) - i * SLIDE_STAGGER) / SLIDE));
           x = lerp(x, slot.x, bx);
-          k = lerp(1, endScale, bx);
+          k = lerp(k, endScale, bx);
         }
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${k.toFixed(3)})`;
       }
@@ -4854,10 +4860,10 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                             <div
                               data-exp-crew-slot=""
                               aria-hidden="true"
-                              className="flex gap-4 pt-3"
+                              className="flex gap-5 pt-3"
                             >
                               {agentCards.map((agent) => (
-                                <span key={agent.id} className="h-7 w-7" />
+                                <span key={agent.id} className="h-12 w-12" />
                               ))}
                             </div>
                           )}
@@ -4891,13 +4897,13 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                   ref={(el) => {
                                     expRobotRefs.current[idx] = el;
                                   }}
-                                  className="absolute left-0 top-0 flex h-7 w-7 origin-top-left items-center justify-center will-change-transform"
+                                  className="absolute left-0 top-0 flex h-14 w-14 origin-top-left items-center justify-center will-change-transform"
                                 >
                                   <img
                                     decoding="async"
                                     src={agent.sprite}
                                     alt=""
-                                    className="h-7 w-7 object-contain"
+                                    className="h-14 w-14 object-contain"
                                     style={{
                                       imageRendering: "pixelated",
                                       filter: "drop-shadow(0 0 4px rgba(0,0,0,0.9))",
@@ -5605,16 +5611,16 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                         <div
                           data-exp-crew-back=""
                           aria-hidden="true"
-                          className="mt-10 flex justify-center gap-5"
+                          className="mt-10 flex justify-center gap-6"
                         >
                           {agentCards.map((agent) => (
-                            <span key={agent.id} className="h-9 w-9">
+                            <span key={agent.id} className="h-14 w-14">
                               {reduceMotion && (
                                 <img
                                   decoding="async"
                                   src={agent.sprite}
                                   alt=""
-                                  className="h-9 w-9 object-contain"
+                                  className="h-14 w-14 object-contain"
                                   style={{ imageRendering: "pixelated" }}
                                   draggable={false}
                                 />

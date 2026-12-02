@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "src/app/components/hero/TerminalPanel.tsx": {
-    "mtime": 1796085387.5666034,
-    "seen": 1796171453.7747278,
-    "ast_hash": "ec5594500aac38cba5e8b46e606fa029",
+    "mtime": 1796175673.0362048,
+    "seen": 1796175726.813249,
+    "ast_hash": "ace4b7a488f4c33ab3d989c2a4aed853",
     "semantic_hash": ""
   },
   "src/app/components/hero/HeroNameTreatment.tsx": {
@@ -420,8 +420,8 @@
     "semantic_hash": ""
   },
   "src/app/components/hero/HeroCrtTransition.tsx": {
-    "mtime": 1796175206.5779748,
-    "seen": 1796175246.762411,
+    "mtime": 1796175413.6963623,
+    "seen": 1796175726.813247,
     "ast_hash": "95db677610d160222917a289421599a7",
     "semantic_hash": ""
   },
@@ -450,8 +450,8 @@
     "semantic_hash": ""
   },
   "src/app/components/hero/AiAgentsCrew.tsx": {
-    "mtime": 1796175182.8705316,
-    "seen": 1796175246.76241,
+    "mtime": 1796175413.6960804,
+    "seen": 1796175726.8132448,
     "ast_hash": "56a6df90edf80eafa6c2035ef228e3c0",
     "semantic_hash": ""
   },
@@ -786,39 +786,45 @@
     "semantic_hash": ""
   },
   "src/app/components/hero/HeroRobots.tsx": {
-    "mtime": 1796175376.3063009,
-    "seen": 1796175394.413975,
+    "mtime": 1796175413.6964953,
+    "seen": 1796175726.813248,
     "ast_hash": "903c335e3186ae01410e70a6e8548660",
     "semantic_hash": ""
   },
   "src/app/components/hero/agentSprites.ts": {
-    "mtime": 1796175182.7537675,
-    "seen": 1796175246.762414,
+    "mtime": 1796175413.696684,
+    "seen": 1796175726.81325,
     "ast_hash": "61fe6be4ea74c55351e7a912134c2444",
     "semantic_hash": ""
   },
   "public/hero/agents/chatgpt-happy.png": {
-    "mtime": 1796175376.2078655,
-    "seen": 1796175394.4140081,
+    "mtime": 1796175413.694402,
+    "seen": 1796175726.813283,
     "ast_hash": "65b019d490ffb85b47a639d50cdeffe1",
     "semantic_hash": ""
   },
   "public/hero/agents/claude-happy.png": {
-    "mtime": 1796175376.1879857,
-    "seen": 1796175394.41401,
+    "mtime": 1796175413.6949725,
+    "seen": 1796175726.8132842,
     "ast_hash": "d11a5aba01c6224a5ac81198aff8ea02",
     "semantic_hash": ""
   },
   "public/hero/agents/cursor-happy.png": {
-    "mtime": 1796175376.2283957,
-    "seen": 1796175394.4140108,
+    "mtime": 1796175413.695256,
+    "seen": 1796175726.813285,
     "ast_hash": "59a0783b871cc3b8f185ef3653898c9e",
     "semantic_hash": ""
   },
   "public/hero/agents/gemini-happy.png": {
-    "mtime": 1796175376.167307,
-    "seen": 1796175394.414012,
+    "mtime": 1796175413.6956084,
+    "seen": 1796175726.8132858,
     "ast_hash": "6dd6723f230cc4cbad1d81c37fc2cdc1",
+    "semantic_hash": ""
+  },
+  "src/app/components/hero/AgentRobot.tsx": {
+    "mtime": 1796175657.814296,
+    "seen": 1796175726.8132439,
+    "ast_hash": "18fb62d047b0b58b62be0e33a6d87fa8",
     "semantic_hash": ""
   }
 }

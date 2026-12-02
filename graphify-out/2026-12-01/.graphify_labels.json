@@ -1,6 +1,6 @@
 {
   "0": "dependencies",
-  "1": "react",
+  "1": "App.tsx",
   "2": "portfolioProfile.ts",
   "3": "TerminalPanel.tsx",
   "4": "ref_app_components_ui_use_mobile",
@@ -9,7 +9,9 @@
   "7": "ref_lib_projectmedia",
   "8": "vite-env.d.ts",
   "9": "HeroVideo.tsx",
+  "10": "scripts",
   "11": "projectsContactTransition.ts",
+  "12": "projectMedia.ts",
   "14": "compilerOptions",
   "19": "ref_lib_i18n_languagecontext",
   "27": "devDependencies",
