@@ -25,7 +25,7 @@ export type RobotSprite = Box & {
   phase: number;
 };
 
-const ROBOT_H = 176;
+const ROBOT_H = 150;
 const sprite = (
   id: RobotSprite['id'],
   srcW: number,
@@ -48,10 +48,10 @@ const sprite = (
 
 /** The four robots above Roiner, left to right (rest position, video px). */
 export const ROBOT_SPRITES: RobotSprite[] = [
-  sprite('claude', 201, 520, 34, 3.6, 0),
-  sprite('chatgpt', 191, 666, 12, 3.2, 0.9),
-  sprite('gemini', 199, 808, 22, 3.9, 1.7),
-  sprite('cursor', 193, 956, 76, 3.4, 0.5),
+  sprite('claude', 201, 660, 95, 3.6, 0),
+  sprite('chatgpt', 191, 800, 40, 3.2, 0.9),
+  sprite('gemini', 199, 955, 50, 3.9, 1.7),
+  sprite('cursor', 193, 1110, 100, 3.4, 0.5),
 ];
 /** Cursor robot: the one that dissolves into the CRT. */
 export const ROBOT = ROBOT_SPRITES[3];
@@ -70,9 +70,9 @@ export const ROBOT_BOXES: Box[] = ROBOT_SPRITES.map((r) => ({
   w: r.w,
   h: r.h + 8,
 }));
-export const FACE_BOX: Box = { x: 562, y: 212, w: 135, h: 165 };
+export const FACE_BOX: Box = { x: 809, y: 236, w: 89, h: 108 };
 /** Inner CRT screen (the green terminal glass). */
-export const CRT = { x: 800, y: 290, w: 132, h: 112, cx: 866, cy: 346 };
+export const CRT = { x: 966, y: 288, w: 87, h: 74, cx: 1009, cy: 325 };
 
 const pct = (v: number, total: number) => `${((v / total) * 100).toFixed(3)}%`;
 export const boxStyle = (b: { x: number; y: number; w: number; h: number }) => ({
@@ -103,8 +103,8 @@ const MOBILE_PAN_TO = 92;
  */
 const STACKED_QUERY =
   '(max-width: 767.98px), (max-width: 1023.98px) and (orientation: portrait)';
-/** Video px that may be cropped above the robots' heads (they start at y~4). */
-const HEAD_ROOM = 4;
+/** Video px that may be cropped above the robots' heads (they start at y~40). */
+const HEAD_ROOM = 24;
 
 export type HeroTransitionRefs = {
   section: RefObject<HTMLElement | null>;
