@@ -813,7 +813,8 @@ export function HeroVideo() {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-10 lg:h-14 bg-gradient-to-t from-[#030213] to-transparent z-[5]"
       />
 
-      {/* Readability gradients: from the left on desktop, from the bottom where
+      {/* Readability gradients: from the left on desktop (clear by 52%, where
+          the robots start, so the first one is not dimmed), from the bottom where
           the text sits over the video (landscape 768-1023 px, phones). Portrait
           tablets need none: the video box ends above the name. */}
       <div
@@ -821,7 +822,7 @@ export function HeroVideo() {
         className="pointer-events-none absolute inset-0 hidden lg:block z-[4]"
         style={{
           background:
-            'linear-gradient(90deg, rgba(3,2,19,0.95) 0%, rgba(3,2,19,0.85) 30%, rgba(3,2,19,0.3) 55%, rgba(3,2,19,0) 75%)',
+            'linear-gradient(90deg, rgba(3,2,19,0.95) 0%, rgba(3,2,19,0.85) 30%, rgba(3,2,19,0.5) 44%, rgba(3,2,19,0) 52%)',
         }}
       />
       <div
