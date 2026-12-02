@@ -681,7 +681,7 @@ body:has([data-section-overlay][data-view="projects"]) .crt-vignette {
   image-rendering: pixelated;
   transform-origin: 50% 0;
   pointer-events: none;
-  animation: hero-robot-flame 0.36s steps(1, end) var(--hr-phase) infinite;
+  animation: hero-robot-flame 0.36s steps(1, end) var(--hr-phase, 0s) infinite;
 }
 
 /* Hover hop, and the dispatched agent's cheer */

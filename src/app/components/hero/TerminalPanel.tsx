@@ -59,6 +59,7 @@ import { getProjectMedia } from "@/lib/projectMedia";
 import { useIsMobile } from "@/app/components/ui/use-mobile";
 import { AiTerminalView } from "./AiTerminalView";
 import { AgentRobot } from "./AgentRobot";
+import { RobotSprite, spriteId } from "./RobotSprite";
 import type { AgentId as SpriteId } from "./agentSprites";
 
 /** "/hero/agents/claude.png" -> "claude" */
@@ -4899,16 +4900,11 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                                   }}
                                   className="absolute left-0 top-0 flex h-14 w-14 origin-top-left items-center justify-center will-change-transform"
                                 >
-                                  <img
-                                    decoding="async"
-                                    src={agent.sprite}
-                                    alt=""
-                                    className="h-14 w-14 object-contain"
-                                    style={{
-                                      imageRendering: "pixelated",
-                                      filter: "drop-shadow(0 0 4px rgba(0,0,0,0.9))",
-                                    }}
-                                    draggable={false}
+                                  <RobotSprite
+                                    id={spriteId(agent.sprite)}
+                                    index={idx}
+                                    className="h-14 w-14"
+                                    style={{ filter: "drop-shadow(0 0 4px rgba(0,0,0,0.9))" }}
                                   />
                                 </span>
                               ))}
@@ -5616,14 +5612,7 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                           {agentCards.map((agent) => (
                             <span key={agent.id} className="h-14 w-14">
                               {reduceMotion && (
-                                <img
-                                  decoding="async"
-                                  src={agent.sprite}
-                                  alt=""
-                                  className="h-14 w-14 object-contain"
-                                  style={{ imageRendering: "pixelated" }}
-                                  draggable={false}
-                                />
+                                <RobotSprite id={spriteId(agent.sprite)} className="h-14 w-14" />
                               )}
                             </span>
                           ))}
@@ -5952,16 +5941,12 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                               filter: "drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6))",
                             }}
                           >
-                            <img
-                              decoding="async"
-                              src={agent.sprite}
+                            <RobotSprite
+                              id={spriteId(agent.sprite)}
                               alt={agent.area}
-                              className="robot-float-2-5 h-[44px] w-[44px] object-contain cursor-pointer"
-                              style={{
-                                imageRendering: "pixelated",
-                                animationDelay: `${idx * 0.45}s`,
-                              }}
-                              draggable={false}
+                              index={idx}
+                              className="robot-float-2-5 h-[44px] w-[44px] cursor-pointer"
+                              style={{ animationDelay: `${idx * 0.45}s` }}
                             />
                           </div>
                         </div>
@@ -5994,16 +5979,12 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                             filter: "drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6))",
                           }}
                         >
-                          <img
-                            decoding="async"
-                            src={agent.sprite}
+                          <RobotSprite
+                            id={spriteId(agent.sprite)}
                             alt={agent.area}
-                            className="robot-float-5 h-[72px] w-[72px] object-contain cursor-pointer"
-                            style={{
-                              imageRendering: "pixelated",
-                              animationDelay: `${idx * 0.5}s`,
-                            }}
-                            draggable={false}
+                            index={idx}
+                            className="robot-float-5 h-[72px] w-[72px] cursor-pointer"
+                            style={{ animationDelay: `${idx * 0.5}s` }}
                           />
                         </div>
                       </div>
@@ -6032,16 +6013,11 @@ export const TerminalPanel = forwardRef<TerminalPanelHandle, TerminalPanelProps>
                         transformOrigin: "center center",
                       }}
                     >
-                      <img
-                        decoding="async"
-                        src={agent.sprite}
+                      <RobotSprite
+                        id={spriteId(agent.sprite)}
                         alt={agent.area}
-                        className="h-full w-full object-contain cursor-pointer"
-                        style={{
-                          imageRendering: "pixelated",
-                          filter: "drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6))",
-                        }}
-                        draggable={false}
+                        className="h-full w-full cursor-pointer"
+                        style={{ filter: "drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6))" }}
                       />
                     </div>
                   );

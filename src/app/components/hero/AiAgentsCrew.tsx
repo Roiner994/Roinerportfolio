@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
-import { AGENT_SPRITES } from "./agentSprites";
+import { AGENT_SPRITES, flameParts } from "./agentSprites";
 
 /**
  * The four agent robots (Gemini, Claude, ChatGPT, Cursor) hanging around the
@@ -28,6 +28,7 @@ interface Agent {
   h: number;
   eyes: readonly [Eye, Eye];
   visor: string;
+  flameTop: number;
   side: Side;
   /** Slot inside its side area (percent). */
   top: string;
@@ -406,8 +407,9 @@ export function AiAgentsCrew({
                                   alt=""
                                   draggable={false}
                                   className="block h-full w-full object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.55)]"
-                                  style={{ imageRendering: "pixelated" }}
+                                  style={{ imageRendering: "pixelated", ...flameParts(a).clip }}
                                 />
+                                <span className="hero-robot-flame" aria-hidden="true" style={flameParts(a).flame} />
                                 {a.eyes.map(([x0, y0, x1, y1], k) => (
                                   <span
                                     key={k}

@@ -10,6 +10,7 @@ import {
   useMemo,
   useState,
 } from "react";
+import { RobotSprite, spriteId } from "./RobotSprite";
 
 /**
  * "ask-roiner" — Claude Code style AI terminal used when TerminalPanel is in
@@ -461,13 +462,12 @@ export function AiTerminalView({
             className="mb-3 mt-1 flex items-end justify-center gap-6 md:hidden"
           >
             {MINI_CREW.map((a, i) => (
-              <img
+              <RobotSprite
                 key={a.id}
-                src={a.src}
-                alt=""
-                draggable={false}
-                className={`h-12 w-12 object-contain ${isThinking ? "ai-mini-hop" : ""}`}
-                style={{ imageRendering: "pixelated", animationDelay: `${i * 0.6}s` }}
+                id={spriteId(a.src)}
+                index={i}
+                className={`h-12 w-12 ${isThinking ? "ai-mini-hop" : ""}`}
+                style={{ animationDelay: `${i * 0.6}s` }}
               />
             ))}
           </div>
