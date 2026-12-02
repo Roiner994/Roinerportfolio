@@ -627,6 +627,34 @@ body:has([data-section-overlay][data-view="projects"]) .crt-vignette {
   animation-iteration-count: infinite;
   will-change: transform;
 }
+/* Inside each robot: .act carries its personality (tics, hover hop, cheer),
+   the body and the flame are the same sprite cut at the flame line (71.6%)
+   so the flame can flicker on its own. Eyes are swapped frames (data-eyes). */
+.hero-robot-act {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  transform-origin: 50% 45%;
+}
+.hero-robot-body {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 28.4% 0);
+}
+.hero-robot-act img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.hero-robot-look { opacity: 0; }
+.hero-robot-act[data-eyes="l"] .hero-robot-look[data-look="l"],
+.hero-robot-act[data-eyes="r"] .hero-robot-look[data-look="r"],
+.hero-robot-act[data-eyes="d"] .hero-robot-look[data-look="d"] { opacity: 1; }
+
 /* Blink: the happy-eyes frame shows for a moment every few seconds. */
 @keyframes hero-robot-blink {
   0%, 93% { opacity: 0; }
@@ -639,8 +667,86 @@ body:has([data-section-overlay][data-view="projects"]) .crt-vignette {
   animation-timing-function: steps(1, end);
   animation-iteration-count: infinite;
 }
+.hero-robot-act:hover .hero-robot-blink,
+.hero-robot-act.is-cheer .hero-robot-blink { animation: none; opacity: 1; }
+
+/* Jetpack flame: stepped flicker from the flame line down. */
+@keyframes hero-robot-flame {
+  0% { transform: scale(1, 1); }
+  33% { transform: scale(0.92, 1.14); }
+  66% { transform: scale(1.05, 0.88); }
+}
+.hero-robot-act .hero-robot-flame {
+  clip-path: inset(71.6% 0 0 0);
+  transform-origin: 50% 71.6%;
+  animation: hero-robot-flame 0.32s steps(1, end) infinite;
+}
+
+/* Personalities */
+@keyframes hero-tic-claude { /* the thinker: tilts its head, pondering */
+  0%, 62%, 100% { transform: rotate(0); }
+  68%, 88% { transform: rotate(-9deg); }
+}
+@keyframes hero-tic-chatgpt { /* the eager one: a little double hop */
+  0%, 78%, 100% { transform: translateY(0); }
+  82% { transform: translateY(-9%); }
+  86% { transform: translateY(0); }
+  90% { transform: translateY(-5%); }
+  94% { transform: translateY(0); }
+}
+@keyframes hero-tic-gemini { /* the sparkly one: a quick twirl */
+  0%, 80%, 100% { transform: rotate(0); }
+  84% { transform: rotate(12deg); }
+  88% { transform: rotate(-10deg); }
+  92% { transform: rotate(5deg); }
+  96% { transform: rotate(0); }
+}
+@keyframes hero-tic-cursor { /* the busy one: bursts of typing jitter */
+  0%, 52%, 100% { transform: translate(0, 0); }
+  4%, 20%, 36% { transform: translate(2%, 0); }
+  8%, 24%, 40% { transform: translate(0, -1.5%); }
+  12%, 28%, 44% { transform: translate(-2%, 0); }
+  16%, 32%, 48% { transform: translate(0, 1%); }
+}
+.hero-robot-act--claude { animation: hero-tic-claude 7.4s ease-in-out infinite; }
+.hero-robot-act--chatgpt { animation: hero-tic-chatgpt 5.3s ease-in-out 1.2s infinite; }
+.hero-robot-act--gemini { animation: hero-tic-gemini 6.6s ease-in-out 2.4s infinite; }
+.hero-robot-act--cursor { animation: hero-tic-cursor 3.8s steps(1, end) 0.6s infinite; }
+
+/* Hover hop, and the dispatched agent's cheer */
+@keyframes hero-robot-hop {
+  0% { transform: none; }
+  30% { transform: translateY(-14%) rotate(-5deg); }
+  55% { transform: translateY(0) rotate(0); }
+  72% { transform: translateY(-5%); }
+  100% { transform: none; }
+}
+@media (hover: hover) {
+  .hero-robot-act:hover { animation: hero-robot-hop 0.6s cubic-bezier(0.3, 0.7, 0.4, 1) 1; }
+}
+.hero-robot-act.is-cheer { animation: hero-robot-hop 0.6s cubic-bezier(0.3, 0.7, 0.4, 1) 1; }
+
+/* Gemini's sparkles: tiny pixel plus signs that twinkle */
+@keyframes hero-spark {
+  0%, 100% { opacity: 0; transform: scale(0.6); }
+  20%, 45% { opacity: 1; transform: scale(1); }
+  60% { opacity: 0; }
+}
+.hero-spark {
+  position: absolute;
+  width: 6%;
+  aspect-ratio: 1;
+  opacity: 0;
+  background:
+    linear-gradient(#c4b5fd, #c4b5fd) center / 34% 100% no-repeat,
+    linear-gradient(#c4b5fd, #c4b5fd) center / 100% 34% no-repeat;
+  animation: hero-spark 2.2s steps(4, end) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-robot, .hero-robot-blink { animation: none; }
+  .hero-robot, .hero-robot-blink, .hero-robot-act, .hero-robot-act:hover,
+  .hero-robot-act.is-cheer, .hero-robot-act .hero-robot-flame, .hero-spark { animation: none; }
+  .hero-robot-blink { opacity: 0; }
 }
 
 /* Hero video box: the right and bottom edges of the scene melt into the page

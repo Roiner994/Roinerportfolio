@@ -10,6 +10,7 @@ import { motion, useReducedMotion, type Variants } from 'motion/react';
 import { useLanguage } from '../../../lib/i18n/LanguageContext';
 import { commands, TerminalPanel, type TerminalPanelHandle } from './TerminalPanel';
 import { HeroNameTreatment } from './HeroNameTreatment';
+import { HeroRobots, type RobotId } from './HeroRobots';
 import {
   formatHash,
   parseHash,
@@ -32,7 +33,6 @@ function useMediaQuery(query: string): boolean {
   return matches;
 }
 import {
-  ROBOT_SPRITES,
   VIDEO_H,
   VIDEO_W,
   boxStyle,
@@ -58,6 +58,13 @@ const SECTION_AGENTS: Record<string, string> = {
   ai: 'claude-agent',
 };
 const FREEFORM_AGENT = 'claude-agent';
+/** Robot in the scene that plays each agent (it cheers when dispatched). */
+const AGENT_ROBOT: Record<string, RobotId> = {
+  'claude-agent': 'claude',
+  'gpt-agent': 'chatgpt',
+  'cursor-agent': 'cursor',
+  'gemini-agent': 'gemini',
+};
 
 /** Hero entries: the panel's sections plus `cv` (an alias that opens Contact
  *  with the CV block highlighted), placed right after Contact. */
@@ -113,6 +120,7 @@ export function HeroVideo() {
   const [inputValue, setInputValue] = useState('');
   const [log, setLog] = useState<LogLine[]>([]);
   const [isDispatching, setIsDispatching] = useState(false);
+  const [cheer, setCheer] = useState<{ id: RobotId; n: number } | null>(null);
   const [sectionOpen, setSectionOpen] = useState(false);
   const [sessionId] = useState(() =>
     Math.random().toString(36).substring(2, 8).toUpperCase(),
@@ -574,6 +582,7 @@ export function HeroVideo() {
       const isSection = HERO_COMMANDS.includes(cmd);
       cvPendingRef.current = cmd === 'cv';
       const agent = SECTION_AGENTS[cmd] || FREEFORM_AGENT;
+      setCheer({ id: AGENT_ROBOT[agent] ?? 'claude', n: Date.now() });
 
       // Sections (not AI mode) travel through the robot -> CRT transition.
       if (isSection && cmd !== 'ai' && !sectionOpenRef.current) {
@@ -779,39 +788,12 @@ export function HeroVideo() {
           >
             {/* The four agent robots (sprites over the video, same frame
                 coordinates). Cursor is the one that dissolves into the CRT. */}
-            {ROBOT_SPRITES.map((r, i) => (
-              <div
-                key={r.id}
-                ref={r.id === 'cursor' ? robotRef : undefined}
-                data-hero-robot={r.id}
-                className="hero-robot absolute"
-                style={{
-                  ...boxStyle(r),
-                  animationDuration: `${r.bob}s`,
-                  animationDelay: `-${r.phase}s`,
-                }}
-              >
-                <img
-                  src={r.src}
-                  alt=""
-                  draggable={false}
-                  className="block h-full w-full"
-                  style={{ imageRendering: 'pixelated' }}
-                />
-                {/* Happy-eyes blink frame, flashed on briefly by CSS */}
-                <img
-                  src={r.src.replace('.png', '-blink.png')}
-                  alt=""
-                  draggable={false}
-                  className="hero-robot-blink absolute inset-0 h-full w-full"
-                  style={{
-                    imageRendering: 'pixelated',
-                    animationDuration: `${4.8 + i * 0.7}s`,
-                    animationDelay: `-${(i * 1.9).toFixed(1)}s`,
-                  }}
-                />
-              </div>
-            ))}
+            <HeroRobots
+              cursorRef={robotRef}
+              paused={sectionOpen}
+              typed={inputValue}
+              cheer={cheer}
+            />
             <canvas
               ref={canvasRef}
               width={VIDEO_W}
