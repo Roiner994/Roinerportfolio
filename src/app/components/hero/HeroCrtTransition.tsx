@@ -413,13 +413,14 @@ export function useHeroCrtTransition(
           if (bobFrom === null) {
             // freeze the CSS bob where it is right now
             bobFrom = new DOMMatrixReadOnly(getComputedStyle(robot).transform).m42;
-            robot.style.animation = 'none';
+            // only the name: duration / delay stay as set per robot
+            robot.style.animationName = 'none';
           }
           const y = bobFrom * (1 - easeInOut(range(p, 0.02, 0.11)));
           robot.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
         } else if (bobFrom !== null) {
           bobFrom = null;
-          robot.style.animation = '';
+          robot.style.animationName = '';
           robot.style.transform = '';
         }
       }
