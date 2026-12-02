@@ -1,6 +1,6 @@
 {
   "0": "dependencies",
-  "1": "react",
+  "1": "App.tsx",
   "2": "portfolioProfile.ts",
   "3": "TerminalPanel.tsx",
   "4": "ref_app_components_ui_use_mobile",
