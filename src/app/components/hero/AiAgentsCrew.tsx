@@ -39,23 +39,23 @@ interface Agent {
 // Eye boxes / visor colours measured from the sprites (public/hero/agents).
 const AGENTS: readonly Agent[] = [
   {
-    id: "gemini", name: "Gemini", src: "/hero/agents/gemini.png", w: 121, h: 171,
-    eyes: [[36, 34, 47, 49], [59, 34, 70, 49]], visor: "#061a26",
+    id: "gemini", name: "Gemini", src: "/hero/agents/gemini.png", w: 199, h: 296,
+    eyes: [[71, 60, 89, 85], [113, 60, 131, 85]], visor: "#172731",
     side: "left", top: "13%", x: "50%", bubble: "dots", bob: 3.1, phase: 0,
   },
   {
-    id: "claude", name: "Claude", src: "/hero/agents/claude.png", w: 143, h: 194,
-    eyes: [[51, 40, 67, 49], [77, 40, 92, 49]], visor: "#0c1414",
+    id: "claude", name: "Claude", src: "/hero/agents/claude.png", w: 201, h: 296,
+    eyes: [[78, 58, 96, 84], [118, 58, 135, 84]], visor: "#062819",
     side: "left", top: "53%", x: "30%", bubble: "spinner", bob: 3.7, phase: 1.1,
   },
   {
-    id: "chatgpt", name: "ChatGPT", src: "/hero/agents/chatgpt.png", w: 117, h: 188,
-    eyes: [[39, 35, 51, 50], [65, 36, 76, 49]], visor: "#031d1f",
+    id: "chatgpt", name: "ChatGPT", src: "/hero/agents/chatgpt.png", w: 191, h: 296,
+    eyes: [[78, 58, 96, 84], [119, 58, 136, 84]], visor: "#01301f",
     side: "right", top: "25%", x: "46%", bubble: "dots", bob: 3.4, phase: 0.6,
   },
   {
-    id: "cursor", name: "Cursor", src: "/hero/agents/cursor.png", w: 142, h: 212,
-    eyes: [[49, 41, 61, 58], [76, 41, 90, 58]], visor: "#032224",
+    id: "cursor", name: "Cursor", src: "/hero/agents/cursor.png", w: 193, h: 296,
+    eyes: [[64, 58, 82, 86], [106, 58, 125, 86]], visor: "#01251a",
     side: "right", top: "62%", x: "28%", bubble: "spinner", bob: 2.9, phase: 1.6,
   },
 ];

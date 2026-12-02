@@ -32,8 +32,7 @@ function useMediaQuery(query: string): boolean {
   return matches;
 }
 import {
-  PATCH,
-  ROBOT,
+  ROBOT_SPRITES,
   VIDEO_H,
   VIDEO_W,
   boxStyle,
@@ -98,7 +97,6 @@ export function HeroVideo() {
   const stageRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const robotRef = useRef<HTMLImageElement>(null);
-  const patchRef = useRef<HTMLImageElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const uiRef = useRef<HTMLDivElement>(null);
   const shadesRef = useRef<HTMLDivElement>(null);
@@ -170,7 +168,6 @@ export function HeroVideo() {
       video: videoRef,
       frame: frameRef,
       robot: robotRef,
-      patch: patchRef,
       canvas: canvasRef,
       ui: uiRef,
       shades: shadesRef,
@@ -330,7 +327,7 @@ export function HeroVideo() {
       0,
       () => {
         retarget('about');
-        // Back on the hero: exact 0 (hides cutout/patch, clears canvas, unfreezes)
+        // Back on the hero: exact 0 (Cursor robot bobs again, clears canvas)
         progressRef.current = 0;
         renderRef.current();
         resumeLoop();
@@ -745,11 +742,11 @@ export function HeroVideo() {
       >
       {/* Video wrapper with responsive vertical margin and max height */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-end overflow-hidden px-0 py-3 max-md:pb-[calc(13rem+env(safe-area-inset-bottom))] max-md:pt-[max(3.25rem,calc(env(safe-area-inset-top)+2.75rem))] sm:py-5 tp:pb-[var(--hero-tp-ui)] lg:py-6 xl:py-8">
-        {/* Phones: the box is as tall as needed for the 4 robots (x 670..1221 of
+        {/* Phones: the box is as tall as needed for the 4 robots (x 520..1071 of
             the 1280x720 frame) to fit the width; see HeroCrtTransition measure().
             Portrait tablets: the box fills what the name + terminal card leave
             free (--hero-tp-ui, theme.css) and measure() frames the scene in it. */}
-        <div className="relative flex h-full max-h-[82vh] lg:max-h-[660px] xl:max-h-[720px] 2xl:max-h-[760px] w-full max-w-[1920px] items-center justify-end max-md:h-[calc((100vw-20px)*1.3067)] stacked:max-h-full">
+        <div className="hero-video-box relative flex h-full max-h-[82vh] lg:max-h-[660px] xl:max-h-[720px] 2xl:max-h-[760px] w-full max-w-[1920px] items-center justify-end max-md:h-[calc((100vw-20px)*1.3067)] stacked:max-h-full">
           <video
             key={reduceMotion ? 'still' : 'motion'}
             ref={videoRef}
@@ -780,22 +777,25 @@ export function HeroVideo() {
             aria-hidden="true"
             className="absolute left-0 top-0 h-full w-full"
           >
-            <img
-              ref={patchRef}
-              src="/hero/robot-patch.png"
-              alt=""
-              draggable={false}
-              className="absolute invisible opacity-0"
-              style={{ ...boxStyle(PATCH), imageRendering: 'pixelated' }}
-            />
-            <img
-              ref={robotRef}
-              src="/hero/robot-cursor.png"
-              alt=""
-              draggable={false}
-              className="absolute invisible opacity-0"
-              style={{ ...boxStyle(ROBOT), imageRendering: 'pixelated' }}
-            />
+            {/* The four agent robots (sprites over the video, same frame
+                coordinates). Cursor is the one that dissolves into the CRT. */}
+            {ROBOT_SPRITES.map((r) => (
+              <img
+                key={r.id}
+                ref={r.id === 'cursor' ? robotRef : undefined}
+                src={r.src}
+                alt=""
+                draggable={false}
+                data-hero-robot={r.id}
+                className="hero-robot absolute"
+                style={{
+                  ...boxStyle(r),
+                  imageRendering: 'pixelated',
+                  animationDuration: `${r.bob}s`,
+                  animationDelay: `-${r.phase}s`,
+                }}
+              />
+            ))}
             <canvas
               ref={canvasRef}
               width={VIDEO_W}

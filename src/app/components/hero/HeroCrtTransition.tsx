@@ -4,64 +4,75 @@ import { useEffect, useRef, type RefObject } from 'react';
  * Scroll-linked "robot -> pixels -> CRT -> terminal" transition for the hero.
  *
  * All geometry is expressed in the 1280x720 video frame (hero.mp4 / hero.webm).
- * Values were measured by template-matching the cutout taken from
- * hero-final-nobeard.png (1670x941) against the video frames: the PNG maps to
- * the video at ~0.75 scale. The robot bobs between y=108..122 in the loop.
- * The video keeps playing during the transition: only the Cursor robot is
- * swapped for the static cutout, placed where the video robot is right now
- * (ROBOT_Y lookup) and eased to the canonical ROBOT box before it dissolves.
+ * The video only shows Roiner at his desk; the four agent robots are separate
+ * sprites (public/hero/agents/*.png) laid over it in the same frame
+ * coordinates and bobbing with CSS. On the way into the CRT the Cursor robot
+ * stops bobbing, eases back to its rest box and dissolves into pixels that
+ * fly into the CRT screen.
  */
 export const VIDEO_W = 1280;
 export const VIDEO_H = 720;
-/** @deprecated the video no longer freezes; kept for reference. */
-export const FREEZE_TIME = 5.0;
-/** Video frame rate of hero.mp4 / hero.webm. */
-const VIDEO_FPS = 24;
-/**
- * Cutout top-left y (video px) per video frame (24 fps, 239 frames), measured
- * by masked template matching of robot-cursor.png against every frame of
- * hero.mp4. x stays at ~1103 (+-0.25 px) for the whole loop.
- */
-const ROBOT_Y = [119.9,120.2,120.7,121.1,121.4,121.5,121.4,121.1,120.3,119.9,119.7,119.4,119.0,118.6,118.0,117.3,116.8,116.0,115.2,114.5,113.8,113.3,112.7,112.1,112.0,111.9,112.4,113.6,115.0,116.7,118.5,120.3,121.8,121.6,121.2,120.9,120.4,119.8,119.1,118.6,117.9,117.2,116.3,115.5,114.8,114.0,113.3,112.6,112.0,111.5,110.9,110.3,109.8,109.4,108.9,108.7,108.4,108.3,108.3,108.3,108.4,108.8,109.2,109.7,110.5,111.1,111.9,112.7,113.6,114.3,115.0,115.7,116.5,117.2,117.9,118.5,119.0,119.6,120.1,120.7,121.1,121.3,121.3,121.3,121.2,121.0,120.9,120.8,120.6,120.2,119.8,119.3,118.8,118.0,117.4,116.7,116.0,115.4,114.7,113.8,113.1,112.4,111.7,111.1,110.7,110.2,109.7,109.3,108.9,108.6,108.3,108.2,108.3,108.3,108.5,108.8,109.2,109.5,110.1,110.9,110.1,109.5,109.2,108.8,108.5,108.3,108.3,108.2,108.3,108.6,108.9,109.3,109.7,110.2,110.7,111.1,111.7,112.4,113.1,113.9,114.7,115.4,116.0,116.7,117.4,118.0,118.8,119.3,119.8,120.2,120.6,120.8,120.9,121.0,121.2,121.3,121.3,121.3,121.1,120.7,120.1,119.6,119.0,118.5,117.9,117.2,116.5,115.7,115.0,114.3,113.6,112.7,111.9,111.1,110.5,109.7,109.2,108.8,108.4,108.3,108.3,108.3,108.4,108.7,108.9,109.4,109.8,110.3,110.9,111.4,112.0,112.6,113.3,114.0,114.8,115.5,116.3,117.2,117.9,118.6,119.1,119.8,120.4,120.9,121.2,121.6,121.8,120.3,118.5,116.7,115.0,113.6,112.4,111.8,111.9,112.1,112.7,113.3,113.8,114.5,115.2,116.0,116.8,117.3,118.0,118.6,119.0,119.4,119.7,119.9,120.3,121.1,121.4,121.5,121.4,121.1,120.7,120.2,119.9];
-/** Where the video robot's cutout box sits (y, video px) at time t seconds. */
-export const robotYAt = (t: number) => {
-  const n = ROBOT_Y.length;
-  if (!Number.isFinite(t) || t < 0) return ROBOT_Y[0];
-  const f = (t * VIDEO_FPS) % n;
-  const i = Math.floor(f);
-  const a = ROBOT_Y[i];
-  const b = ROBOT_Y[Math.min(n - 1, i + 1)];
-  return a + (b - a) * (f - i);
+
+type Box = { x: number; y: number; w: number; h: number };
+export type RobotSprite = Box & {
+  id: 'claude' | 'chatgpt' | 'gemini' | 'cursor';
+  src: string;
+  /** Source sprite size (px). */
+  srcW: number;
+  srcH: number;
+  /** Idle bob period / phase (s). */
+  bob: number;
+  phase: number;
 };
 
-/** Robot cutout (public/hero/robot-cursor.png, 142x212 source px). */
-export const ROBOT = { x: 1103, y: 110.5, w: 106.5, h: 159, srcW: 142, srcH: 212 };
-/**
- * Background clean plate (public/hero/robot-patch.png, 123x189 at 1:1 video
- * px, feathered alpha) that hides the moving video robot over its whole bob
- * envelope (incl. thruster flame) while the video keeps playing underneath.
- * Built from the temporal median of uncovered pixels across all frames.
- */
-export const PATCH = { x: 1095, y: 100, w: 123, h: 189 };
-/** Inner CRT screen (the green terminal glass). */
-/** Claude (orange) robot: head point the hint bubble's tail aims at. */
-export const CLAUDE_HEAD = { x: 742, y: 104 };
-type Box = { x: number; y: number; w: number; h: number };
-/**
- * Robot bounding boxes in the 1280x720 video (measured from the PNG, mapped
- * at 0.755 scale, padded by 8 px for the loop's bob). Order: Claude, ChatGPT,
- * Gemini, Cursor. FACE_BOX is Roiner's head.
- */
-export const ROBOT_BOXES: Box[] = [
-  { x: 670, y: 98, w: 172, h: 214 },
-  { x: 820, y: 33, w: 139, h: 217 },
-  { x: 963, y: 40, w: 147, h: 205 },
-  { x: 1096, y: 100, w: 125, h: 177 },
+const ROBOT_H = 176;
+const sprite = (
+  id: RobotSprite['id'],
+  srcW: number,
+  x: number,
+  y: number,
+  bob: number,
+  phase: number,
+): RobotSprite => ({
+  id,
+  src: `/hero/agents/${id}.png`,
+  srcW,
+  srcH: 296,
+  x,
+  y,
+  w: Math.round((ROBOT_H * srcW) / 296),
+  h: ROBOT_H,
+  bob,
+  phase,
+});
+
+/** The four robots above Roiner, left to right (rest position, video px). */
+export const ROBOT_SPRITES: RobotSprite[] = [
+  sprite('claude', 201, 520, 34, 3.6, 0),
+  sprite('chatgpt', 191, 666, 12, 3.2, 0.9),
+  sprite('gemini', 199, 808, 22, 3.9, 1.7),
+  sprite('cursor', 193, 956, 76, 3.4, 0.5),
 ];
-export const FACE_BOX: Box = { x: 835, y: 236, w: 140, h: 136 };
+/** Cursor robot: the one that dissolves into the CRT. */
+export const ROBOT = ROBOT_SPRITES[3];
+/** Claude (orange) robot: head point the hint bubble's tail aims at. */
+const CLAUDE = ROBOT_SPRITES[0];
+export const CLAUDE_HEAD = { x: CLAUDE.x + CLAUDE.w * 0.45, y: CLAUDE.y };
 /** Left edge / middle of Claude's head (tail target for a left-side bubble). */
-const CLAUDE_HEAD_LEFT = { x: 702, y: 140 };
-export const CRT = { x: 1033, y: 290, w: 102, h: 90, cx: 1084, cy: 335 };
+const CLAUDE_HEAD_LEFT = { x: CLAUDE.x + CLAUDE.w * 0.12, y: CLAUDE.y + CLAUDE.h * 0.2 };
+/**
+ * Robot bounding boxes padded by the bob amplitude, order Claude, ChatGPT,
+ * Gemini, Cursor. FACE_BOX is Roiner's head (hair to chin).
+ */
+export const ROBOT_BOXES: Box[] = ROBOT_SPRITES.map((r) => ({
+  x: r.x,
+  y: r.y - 8,
+  w: r.w,
+  h: r.h + 8,
+}));
+export const FACE_BOX: Box = { x: 562, y: 212, w: 135, h: 165 };
+/** Inner CRT screen (the green terminal glass). */
+export const CRT = { x: 800, y: 290, w: 132, h: 112, cx: 866, cy: 346 };
 
 const pct = (v: number, total: number) => `${((v / total) * 100).toFixed(3)}%`;
 export const boxStyle = (b: { x: number; y: number; w: number; h: number }) => ({
@@ -82,7 +93,7 @@ type Particle = {
   delay: number;
 };
 
-const PIXEL = 4; // source px per particle block (=3 video px)
+const PIXEL = 6; // source px per particle block (~3.6 video px)
 const MOBILE_PAN_FROM = 72;
 const MOBILE_PAN_TO = 92;
 /**
@@ -92,8 +103,8 @@ const MOBILE_PAN_TO = 92;
  */
 const STACKED_QUERY =
   '(max-width: 767.98px), (max-width: 1023.98px) and (orientation: portrait)';
-/** Video px that may be cropped above the robots' heads (they start at y~41). */
-const HEAD_ROOM = 24;
+/** Video px that may be cropped above the robots' heads (they start at y~4). */
+const HEAD_ROOM = 4;
 
 export type HeroTransitionRefs = {
   section: RefObject<HTMLElement | null>;
@@ -102,7 +113,6 @@ export type HeroTransitionRefs = {
   video: RefObject<HTMLVideoElement | null>;
   frame: RefObject<HTMLDivElement | null>;
   robot: RefObject<HTMLImageElement | null>;
-  patch: RefObject<HTMLImageElement | null>;
   canvas: RefObject<HTMLCanvasElement | null>;
   ui: RefObject<HTMLDivElement | null>;
   shades: RefObject<HTMLDivElement | null>;
@@ -136,12 +146,14 @@ export function useHeroCrtTransition(
   useEffect(() => {
     const r = refs;
     let particles: Particle[] = [];
+    /** Cursor robot's bob offset (px) when the transition froze it. */
+    let bobFrom: number | null = null;
     let raf = 0;
     let base = { vx: 0, vy: 0, vw: 0, vh: 0, W: 0, H: 0, cover: false, posY: 0.5, posX: 1, panFrom: MOBILE_PAN_FROM / 100, panTo: MOBILE_PAN_TO / 100 };
 
     // ---- particles from the cutout --------------------------------------
     const img = new Image();
-    img.src = '/hero/robot-cursor.png';
+    img.src = ROBOT.src;
     img.onload = () => {
       const c = document.createElement('canvas');
       c.width = img.naturalWidth;
@@ -366,8 +378,7 @@ export function useHeroCrtTransition(
         if (r.ui.current) r.ui.current.style.pointerEvents = uiFadeRm > 0.4 ? 'none' : '';
         if (r.typed.current) r.typed.current.textContent = optsRef.current.getCommand();
         setOpacity(r.menu.current, f);
-        setOpacity(r.robot.current, 0);
-        setOpacity(r.patch.current, 0);
+        setOpacity(r.robot.current, p > 0.5 ? 0 : 1);
         if (r.stage.current) r.stage.current.style.transform = 'none';
         return;
       }
@@ -391,17 +402,26 @@ export function useHeroCrtTransition(
 
       placeBubble(cr);
 
-      // 2) swap video robot -> cutout, 3) dissolve into pixels
+      // 2) Cursor robot stops bobbing and eases back to its rest box (where
+      // the particles start), 3) dissolves into pixels
       const swapped = p > 0.02;
       const d = range(p, 0.12, 0.45);
-      setOpacity(r.patch.current, swapped ? 1 : 0);
-      setOpacity(r.robot.current, swapped && d <= 0 ? 1 : 0);
-      // cutout starts exactly where the (still playing) video robot is, then
-      // eases to the canonical box the particles originate from
-      if (r.robot.current && swapped && d <= 0) {
-        const live = robotYAt(video.currentTime);
-        const y = live + (ROBOT.y - live) * easeInOut(range(p, 0.02, 0.11));
-        r.robot.current.style.top = pct(y, VIDEO_H);
+      const robot = r.robot.current;
+      setOpacity(robot, d <= 0 ? 1 : 0);
+      if (robot) {
+        if (swapped) {
+          if (bobFrom === null) {
+            // freeze the CSS bob where it is right now
+            bobFrom = new DOMMatrixReadOnly(getComputedStyle(robot).transform).m42;
+            robot.style.animation = 'none';
+          }
+          const y = bobFrom * (1 - easeInOut(range(p, 0.02, 0.11)));
+          robot.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+        } else if (bobFrom !== null) {
+          bobFrom = null;
+          robot.style.animation = '';
+          robot.style.transform = '';
+        }
       }
 
       // 4) dolly into the CRT screen

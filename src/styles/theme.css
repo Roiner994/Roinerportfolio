@@ -614,3 +614,32 @@ body:has([data-section-overlay][data-view="projects"]) .crt-vignette {
 @media (prefers-reduced-motion: reduce) {
   .robot-float-5, .robot-float-3-5, .robot-float-2-5 { animation: none; }
 }
+
+/* Hero agent robots (sprites over the video): slow idle float of 4% of their
+   own height. Duration / delay are set per robot inline. */
+@keyframes hero-robot-bob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -4%, 0); }
+}
+.hero-robot {
+  animation-name: hero-robot-bob;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-robot { animation: none; }
+}
+
+/* Hero video box: the bottom and right edges of the scene melt into the page
+   instead of ending on a hard line. */
+.hero-video-box {
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 80%, transparent 100%),
+    linear-gradient(to left, transparent 0, #000 4%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, #000 80%, transparent 100%),
+    linear-gradient(to left, transparent 0, #000 4%);
+  mask-composite: intersect;
+}
