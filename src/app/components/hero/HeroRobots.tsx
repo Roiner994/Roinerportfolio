@@ -5,8 +5,8 @@ import { FACE_BOX, ROBOT_SPRITES, boxStyle } from './HeroCrtTransition';
 /**
  * The four agent robots floating over the hero scene, animated like the crew
  * in the AI section: a smooth float, now and then a short glance toward
- * Roiner (a small tilt) and an eyelid blink. Hovering a robot makes it hop;
- * the agent dispatched for a section hops too. Only transform is animated
+ * Roiner (a small tilt) and an eyelid blink. Hovering a robot makes it hop
+ * with a happy "^ ^" face; the agent dispatched for a section does the same. Only transform is animated
  * (theme.css, .hero-robot*); reduced motion keeps them still.
  */
 
@@ -68,6 +68,13 @@ export function HeroRobots({
             >
               <div className={`hero-robot-glance hero-robot-glance--${toward}`}>
                 <img src={a.src} alt="" draggable={false} />
+                {/* Happy "^ ^" face, shown on hover and when dispatched */}
+                <img
+                  src={a.src.replace('.png', '-happy.png')}
+                  alt=""
+                  draggable={false}
+                  className="hero-robot-happy"
+                />
                 {a.eyes.map(([x0, y0, x1, y1], k) => (
                   <span
                     key={k}
