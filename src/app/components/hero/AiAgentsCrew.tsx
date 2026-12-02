@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { AGENT_SPRITES } from "./agentSprites";
 
 /**
  * The four agent robots (Gemini, Claude, ChatGPT, Cursor) hanging around the
@@ -36,26 +37,22 @@ interface Agent {
   phase: number; // animation delay (s)
 }
 
-// Eye boxes / visor colours measured from the sprites (public/hero/agents).
+// Sprite size, eye boxes and visor colours live in agentSprites.ts.
 const AGENTS: readonly Agent[] = [
   {
-    id: "gemini", name: "Gemini", src: "/hero/agents/gemini.png", w: 199, h: 296,
-    eyes: [[71, 60, 89, 85], [113, 60, 131, 85]], visor: "#172731",
+    id: "gemini", name: "Gemini", ...AGENT_SPRITES.gemini,
     side: "left", top: "13%", x: "50%", bubble: "dots", bob: 3.1, phase: 0,
   },
   {
-    id: "claude", name: "Claude", src: "/hero/agents/claude.png", w: 201, h: 296,
-    eyes: [[78, 58, 96, 84], [118, 58, 135, 84]], visor: "#062819",
+    id: "claude", name: "Claude", ...AGENT_SPRITES.claude,
     side: "left", top: "53%", x: "30%", bubble: "spinner", bob: 3.7, phase: 1.1,
   },
   {
-    id: "chatgpt", name: "ChatGPT", src: "/hero/agents/chatgpt.png", w: 191, h: 296,
-    eyes: [[78, 58, 96, 84], [119, 58, 136, 84]], visor: "#01301f",
+    id: "chatgpt", name: "ChatGPT", ...AGENT_SPRITES.chatgpt,
     side: "right", top: "25%", x: "46%", bubble: "dots", bob: 3.4, phase: 0.6,
   },
   {
-    id: "cursor", name: "Cursor", src: "/hero/agents/cursor.png", w: 193, h: 296,
-    eyes: [[64, 58, 82, 86], [106, 58, 125, 86]], visor: "#01251a",
+    id: "cursor", name: "Cursor", ...AGENT_SPRITES.cursor,
     side: "right", top: "62%", x: "28%", bubble: "spinner", bob: 2.9, phase: 1.6,
   },
 ];

@@ -627,70 +627,47 @@ body:has([data-section-overlay][data-view="projects"]) .crt-vignette {
   animation-iteration-count: infinite;
   will-change: transform;
 }
-/* Inside each robot: .act carries its personality (tic, hover hop, cheer)
-   and .frames plays the 4-frame idle strip (frame 3 = happy blink). */
+/* Inside each robot (same motion as the AI section's crew): .act takes the
+   hover hop and the dispatch cheer, .glance the occasional tilt toward
+   Roiner, and the lids close over the eyes for a blink. */
 .hero-robot-act {
   position: absolute;
   inset: 0;
   pointer-events: auto;
-  transform-origin: 50% 45%;
 }
-@keyframes hero-robot-frames {
-  0% { background-position: 0% 0; }
-  24% { background-position: 33.333% 0; }
-  36% { background-position: 0% 0; }
-  58% { background-position: 100% 0; }
-  72% { background-position: 0% 0; }
-  93% { background-position: 66.667% 0; }
-  97% { background-position: 0% 0; }
-}
-.hero-robot-frames {
+.hero-robot-glance {
   position: absolute;
   inset: 0;
-  background-size: 400% 100%;
-  background-repeat: no-repeat;
-  background-position: 0% 0;
+  transform-origin: 50% 90%;
+}
+.hero-robot-glance img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   image-rendering: pixelated;
-  animation-name: hero-robot-frames;
-  animation-timing-function: steps(1, end);
-  animation-iteration-count: infinite;
+  -webkit-user-drag: none;
+  user-select: none;
 }
-.hero-robot-act:hover .hero-robot-frames,
-.hero-robot-act.is-cheer .hero-robot-frames { animation: none; background-position: 66.667% 0; }
-
-/* Personalities */
-@keyframes hero-tic-claude { /* the thinker: a slight head tilt, pondering */
-  0%, 64%, 100% { transform: rotate(0); }
-  70%, 88% { transform: rotate(-3.5deg); }
+@keyframes hero-robot-glance-r { 0%, 86%, 100% { transform: rotate(0); } 89%, 95% { transform: rotate(4deg); } }
+@keyframes hero-robot-glance-l { 0%, 86%, 100% { transform: rotate(0); } 89%, 95% { transform: rotate(-4deg); } }
+.hero-robot-glance--r { animation: hero-robot-glance-r var(--hr-glance) ease-in-out var(--hr-phase) infinite; }
+.hero-robot-glance--l { animation: hero-robot-glance-l var(--hr-glance) ease-in-out var(--hr-phase) infinite; }
+@keyframes hero-robot-blink { 0%, 94%, 100% { transform: scaleY(0); } 96% { transform: scaleY(1); } }
+.hero-robot-lid {
+  position: absolute;
+  display: block;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  animation: hero-robot-blink var(--hr-blink) linear var(--hr-phase) infinite;
 }
-@keyframes hero-tic-chatgpt { /* the eager one: a little double hop */
-  0%, 80%, 100% { transform: translateY(0); }
-  84% { transform: translateY(-6%); }
-  88% { transform: translateY(0); }
-  92% { transform: translateY(-3%); }
-  96% { transform: translateY(0); }
-}
-@keyframes hero-tic-gemini { /* the sparkly one: a small sway */
-  0%, 82%, 100% { transform: rotate(0); }
-  87% { transform: rotate(4deg); }
-  93% { transform: rotate(-3deg); }
-}
-@keyframes hero-tic-cursor { /* the busy one: a quick vertical typing buzz */
-  0%, 30%, 100% { transform: translateY(0); }
-  5%, 15%, 25% { transform: translateY(-1.2%); }
-  10%, 20% { transform: translateY(0.6%); }
-}
-.hero-robot-act--claude { animation: hero-tic-claude 9.5s ease-in-out infinite; }
-.hero-robot-act--chatgpt { animation: hero-tic-chatgpt 7.2s ease-in-out 1.2s infinite; }
-.hero-robot-act--gemini { animation: hero-tic-gemini 8.6s ease-in-out 2.4s infinite; }
-.hero-robot-act--cursor { animation: hero-tic-cursor 6.4s steps(1, end) 0.6s infinite; }
 
 /* Hover hop, and the dispatched agent's cheer */
 @keyframes hero-robot-hop {
   0% { transform: none; }
-  30% { transform: translateY(-11%); }
-  55% { transform: translateY(0) rotate(0); }
-  72% { transform: translateY(-5%); }
+  30% { transform: translateY(-10%); }
+  55% { transform: translateY(0); }
+  72% { transform: translateY(-4%); }
   100% { transform: none; }
 }
 @media (hover: hover) {
@@ -699,7 +676,7 @@ body:has([data-section-overlay][data-view="projects"]) .crt-vignette {
 .hero-robot-act.is-cheer { animation: hero-robot-hop 0.6s cubic-bezier(0.3, 0.7, 0.4, 1) 1; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-robot, .hero-robot-frames, .hero-robot-act, .hero-robot-act:hover,
+  .hero-robot, .hero-robot-glance, .hero-robot-lid, .hero-robot-act:hover,
   .hero-robot-act.is-cheer { animation: none; }
 }
 

@@ -1,21 +1,18 @@
-import { useEffect, useRef, type Ref } from 'react';
-import { ROBOT_SPRITES, boxStyle, type RobotSprite } from './HeroCrtTransition';
+import { useEffect, useRef, type CSSProperties, type Ref } from 'react';
+import { AGENT_SPRITES, type AgentId } from './agentSprites';
+import { FACE_BOX, ROBOT_SPRITES, boxStyle } from './HeroCrtTransition';
 
 /**
- * The four agent robots floating over the hero scene. Each one plays a
- * 4-frame pixel-art idle loop (public/hero/agents/<id>-hero-strip.png: arm
- * gesture, held object flickering, a head tilt with a happy "^ ^" blink,
- * flame changes) on top of its own float and character tic:
- *   Claude  - the thinker: now and then tilts its head, as if pondering.
- *   ChatGPT - the eager one: little double hops.
- *   Gemini  - the sparkly one: a quick twirl.
- *   Cursor  - the busy one: short bursts of jitter, as if typing.
- * Hovering a robot makes it hop with a happy face; the agent dispatched for a
- * section does the same. All motion is CSS (theme.css, .hero-robot*);
- * reduced motion shows the first frame, still.
+ * The four agent robots floating over the hero scene, animated like the crew
+ * in the AI section: a smooth float, now and then a short glance toward
+ * Roiner (a small tilt) and an eyelid blink. Hovering a robot makes it hop;
+ * the agent dispatched for a section hops too. Only transform is animated
+ * (theme.css, .hero-robot*); reduced motion keeps them still.
  */
 
-export type RobotId = RobotSprite['id'];
+export type RobotId = AgentId;
+
+const FACE_CX = FACE_BOX.x + FACE_BOX.w / 2;
 
 export function HeroRobots({
   cursorRef,
@@ -41,35 +38,54 @@ export function HeroRobots({
 
   return (
     <>
-      {ROBOT_SPRITES.map((r, i) => (
-        <div
-          key={r.id}
-          ref={r.id === 'cursor' ? cursorRef : undefined}
-          data-hero-robot={r.id}
-          className="hero-robot absolute"
-          style={{
-            ...boxStyle(r),
-            animationDuration: `${r.bob}s`,
-            animationDelay: `-${r.phase}s`,
-          }}
-        >
+      {ROBOT_SPRITES.map((r, i) => {
+        const a = AGENT_SPRITES[r.id];
+        // glance toward Roiner: robots left of his face tilt right, the rest left
+        const toward = r.x + r.w / 2 < FACE_CX - 30 ? 'r' : 'l';
+        const vars = {
+          '--hr-glance': `${7.3 + i * 0.6}s`,
+          '--hr-blink': `${4.4 + i * 0.9}s`,
+          '--hr-phase': `-${(i * 1.7).toFixed(1)}s`,
+        } as CSSProperties;
+        return (
           <div
-            ref={(el) => {
-              actRefs.current[r.id] = el;
+            key={r.id}
+            ref={r.id === 'cursor' ? cursorRef : undefined}
+            data-hero-robot={r.id}
+            className="hero-robot absolute"
+            style={{
+              ...boxStyle(r),
+              animationDuration: `${r.bob}s`,
+              animationDelay: `-${r.phase}s`,
             }}
-            className={`hero-robot-act hero-robot-act--${r.id}`}
           >
             <div
-              className="hero-robot-frames"
-              style={{
-                backgroundImage: `url(${r.strip})`,
-                animationDuration: `${3.9 + i * 0.45}s`,
-                animationDelay: `-${(i * 1.3).toFixed(1)}s`,
+              ref={(el) => {
+                actRefs.current[r.id] = el;
               }}
-            />
+              className="hero-robot-act"
+              style={vars}
+            >
+              <div className={`hero-robot-glance hero-robot-glance--${toward}`}>
+                <img src={a.src} alt="" draggable={false} />
+                {a.eyes.map(([x0, y0, x1, y1], k) => (
+                  <span
+                    key={k}
+                    className="hero-robot-lid"
+                    style={{
+                      left: `${(x0 / a.w) * 100}%`,
+                      top: `${(y0 / a.h) * 100}%`,
+                      width: `${((x1 - x0) / a.w) * 100}%`,
+                      height: `${((y1 - y0) / a.h) * 100}%`,
+                      background: a.visor,
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </>
   );
 }
