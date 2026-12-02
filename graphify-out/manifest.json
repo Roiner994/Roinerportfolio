@@ -396,33 +396,33 @@
     "semantic_hash": ""
   },
   "src/app/components/hero/HeroVideo.tsx": {
-    "mtime": 1796172189.201122,
-    "seen": 1796172272.1224651,
-    "ast_hash": "ffceade5312b61a74936466ffcb77cac",
+    "mtime": 1796172677.4651787,
+    "seen": 1796172735.2909179,
+    "ast_hash": "88fd7145e2159a2a5dc37b8b9c314161",
     "semantic_hash": ""
   },
   "public/hero/hero-poster.jpg": {
-    "mtime": 1796171154.3482745,
-    "seen": 1796171453.774763,
-    "ast_hash": "a7ff0cd2bda8d6a6467f5e83b4232059",
+    "mtime": 1796172677.3661392,
+    "seen": 1796172735.290957,
+    "ast_hash": "a22cb5b20a2a37d632d4c947ae10a709",
     "semantic_hash": ""
   },
   "public/hero/hero.mp4": {
-    "mtime": 1796171154.3469048,
-    "seen": 1796171453.774791,
-    "ast_hash": "861e8eedfd154d4556c54a7d7cef5c5b",
+    "mtime": 1796172674.7711897,
+    "seen": 1796172735.2909849,
+    "ast_hash": "e196bf756a3c96efbdc1cacfbec3bfce",
     "semantic_hash": ""
   },
   "public/hero/hero.webm": {
-    "mtime": 1796171154.3477187,
-    "seen": 1796171453.774791,
-    "ast_hash": "3eb276e534e84b7976841f2647b4e818",
+    "mtime": 1796172677.3302279,
+    "seen": 1796172735.2909849,
+    "ast_hash": "639ca7b43f373b708213aaa986a9cccf",
     "semantic_hash": ""
   },
   "src/app/components/hero/HeroCrtTransition.tsx": {
-    "mtime": 1796172189.2012842,
-    "seen": 1796172272.122464,
-    "ast_hash": "cbab0b4f9a20aa443b469977a2491447",
+    "mtime": 1796172677.4644995,
+    "seen": 1796172735.2909172,
+    "ast_hash": "afd5811e2c2cee3d8cefb95e93a0499e",
     "semantic_hash": ""
   },
   "public/hero/agents/chatgpt.png": {
@@ -783,12 +783,6 @@
     "mtime": 1796085387.5626726,
     "seen": 1796171453.774763,
     "ast_hash": "fb4cef44a2920cf14ac2d72efa75df74",
-    "semantic_hash": ""
-  },
-  "src/app/components/hero/HeroCircuitLights.tsx": {
-    "mtime": 1796172219.651301,
-    "seen": 1796172272.122463,
-    "ast_hash": "3b836decee2760bfa62b4b60c7f1db58",
     "semantic_hash": ""
   },
   "public/hero/agents/chatgpt-blink.png": {
